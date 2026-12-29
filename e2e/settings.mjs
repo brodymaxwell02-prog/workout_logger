@@ -10,7 +10,8 @@ await run('settings', async ({ server, phone, ok }) => {
   for (const t of ['Workouts', 'Routines', 'Meals', 'Progress', 'Profile']) {
     await page.getByRole('link', { name: t, exact: true }).click();
     await title(page, t);
-    ok(`${t} opens from the bar`, page.url().endsWith(`/${t.toLowerCase()}`) && (await page.title()).startsWith(t));
+    const there = await page.waitForFunction((n) => location.pathname.endsWith(`/${n.toLowerCase()}`) && document.title.startsWith(n), t).then(() => true, () => false);
+    ok(`${t} opens from the bar`, there, `${page.url()} ${await page.title()}`);
     ok(`${t} is marked as the current tab`, (await page.locator('[aria-current=page]').innerText()).trim() === t);
   }
 
