@@ -79,7 +79,7 @@ do not share storage, so moving between them uses account sync or that file.
 ### Data
 
 Users, preferences, exercises (built-in and custom), workouts, workout
-exercises, sets, folders, routines, routine exercises, routine sets, and
+exercises, sets, splits, routines, routine exercises, routine sets, and
 personal records.
 
 - IDs are created on the phone, so everything works offline.
@@ -147,7 +147,11 @@ above the tabs. Minimizing it leaves a bar showing the timer on every tab.
 - **Workouts tab:** start, repeat, history list and monthly calendar.
 - **Exercise library:** instant search, with muscle and equipment filters. Opens
   as a sheet while training, so the workout is never left.
-- **Routines:** folders, starter splits, and targets for sets, reps and weight.
+- **Routines:** one tab per split: Push / Pull / Legs, Upper / Lower, Full Body,
+  Bro Split, My routines, and any split the user names. The first four come with
+  ready-made routines that can be edited or removed. The user follows one split,
+  and Home suggests its next routine. Routines have targets for sets, reps and
+  weight.
 - **Progress:** the date ranges and charts from the brief, muscle breakdown, and
   records.
 
