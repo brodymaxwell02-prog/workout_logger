@@ -27,15 +27,11 @@ export const makeApp = () =>
   create<App>()((set, get) => {
     let store: Store | undefined;
     let saved: Settings = DEFAULTS;
-    // Saves run one at a time, in the order they were asked for.
-    let queue: Promise<unknown> = Promise.resolve();
-    const inTurn = <T>(job: (s: Store) => Promise<T>): Promise<T> => {
-      const next = queue.then(() => {
-        if (!store) throw new Error('Storage is not open');
-        return job(store);
-      });
-      queue = next.catch(() => {});
-      return next;
+    let pending = 0;
+    let failed = false;
+    const opened = (): Store => {
+      if (!store) throw new Error('Storage is not open');
+      return store;
     };
     const load = async (s: Store) => {
       saved = readSettings((await s.get('settings', 'main'))?.data);
@@ -58,25 +54,30 @@ export const makeApp = () =>
       async set(patch) {
         const settings = readSettings({ ...get().settings, ...patch });
         set({ settings });
-        await inTurn(async (s) => {
-          await s.write([{ put: settingsRec(settings) }]);
+        pending++;
+        try {
+          // Goes to storage straight away, so closing the app right after a tap does not lose it.
+          await opened().write([{ put: settingsRec(settings) }]);
           saved = settings;
-        }).catch(() => {
-          set({ settings: saved });
+        } catch {
+          failed = true;
           get().say('That did not save. Try again.');
-        });
+        }
+        // Only once every quick change has finished is it clear what was really saved.
+        if (--pending === 0 && failed) {
+          failed = false;
+          set({ settings: saved });
+        }
       },
       say: (text) => set({ toast: { text } }),
       clearToast: () => set({ toast: null }),
-      backup: () => inTurn(async (s) => makeBackup(await s.all(), new Date())),
+      backup: async () => makeBackup(await opened().all(), new Date()),
       async restore(text) {
         const file = readBackup(text);
         if (!file.ok) return file.why;
         try {
-          await inTurn(async (s) => {
-            await s.write([{ clear: true }, ...file.recs.map((put) => ({ put }))]);
-            await load(s);
-          });
+          await opened().write([{ clear: true }, ...file.recs.map((put) => ({ put }))]);
+          await load(opened());
           return null;
         } catch {
           return 'That did not save, so nothing was changed.';
@@ -84,10 +85,8 @@ export const makeApp = () =>
       },
       async wipe() {
         try {
-          await inTurn(async (s) => {
-            await s.write([{ clear: true }]);
-            await load(s);
-          });
+          await opened().write([{ clear: true }]);
+          await load(opened());
           return true;
         } catch {
           return false;

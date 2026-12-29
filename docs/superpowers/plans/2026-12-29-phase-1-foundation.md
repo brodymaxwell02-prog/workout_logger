@@ -59,7 +59,7 @@
 
 **Interfaces:**
 - Consumes: `Store`, `openStore`, `Settings`, `readSettings`
-- Produces: `useApp` (zustand) with `status: 'loading'|'ready'|'blocked'`, `settings`, `start(open?)`, `set(patch: Partial<Settings>)`, `say(text)`, `toast`. `set` updates the screen at once, saves in order, and on failure puts the old value back and says "That did not save."
+- Produces: `useApp` (zustand) with `status: 'loading'|'ready'|'blocked'`, `settings`, `start(open?)`, `set(patch: Partial<Settings>)`, `say(text)`, `toast`. `set` updates the screen at once, sends every change to storage at once and in order, and on failure puts the old value back and says "That did not save."
 - Produces: `useColors(): Colors`
 
 - [x] **Step 1:** Write failing state tests: start loads saved settings; blocked storage gives `blocked`; quick changes save in order and the last wins; a failed save rolls back and says so.

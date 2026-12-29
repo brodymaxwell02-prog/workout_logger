@@ -8,13 +8,20 @@ import { makeApp } from '@/state/app';
 /** A store in memory that can be slow or broken on demand. */
 const fake = (start: Rec[] = []) => {
   let recs = [...start];
+  let last: Promise<unknown> = Promise.resolve();
   const s = {
     writes: [] as Op[][],
     broken: false,
     all: async () => recs,
     get: async (kind: string, id: string) => recs.find((r) => r.kind === kind && r.id === id),
-    write: async (ops: Op[]) => {
+    // Like the real ones, this applies writes in the order they were asked for.
+    write: (ops: Op[]) => {
       s.writes.push(ops);
+      const mine = last.then(() => s.apply(ops));
+      last = mine.catch(() => {});
+      return mine;
+    },
+    apply: async (ops: Op[]) => {
       await new Promise((r) => setTimeout(r, Math.random() * 5));
       if (s.broken) throw new Error('full');
       for (const op of ops) {
@@ -60,6 +67,24 @@ describe('changing settings', () => {
     expect(app.getState().settings).toMatchObject({ look: 'dark', units: 'kg' });
     await Promise.all(done);
     expect(s.now().map((r) => r.data)).toEqual([{ ...DEFAULTS, units: 'kg' }]);
+  });
+  it('hands every change to storage at once, so closing the app right away loses nothing', async () => {
+    const s = fake();
+    const app = await started(s);
+    const done = [app.getState().set({ look: 'light' }), app.getState().set({ units: 'kg' })];
+    expect(s.writes).toHaveLength(2);
+    await Promise.all(done);
+  });
+  it('shows what is really saved when one of two quick changes fails', async () => {
+    const s = fake();
+    const app = await started(s);
+    const real = s.apply;
+    s.apply = async () => {
+      s.apply = real;
+      throw new Error('full');
+    };
+    await Promise.all([app.getState().set({ look: 'light' }), app.getState().set({ units: 'kg' })]);
+    expect(app.getState().settings).toEqual(s.now()[0]?.data);
   });
   it('goes back and says so when saving fails', async () => {
     const s = fake([saved({ look: 'light' })]);

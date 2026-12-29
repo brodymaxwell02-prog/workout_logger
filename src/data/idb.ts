@@ -20,13 +20,17 @@ const connect = (name: string): Promise<Db> =>
 const writeAll = async (db: Db, ops: Op[]) => {
   const tx = db.transaction('records', 'readwrite', { durability: 'strict' });
   const ended = tx.done.catch(() => {});
+  const jobs: Promise<unknown>[] = [];
   try {
+    // Everything is sent in one go, without waiting, so it is saved even if the app closes right after.
     for (const op of ops) {
-      if ('put' in op) await tx.store.put(op.put);
-      else if ('remove' in op) await tx.store.delete([op.remove.kind, op.remove.id]);
-      else await tx.store.clear();
+      if ('put' in op) jobs.push(tx.store.put(op.put));
+      else if ('remove' in op) jobs.push(tx.store.delete([op.remove.kind, op.remove.id]));
+      else jobs.push(tx.store.clear());
     }
+    tx.commit();
   } catch (e) {
+    jobs.forEach((job) => job.catch(() => {}));
     try {
       tx.abort();
     } catch {
@@ -35,7 +39,7 @@ const writeAll = async (db: Db, ops: Op[]) => {
     await ended;
     throw e;
   }
-  await tx.done;
+  await Promise.all([...jobs, tx.done]);
 };
 
 /** The browser and home screen version. */
