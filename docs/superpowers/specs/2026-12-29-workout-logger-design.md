@@ -87,6 +87,8 @@ personal records.
 - Every record has `updated_at` and `deleted_at`. Deletes are marked so other
   devices learn about them, and the content and any photo are erased at once.
   Only the ID and the dates stay, for up to 30 days.
+- On the phone, a workout is one record holding its exercises and sets, so saving
+  it is all or nothing.
 - A set stores the weight as typed, its unit, and a kilogram value for maths.
   135 lb always displays as 135 lb.
 - Workout exercises keep a copy of the exercise name, so renaming or deleting a
@@ -236,14 +238,20 @@ phone's reduced motion setting.
 
 ## Phases
 
-1. **Foundation:** project, design system, navigation, storage, hosting, and
-   database schema with security rules.
+1. **Foundation:** project, design system, navigation, storage on the phone,
+   backup, and hosting.
 2. **Core:** exercise library, routines, logger, rest timer, history basics.
    Usable at the gym from here.
 3. **Progress and meals:** the Meals tab, full history editing, records, charts, analytics, calendar.
 4. **Accounts and polish:** login, sync, photo estimates, profile photo, accessibility, speed,
    screen sizes.
 5. **Advanced:** shareable summaries, then social, then App Store preparation.
+
+**First release (decided 2026-12-29):** phases 1 to 3, then the App Store, in the
+United States only and free. It has no accounts, no online storage and no photo
+estimates, so everything stays on the phone. Phases 4 and 5 follow as updates. The
+online database and its security rules move from phase 1 to phase 4, because nothing
+uses them before then. Until sync exists, deleting a record removes it completely.
 
 Login moves from phase 1 to phase 4 so logging, the top priority, comes first.
 Each phase gets its own plan. A screen shows no control for an unbuilt feature.
