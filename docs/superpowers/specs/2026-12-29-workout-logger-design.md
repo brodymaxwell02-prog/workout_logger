@@ -151,8 +151,11 @@ above the tabs. Minimizing it leaves a bar showing the timer on every tab.
 - **Progress:** the date ranges and charts from the brief, muscle breakdown, and
   records.
 
-**Look:** near-black background, charcoal cards, electric lime for the main
-action. Light mode uses a darker lime so text stays readable. Tap targets are at
+**Look:** near-black background, charcoal cards, red for the main action. Red
+text on dark uses a lighter red so it stays readable. Because red is the accent,
+remove and discard actions are grey and always ask or can be backed out of.
+The clickable mockup in `docs/mockup/` is the visual reference. Equipment images
+are rendered in Blender by the scripts in `tools/gear/`. Tap targets are at
 least 44 points, and main actions sit within thumb reach. Animations respect the
 phone's reduced motion setting.
 
