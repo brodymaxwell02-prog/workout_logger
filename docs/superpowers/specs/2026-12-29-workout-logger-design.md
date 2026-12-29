@@ -99,6 +99,23 @@ upload when there is signal. If two devices edit the same record, the latest
 edit wins, record by record. Signing in for the first time uploads the existing
 history. Signing out asks before removing anything not yet uploaded.
 
+### Photo estimates
+
+The mockup asks Claude through the artifact page, on the viewer's own account.
+The real app cannot do that, so it works like this:
+
+- The phone shrinks the photo to about 1.2 megapixels and removes its location
+  data, then sends it to a Supabase function. The function calls the Claude API.
+- The API key lives only in Supabase. It is never in the app or this repository.
+- Only signed-in users can call it, with a daily limit per user, because every
+  photo costs money. That is why it waits for accounts in phase 4.
+- The reply must match a fixed JSON format, and the app checks every number.
+- The app does not store the photo. The app says where the photo goes before the
+  first one is sent, and the AI provider's retention period goes in the privacy
+  policy.
+- It needs a signal. Without one, the food list still works.
+- Before release, compare estimates with weighed meals and publish the error.
+
 ## Rules for the numbers
 
 - **Counted sets:** completed sets that are not warm-ups.
@@ -164,7 +181,11 @@ above the tabs. Minimizing it leaves a bar showing the timer on every tab.
     update never changes past days.
   - 13,552 foods from public domain USDA data, built by `tools/foods/` and
     stored on the phone, so search works offline. USDA is credited in the app.
-  - Out for now: barcode scanning, photo recognition, and vitamins.
+  - **Photo estimate:** take or choose a photo and get each food with a likely
+    weight, calories and macros, plus a calorie range. Nothing is logged until
+    the user has checked the list. Weights can be corrected and foods removed.
+    Estimated foods stay marked as estimates.
+  - Out for now: barcode scanning and vitamins.
 - **Routines:** one tab per split: Push / Pull / Legs, Upper / Lower, Full Body,
   Bro Split, My routines, and any split the user names. The first four come with
   ready-made routines that can be edited or removed. The user follows one split,
@@ -188,7 +209,7 @@ phone's reduced motion setting.
 2. **Core:** exercise library, routines, logger, rest timer, history basics.
    Usable at the gym from here.
 3. **Progress and meals:** the Meals tab, full history editing, records, charts, analytics, calendar.
-4. **Accounts and polish:** login, sync, profile photo, accessibility, speed,
+4. **Accounts and polish:** login, sync, photo estimates, profile photo, accessibility, speed,
    screen sizes.
 5. **Advanced:** shareable summaries, then social, then App Store preparation.
 
