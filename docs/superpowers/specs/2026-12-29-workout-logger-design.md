@@ -162,7 +162,7 @@ above the tabs. Minimizing it leaves a bar showing the timer on every tab.
   - Daily goals are set in grams, and the calorie goal is worked out from them.
   - Each logged food keeps its own copy of the nutrition, so a later food list
     update never changes past days.
-  - 12,208 foods from public domain USDA data, built by `tools/foods/` and
+  - 13,552 foods from public domain USDA data, built by `tools/foods/` and
     stored on the phone, so search works offline. USDA is credited in the app.
   - Out for now: barcode scanning, photo recognition, and vitamins.
 - **Routines:** one tab per split: Push / Pull / Legs, Upper / Lower, Full Body,

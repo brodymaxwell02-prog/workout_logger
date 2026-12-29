@@ -4,8 +4,8 @@
 
 - **Standard Reference, Release 28:** `FOOD_DES.txt` and `ABBREV.txt`, taken from
   the npm package `fda-nutrient-database` 1.0.2. Includes serving weights.
-- **Food survey dishes (FNDDS):** taken from the Python package `pyfooda` 0.6.0.
-  This copy has no serving weights, so these foods start at 100 g.
+- **Food survey dishes (FNDDS), October 2024:** the "Survey Foods" JSON file from
+  https://fdc.nal.usda.gov/download-datasets. Includes USDA's typical serving.
 
 `common.txt` is the short list of everyday foods shown first, with plain names
 and usual servings. Baby food and formula are left out.

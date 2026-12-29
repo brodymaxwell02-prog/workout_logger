@@ -56,6 +56,27 @@ def row(name, food, portions, also=''):
     return [name, *food, units, r1(n) if n == round(n, 1) else n, i, also]
 
 
+def survey_portions(food):
+    """USDA's typical amount first, then up to five other sizes."""
+    usual, units = None, []
+    for p in food['foodPortions']:
+        text, grams = p['portionDescription'], p['gramWeight']
+        if text == 'Quantity not specified':
+            usual = grams
+        elif not re.search('inch|guideline|yields', text, re.I):
+            u = unit(re.sub(', (NFS|any size)', '', text).replace('MCD', 'McD'), grams)
+            if u:
+                units.append(u)
+    if usual:
+        for n in 1, 2, 3, 4, .5, 1.5:
+            same = [u for u in units if abs(u[1] * n - usual) < .6]
+            if same:
+                units.remove(same[0])
+                return [(same[0][0], same[0][1], n), *units[:5]]
+        return [('usual serving', usual, 1), *units[:5]]
+    return units[:6]
+
+
 names, facts = table('FOOD_DES.txt'), table('ABBREV.txt')
 nutrition = lambda p: [round(float(p[3] or 0)), r1(p[4]), r1(p[7]), r1(p[5])]
 own = lambda p: [unit(p[-4], p[-5]), unit(p[-2], p[-3])]
@@ -77,13 +98,16 @@ for i, p in names.items():
         seen.add(p[2].lower())
         rest.append(row(p[2], nutrition(facts[i]), own(facts[i])))
 sr = len(rest)
-for x in json.load(open(survey_file)):
-    if not x['data_type'].startswith('survey') or re.search('baby|formula|human milk', (x['food_category'] + x['foodName']).lower()):
+with open(survey_file) as f:
+    survey = json.load(f)['SurveyFoods']
+for x in survey:
+    if re.search('baby|formula|human milk|as ingredient|industrial', (x['wweiaFoodCategory']['wweiaFoodCategoryDescription'] + x['description']).lower()):
         continue
-    name = re.sub(', NFS$', '', x['foodName'])
+    name = re.sub(', NFS$', '', x['description'])
     if name.lower() not in seen:
         seen.add(name.lower())
-        rest.append(row(name, [round(float(x['Energy'])), r1(x['Protein']), r1(x['Carbohydrate']), r1(x['Total fat'])], []))
+        n = {q['nutrient']['number']: q.get('amount', 0) for q in x['foodNutrients']}
+        rest.append(row(name, [round(n['208']), r1(n['203']), r1(n['205']), r1(n['204'])], survey_portions(x)))
 rest.sort(key=lambda r: (len(r[0]), r[0]))
 
 os.makedirs(out, exist_ok=True)
