@@ -16,7 +16,16 @@ const save = async (cache, [path, sha]) => {
 };
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((cache) => Promise.all(Object.entries(FILES).map((f) => save(cache, f)))));
+  e.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      const results = await Promise.allSettled(Object.entries(FILES).map((f) => save(cache, f)));
+      const failed = results.find((r) => r.status === 'rejected');
+      if (!failed) return;
+      await caches.delete(CACHE);
+      throw failed.reason;
+    })(),
+  );
 });
 
 self.addEventListener('activate', (e) => {

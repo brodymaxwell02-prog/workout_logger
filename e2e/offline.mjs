@@ -35,16 +35,22 @@ await run('offline', async ({ server, phone, ok }) => {
     if (file.endsWith('/app/sw.js')) return body.toString().replace(/VERSION = '\w+'/, "VERSION = 'broken'");
     if (file.endsWith('/app/index.html')) return `${body}<!-- half updated -->`;
   };
+  await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r.addEventListener('updatefound', () => {
+    const worker = r.installing;
+    worker.addEventListener('statechange', () => (window.ended = worker.state));
+  })));
   await look();
-  await page.waitForTimeout(1500);
-  ok('a half-updated website is not saved', (await page.getByText('Update ready').count()) === 0 && !(await page.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => !!r.waiting))));
+  await page.waitForFunction(() => window.ended, null, { timeout: 30_000 });
+  const half = await page.evaluate(async () => ({ ended: window.ended, copies: await caches.keys() }));
+  ok('a half-updated website is not saved and leaves nothing behind', half.ended === 'redundant' && half.copies.length === 1 && !half.copies[0].includes('broken') && (await page.getByText('Update ready').count()) === 0, JSON.stringify(half));
   server.edit = (file, body) => (file.endsWith('/app/sw.js') ? body.toString().replace(/VERSION = '\w+'/, "VERSION = 'next'") : undefined);
   await look();
   await page.getByText('Update ready').waitFor();
   ok('a new version is offered and does not reload by itself', (await page.evaluate(() => window.stay)) === 1);
   await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Update now' }).click()]);
   await title(page, 'Profile');
-  ok('tapping Update moves to it, once', (await page.getByText('Update ready').count()) === 0 && (await page.evaluate(() => caches.keys().then((k) => k.join()))) === 'workout-logger-next');
+  const after = { offered: await page.getByText('Update ready').count(), copies: await page.evaluate(() => caches.keys().then((k) => k.join())) };
+  ok('tapping Update moves to it, once', !after.offered && after.copies === 'workout-logger-next', JSON.stringify(after));
   ok('settings survive the update', (await page.getByRole('button', { name: 'Light' }).getAttribute('aria-pressed')) === 'true');
 
   await page.goto(`${server.origin}/workout_logger/`);

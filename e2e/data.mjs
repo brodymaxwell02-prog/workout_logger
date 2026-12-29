@@ -47,7 +47,7 @@ await run('data', async ({ server, phone, ok, engine }) => {
   await page.getByRole('button', { name: 'Delete all my data' }).click();
   await page.getByRole('button', { name: 'Delete everything for good' }).click();
   await page.getByText('Everything is deleted.').waitFor();
-  ok('deleting leaves nothing in the database', (await records(page)).length === 0 && (await on('Dark')) === 'true');
+  ok('deleting leaves nothing in the database', (await records(page)).length === 0 && (await page.evaluate(() => localStorage.length)) === 0 && (await on('Dark')) === 'true');
   await page.reload();
   await title(page, 'Profile');
   ok('still empty after reopening', (await records(page)).length === 0);

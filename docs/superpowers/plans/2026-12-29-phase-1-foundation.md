@@ -43,7 +43,7 @@
 - Produces: `Rec = { kind: Kind; id: string; updatedAt: number; data: unknown }`, `KINDS: readonly Kind[]` (phase 1: `'settings'`)
 - Produces: `Store = { all(kind?): Promise<Rec[]>; get(kind, id): Promise<Rec|undefined>; write(ops: Op[]): Promise<void>; close(): Promise<void> }`, `Op = { put: Rec } | { remove: { kind, id } } | { clear: true }`. One `write` is all or nothing.
 - Produces: `makeBackup(recs, now: Date): string`, `readBackup(text): { ok: true; recs: Rec[] } | { ok: false; why: string }`
-- Produces: `openStore(): Promise<Store>`
+- Produces: `openStore(): Promise<Store>`. In browsers it adds `withPending` (`src/data/pending.ts`), which finishes changes the app closed on.
 
 - [x] **Step 1:** Write failing tests. Settings: missing, wrong-type and out-of-range values fall back per field; rest clamps to 15 to 600. Backup: round trip; not JSON, another app's file, version 2, unknown kind, duplicate or malformed record all refused with a plain sentence. Store, run against both versions: put and get, overwrite, remove leaves nothing behind, clear, a failing op in a batch leaves the store unchanged, data survives close and reopen.
 - [x] **Step 2:** Run `npx vitest run`. Expected: FAIL, modules not found.
