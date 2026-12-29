@@ -129,6 +129,59 @@ elif name == 'bodyweight':
     rod(-1.95, 1.95, .11, STEEL).location = (0, 0, 1.7)
     for x in (-.95, .95): rod(-.36, .36, .17, ACC, .04).location = (x, 0, 1.7)
     az, el = 28, 10
+elif name == 'plate':
+    plate(0, 2.25, .6); az, el = 62, 12
+elif name == 'medicineball':
+    lathe([(1.5*math.sin(t), max(.0001, 1.5*math.cos(t))) for t in [math.radians(q) for q in range(-90, 91, 5)]], RUB, closed=False)
+    for t in (0, math.pi/2):
+        o = lathe([(-.1, 1.48), (-.1, 1.53), (.1, 1.53), (.1, 1.48)], ACC); o.rotation_euler = Euler((0, 0, t))
+    az, el = 35, 25
+elif name == 'exerciseball':
+    lathe([(1.5*math.sin(t), max(.0001, 1.5*math.cos(t))) for t in [math.radians(q) for q in range(-90, 91, 5)]], ACC, closed=False).rotation_euler = Euler((0, -math.pi/2, 0))
+    for q in range(-60, 61, 15):
+        t = math.radians(q); r0 = 1.5*math.cos(t)
+        o = lathe([(-.03, r0-.03), (-.03, r0+.025), (.03, r0+.025), (.03, r0-.03)], ACC); o.rotation_euler = Euler((0, -math.pi/2, 0)); o.location.z = 1.5*math.sin(t)
+    az, el = 30, 16
+elif name == 'suspension':
+    for x in (-1, 1):
+        o = lathe([(.12*math.cos(q), .8+.12*math.sin(q)) for q in [i*math.pi/8 for i in range(16)]], ACC, 0, 96); o.rotation_euler = Euler((0, 0, math.pi/2+.35*x)); o.location = (x, 0, -1)
+        box((x, 0, 1.1), (.24, .06, 2.7), RUB, .02); box((x, 0, .75), (.36, .16, .3), STEEL, .04)
+    rod(-1.7, 1.7, .13, STEEL).location = (0, 0, 2.5)
+    az, el = 22, 8
+elif name == 'ezbar':
+    tube([(-2.6, 0, 0), (-1.8, 0, 0), (-1.25, 0, .42), (-.6, 0, 0), (0, 0, .3), (.6, 0, 0), (1.25, 0, .42), (1.8, 0, 0), (2.6, 0, 0)], .11, KNURL)
+    for q in (-1, 1):
+        a, b = sorted((q*2.6, q*3.9)); rod(a, b, .2, STEEL, .04)
+        plate(q*2.9, 1.15, .34); a, b = sorted((q*3.12, q*3.36)); rod(a, b, .34, ACC, .05)
+    az, el = 34, 26
+elif name == 'trapbar':
+    for a, b in [((-1.5, 1.1), (1.5, 1.1)), ((-1.5, -1.1), (1.5, -1.1)), ((-1.5, 1.1), (-2.4, 0)), ((-1.5, -1.1), (-2.4, 0)), ((1.5, 1.1), (2.4, 0)), ((1.5, -1.1), (2.4, 0))]:
+        v = Vector((*b, 0)) - Vector((*a, 0)); o = rod(-.08, v.length+.08, .1, IRON); o.location = (*a, 0); o.rotation_euler = Euler((0, 0, math.atan2(v.y, v.x)))
+    for x in (-1, 1):
+        o = rod(-1.05, 1.05, .1, IRON); o.rotation_euler = Euler((0, 0, math.pi/2)); o.location = (x*1.05, 0, 0)
+        o = rod(-.42, .42, .14, ACC, .04); o.rotation_euler = Euler((0, 0, math.pi/2)); o.location = (x*1.05, 0, 0)
+        a, b = sorted((x*2.35, x*3.7)); rod(a, b, .2, STEEL, .04); plate(x*2.85, 1.3, .36)
+    az, el = 32, 34
+elif name == 'landmine':
+    g = bpy.data.objects.new('g', None); sc.collection.objects.link(g); n0 = len(objs)
+    rod(-2.8, 1.7, .12, KNURL); rod(1.7, 3.3, .22, STEEL, .04); rod(1.6, 1.76, .36, STEEL, .04); plate(2.05, 1.5, .42); rod(2.32, 2.6, .38, ACC, .05)
+    for o in objs[n0:]: o.parent = g
+    g.rotation_euler = Euler((0, math.radians(-24), 0))
+    box((-3, 0, -1.5), (1.5, 1.3, .16), IRON); box((-2.9, 0, -1.28), (.5, .5, .4), ACC, .06)
+    az, el = 32, 16
+elif name == 'smithmachine':
+    for x in (-1.9, 1.9):
+        box((x, .5, 0), (.26, .26, 5.4), IRON, .05); up(-2.6, 2.6, .07, STEEL, x, 0); box((x, .1, -2.7), (.34, 2.2, .24), IRON, .05); box((x, .2, 2.65), (.3, .9, .2), IRON, .05)
+        box((x, 0, .5), (.3, .3, .46), ACC, .05); plate(x*1.36, 1.05, .32)
+    box((0, .5, 2.65), (3.9, .26, .22), IRON, .05); rod(-3.0, 3.0, .1, STEEL).location = (0, 0, .5)
+    for o in objs:
+        if abs(o.location.z) < .001 and len(o.data.vertices) > 400 and max(v.co.y for v in o.data.vertices) > .15 and max(abs(v.co.x) for v in o.data.vertices) > 2.2: o.location.z = .5
+    az, el = 28, 10
+elif name == 'sandbag':
+    o = lathe([(-1.75, .25), (-1.6, .72), (-1.2, .92), (0, .98), (1.2, .92), (1.6, .72), (1.75, .25)], RUB, closed=False); o.scale = (1, 1, .8)
+    for x in (-.75, .75): lathe([(-.13, .97), (-.13, 1.01), (.13, 1.01), (.13, .97)], ACC, x).scale = (1, 1.0, .82)
+    tube([(-.75, -.1, .78), (-.5, -.1, 1.15), (.5, -.1, 1.15), (.75, -.1, .78)], .08, ACC)
+    az, el = 30, 20
 
 def area(loc, size, power, col=(1, 1, 1), tgt=(0, 0, 0)):
     l = bpy.data.lights.new('a', 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = size; l.energy = power; l.color = col

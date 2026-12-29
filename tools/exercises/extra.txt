@@ -1,0 +1,290 @@
+# Name|Equipment|Muscle|Also works|Steps separated by ;|h = timed hold
+Bulgarian Split Squat|Dumbbell|Quads|Glutes, Hamstrings|Rest your back foot on a bench and hold dumbbells at your sides.;Lower until your front thigh is about level with the floor.;Drive up through your front foot.
+Barbell Bulgarian Split Squat|Barbell|Quads|Glutes, Hamstrings|Set the bar on your upper back and your rear foot on a bench.;Lower straight down with your weight on the front foot.;Push back up without bouncing.
+Bodyweight Bulgarian Split Squat|Bodyweight|Quads|Glutes|Rest your back foot on a bench or chair.;Lower until your front thigh is about level with the floor.;Push up through your front foot.
+Smith Machine Bulgarian Split Squat|Smith machine|Quads|Glutes|Set the bar on your upper back and your rear foot on a bench.;Lower under control along the bar path.;Drive up through the front foot.
+Smith Machine Reverse Lunge|Smith machine|Glutes|Quads, Hamstrings|Stand under the bar with it on your upper back.;Step one foot back and lower your knee toward the floor.;Push through the front foot to stand.
+Smith Machine Hip Thrust|Smith machine|Glutes|Hamstrings|Rest your upper back on a bench with the padded bar over your hips.;Drive your hips up until your body is level.;Pause, then lower.
+Smith Machine Romanian Deadlift|Smith machine|Hamstrings|Glutes, Lower back|Hold the bar at your hips with soft knees.;Push your hips back and lower the bar close to your legs.;Stand up by driving your hips forward.
+Smith Machine Good Morning|Smith machine|Hamstrings|Glutes, Lower back|Set the bar on your upper back with soft knees.;Push your hips back until your torso leans well forward.;Return by driving your hips forward.
+Smith Machine Front Squat|Smith machine|Quads|Glutes, Abs|Rest the bar on the front of your shoulders with elbows high.;Squat down keeping your chest up.;Drive up through your whole foot.
+Smith Machine JM Press|Smith machine|Triceps|Chest|Lie under the bar with a shoulder-width grip.;Lower the bar toward your upper neck by bending your elbows forward.;Press up by straightening your arms.
+Smith Machine Shrug|Smith machine|Traps|Forearms|Hold the bar in front of your thighs.;Lift your shoulders straight up.;Pause, then lower fully.
+Smith Machine Inverted Row|Smith machine|Middle back|Lats, Biceps|Set the bar at waist height and hang under it with a straight body.;Pull your chest to the bar.;Lower until your arms are straight.
+Smith Machine Drag Curl|Smith machine|Biceps|Forearms|Hold the bar with palms up against your thighs.;Pull your elbows back as you drag the bar up your body.;Lower slowly.
+Smith Machine Sumo Squat|Smith machine|Quads|Glutes, Inner thighs|Stand wide with toes turned out and the bar on your upper back.;Sit straight down between your knees.;Stand by pushing the floor apart.
+Pendulum Squat|Machine|Quads|Glutes|Set your shoulders under the pads and feet on the platform.;Lower as deep as you can with your back flat on the pad.;Press up without locking hard.
+Belt Squat|Machine|Quads|Glutes|Attach the belt around your hips and stand on the platform.;Squat down with your chest up.;Drive up through your whole foot.
+V-Squat Machine|Machine|Quads|Glutes|Set your shoulders under the pads with your back supported.;Lower until your thighs are at least level.;Press up through your whole foot.
+Reverse V-Squat|Machine|Glutes|Quads, Hamstrings|Face the machine with your shoulders under the pads.;Push your hips back as you lower.;Drive your hips forward to stand.
+Reverse Hack Squat|Machine|Glutes|Quads, Hamstrings|Face the pad with your shoulders under the supports.;Push your hips back and lower with a flat back.;Drive up through your heels.
+Linear Hack Squat|Machine|Quads|Glutes|Lie back on the sled with your feet shoulder width apart.;Lower until your knees are deeply bent.;Press up without locking hard.
+Single-Leg Press|Machine|Quads|Glutes|Place one foot in the middle of the plate.;Lower until your knee is bent about 90 degrees.;Press back up under control.
+Horizontal Leg Press|Machine|Quads|Glutes|Sit with your feet shoulder width on the plate.;Press until your legs are nearly straight.;Return slowly without letting the weights touch.
+Vertical Leg Press|Machine|Quads|Glutes, Hamstrings|Lie under the sled with your feet on the plate.;Lower with control, keeping your hips on the pad.;Press straight up.
+High and Wide Leg Press|Machine|Glutes|Hamstrings, Inner thighs|Place your feet high and wide on the plate.;Lower deep while your hips stay on the pad.;Press through your heels.
+Hip Thrust Machine|Machine|Glutes|Hamstrings|Set the pad or belt across your hips and your back on the support.;Drive your hips up until your body is level.;Squeeze, then lower slowly.
+Glute Kickback Machine|Machine|Glutes|Hamstrings|Set one foot on the plate and brace on the pads.;Push your leg straight back.;Return without letting the weight rest.
+Standing Hip Abduction Machine|Machine|Glutes|None|Stand tall with the pad on the outside of your leg.;Push your leg out to the side.;Return slowly.
+Multi-Hip Machine Extension|Machine|Glutes|Hamstrings|Set the roller behind your thigh and hold the handles.;Press your leg back.;Return with control.
+Seated Single-Leg Curl|Machine|Hamstrings|Calves|Sit with the pad above your heel and brace.;Curl one leg down and back.;Return slowly.
+Kneeling Leg Curl|Machine|Hamstrings|Calves|Kneel on the pad with the roller behind your ankle.;Curl your heel toward your glutes.;Lower slowly.
+Nordic Hamstring Curl|Bodyweight|Hamstrings|Glutes, Calves|Kneel with your ankles held down and your body straight.;Lower forward as slowly as you can.;Catch yourself with your hands and push back up.
+Assisted Nordic Curl|Bands|Hamstrings|Glutes|Loop a band around your chest and anchor it behind you.;Lower forward slowly with a straight body.;Let the band help you back up.
+Sissy Squat|Bodyweight|Quads|None|Hold something for balance and rise onto your toes.;Lean back as your knees travel forward.;Return by squeezing your thighs.
+Sissy Squat Machine|Machine|Quads|None|Lock your feet and calves into the pads.;Sit back while keeping your torso upright.;Drive up by straightening your knees.
+Reverse Nordic Curl|Bodyweight|Quads|Abs|Kneel tall with your hips straight.;Lean back slowly without bending at the hips.;Pull yourself up with your thighs.
+Pistol Squat|Bodyweight|Quads|Glutes, Abs|Stand on one leg with the other held out in front.;Lower all the way down with your heel flat.;Drive back up on the same leg.
+Assisted Pistol Squat|Suspension|Quads|Glutes|Hold the straps and lift one foot in front.;Squat on the other leg, using your arms as little as you can.;Stand back up.
+Shrimp Squat|Bodyweight|Quads|Glutes|Stand on one leg and hold your other foot behind you.;Lower until your back knee touches the floor.;Drive up through your front foot.
+Cossack Squat|Bodyweight|Inner thighs|Quads, Glutes|Stand very wide with your toes slightly out.;Sit into one leg while the other stays straight.;Push back up and switch sides.
+Goblet Cossack Squat|Kettlebell|Inner thighs|Quads, Glutes|Hold a kettlebell at your chest and stand very wide.;Sit into one leg while the other stays straight.;Push back up and switch sides.
+Skater Squat|Bodyweight|Quads|Glutes|Stand on one leg with the other bent behind you.;Lower until your back knee nears the floor.;Drive back up.
+Wall Sit|Bodyweight|Quads|Glutes|Slide down a wall until your knees are bent 90 degrees.;Press your back flat and hold.|h
+Jump Squat|Bodyweight|Quads|Glutes, Calves|Squat down with your arms back.;Jump as high as you can.;Land softly and go into the next rep.
+Reverse Lunge|Bodyweight|Quads|Glutes, Hamstrings|Step one foot back.;Lower until both knees are bent about 90 degrees.;Push through the front foot to stand.
+Lateral Lunge|Bodyweight|Inner thighs|Quads, Glutes|Step wide to one side.;Sit your hips back over that foot.;Push off to return.
+Dumbbell Lateral Lunge|Dumbbell|Inner thighs|Quads, Glutes|Hold dumbbells and step wide to one side.;Sit your hips back over that foot.;Push off to return.
+Curtsy Lunge|Dumbbell|Glutes|Quads, Inner thighs|Hold dumbbells at your sides.;Step one foot back and across behind the other.;Lower, then drive up through the front foot.
+Dumbbell Walking Lunge|Dumbbell|Quads|Glutes, Hamstrings|Hold dumbbells at your sides and step forward.;Lower your back knee toward the floor.;Step straight into the next lunge.
+Front Foot Elevated Split Squat|Dumbbell|Quads|Glutes|Stand with your front foot on a low step.;Lower your back knee below the step height.;Drive up through the front foot.
+Poliquin Step-up|Dumbbell|Quads|None|Stand on a low, heel-raised step with one foot.;Lower the other heel to the floor slowly.;Straighten your knee to rise.
+Heel-Elevated Goblet Squat|Dumbbell|Quads|Glutes|Set your heels on small plates and hold a dumbbell at your chest.;Squat straight down with an upright torso.;Drive up through your whole foot.
+Pause Squat|Barbell|Quads|Glutes, Lower back|Squat down as normal with the bar on your upper back.;Hold the bottom for two to three seconds while braced.;Drive up.
+Tempo Squat|Barbell|Quads|Glutes|Set the bar on your upper back.;Take three to five seconds to lower.;Stand up at normal speed.
+Pin Squat|Barbell|Quads|Glutes|Set the safety pins at your chosen depth.;Lower the bar until it rests on the pins.;Brace and stand up from a dead stop.
+Low Bar Squat|Barbell|Quads|Glutes, Hamstrings, Lower back|Set the bar across your rear shoulders, below the bony ridge.;Push your hips back as you squat.;Drive your hips up to stand.
+High Bar Squat|Barbell|Quads|Glutes|Set the bar on top of your traps.;Squat between your hips with an upright torso.;Drive up through your whole foot.
+Safety Bar Squat|Barbell|Quads|Glutes, Upper back|Set the padded bar on your shoulders and hold the handles.;Squat down while keeping your chest up.;Drive back up.
+Sumo Squat|Dumbbell|Glutes|Inner thighs, Quads|Stand wide with toes out, holding a dumbbell between your legs.;Sit straight down.;Stand and squeeze your glutes.
+Landmine Squat|Landmine|Quads|Glutes, Abs|Hold the end of the bar at your chest.;Squat down leaning slightly into the bar.;Drive up through your whole foot.
+Landmine Hack Squat|Landmine|Quads|Glutes|Rest the bar end on one shoulder and lean back into it.;Squat down with your feet slightly forward.;Press back up.
+Landmine Reverse Lunge|Landmine|Glutes|Quads|Hold the bar end at one shoulder.;Step back into a lunge.;Drive up through the front foot.
+Landmine Romanian Deadlift|Landmine|Hamstrings|Glutes|Hold the bar end with both hands at your hips.;Push your hips back with a flat back.;Stand by driving your hips forward.
+Landmine Single-Leg Romanian Deadlift|Landmine|Hamstrings|Glutes|Hold the bar end in one hand and stand on the opposite leg.;Hinge forward with your free leg behind you.;Return to standing.
+Landmine Press|Landmine|Shoulders|Chest, Triceps|Hold the bar end at one shoulder.;Press up and forward until your arm is straight.;Lower to your shoulder.
+Half-Kneeling Landmine Press|Landmine|Shoulders|Chest, Abs|Kneel on one knee with the bar end at that shoulder.;Press up and forward while staying tall.;Lower slowly.
+Landmine Chest Press|Landmine|Chest|Shoulders, Triceps|Hold the bar end with both hands at your chest.;Press out and up, squeezing your hands together.;Return to your chest.
+Landmine Row|Landmine|Middle back|Lats, Biceps|Straddle the bar and hold it near the end.;Pull it to your stomach with a flat back.;Lower until your arms are straight.
+Meadows Row|Landmine|Lats|Middle back, Biceps|Stand beside the bar end in a staggered stance.;Pull the end toward your hip with your elbow out.;Lower to a full stretch.
+Landmine Thruster|Landmine|Full body|Quads, Shoulders|Hold the bar end at your chest and squat.;Stand up fast and press the bar overhead.;Lower into the next rep.
+Landmine Rainbow|Landmine|Obliques|Abs, Shoulders|Hold the bar end overhead with straight arms.;Swing it in an arc to one hip.;Bring it back and over to the other side.
+Trap Bar Romanian Deadlift|Trap bar|Hamstrings|Glutes, Lower back|Stand tall inside the bar.;Push your hips back with soft knees.;Stand by driving your hips forward.
+Trap Bar Shrug|Trap bar|Traps|Forearms|Stand inside the bar with your arms straight.;Lift your shoulders straight up.;Pause, then lower fully.
+Trap Bar Jump|Trap bar|Quads|Glutes, Calves|Stand inside a light bar with soft knees.;Dip and jump as high as you can.;Land softly and reset.
+Trap Bar Carry|Trap bar|Full body|Forearms, Traps|Lift the bar and stand tall.;Walk with short, steady steps.;Set it down with a flat back.
+Trap Bar Overhead Press|Trap bar|Shoulders|Triceps|Hold the bar at shoulder height with palms facing in.;Press straight overhead.;Lower to your shoulders.
+B-Stance Romanian Deadlift|Dumbbell|Hamstrings|Glutes|Set one foot slightly behind you on its toes.;Hinge over your front leg with a flat back.;Stand by driving your hips forward.
+Single-Leg Romanian Deadlift|Dumbbell|Hamstrings|Glutes|Stand on one leg holding dumbbells.;Hinge forward as your free leg moves back.;Return to standing tall.
+Dumbbell Romanian Deadlift|Dumbbell|Hamstrings|Glutes, Lower back|Hold dumbbells in front of your thighs.;Push your hips back with soft knees.;Stand by driving your hips forward.
+Dumbbell Deadlift|Dumbbell|Glutes|Hamstrings, Quads, Lower back|Stand with dumbbells beside your feet.;Grip them with a flat back.;Push the floor away to stand.
+Dumbbell Sumo Deadlift|Dumbbell|Glutes|Inner thighs, Hamstrings|Stand wide with a dumbbell between your feet.;Grip it with a flat back.;Stand and squeeze your glutes.
+Kettlebell Deadlift|Kettlebell|Glutes|Hamstrings, Lower back|Stand over the kettlebell with a flat back.;Grip it and push the floor away.;Stand tall, then set it down.
+Kettlebell Romanian Deadlift|Kettlebell|Hamstrings|Glutes|Hold the kettlebell in front of your hips.;Push your hips back with soft knees.;Stand by driving your hips forward.
+Suitcase Deadlift|Kettlebell|Glutes|Obliques, Forearms|Set a kettlebell beside one foot.;Lift it without leaning to either side.;Lower it the same way.
+Paused Deadlift|Barbell|Lower back|Glutes, Hamstrings|Start a normal deadlift.;Pause for two seconds just below your knees.;Finish by standing tall.
+Snatch-Grip Deadlift|Barbell|Upper back|Glutes, Hamstrings|Take a very wide grip on the bar.;Brace with your back flat and chest up.;Stand tall, keeping the bar close.
+Block Pull|Barbell|Lower back|Glutes, Traps|Set the bar on blocks near knee height.;Brace and grip the bar.;Stand tall and lock your hips.
+Barbell Single-Leg Hip Thrust|Barbell|Glutes|Hamstrings|Set up as for a hip thrust with one foot on the floor.;Drive your hips up through that foot.;Lower with level hips.
+Dumbbell Hip Thrust|Dumbbell|Glutes|Hamstrings|Rest your upper back on a bench with a dumbbell on your hips.;Drive your hips up until your body is level.;Lower slowly.
+B-Stance Hip Thrust|Barbell|Glutes|Hamstrings|Set up as for a hip thrust with one foot slightly forward.;Drive mostly through the back foot.;Lower with level hips.
+Single-Leg Hip Thrust|Bodyweight|Glutes|Hamstrings|Rest your upper back on a bench with one foot down.;Drive your hips up through that foot.;Lower slowly.
+Frog Pump|Bodyweight|Glutes|None|Lie on your back with the soles of your feet together.;Drive your hips up and squeeze.;Lower and repeat quickly.
+Fire Hydrant|Bodyweight|Glutes|None|Start on your hands and knees.;Lift one knee out to the side.;Lower without shifting your weight.
+Donkey Kick|Bodyweight|Glutes|Hamstrings|Start on your hands and knees.;Push one heel up toward the ceiling.;Lower without arching your back.
+Clamshell|Bands|Glutes|None|Lie on your side with a band above your knees.;Open your top knee with your feet together.;Close slowly.
+Banded Lateral Walk|Bands|Glutes|None|Put a band around your legs and bend your knees slightly.;Step sideways without letting your knees cave in.;Keep tension on the band.
+Banded Glute Bridge|Bands|Glutes|Hamstrings|Put a band above your knees and lie on your back.;Drive your hips up while pushing your knees out.;Lower slowly.
+Cable Hip Abduction|Cable|Glutes|None|Clip the ankle strap to the leg farthest from the pulley.;Lift that leg out to the side.;Return slowly.
+Cable Romanian Deadlift|Cable|Hamstrings|Glutes|Hold a low cable bar and step back.;Push your hips back with a flat back.;Stand by driving your hips forward.
+Cable Goblet Squat|Cable|Quads|Glutes|Hold a low cable attachment at your chest.;Squat down with your chest up.;Drive up through your whole foot.
+Cable Leg Extension|Cable|Quads|None|Clip the ankle strap low and face away from the pulley.;Straighten your knee.;Return slowly.
+Cable Leg Curl|Cable|Hamstrings|Calves|Clip the ankle strap low and face the pulley.;Curl your heel toward your glutes.;Return slowly.
+Cable Hip Flexion|Cable|Hip flexors|Abs|Clip the ankle strap low and face away from the pulley.;Drive your knee up to hip height.;Lower slowly.
+45 Degree Back Extension|Bodyweight|Lower back|Glutes, Hamstrings|Set the pad just below your hip bones.;Lower your torso with a straight back.;Raise until your body is in line.
+Glute-Focused Back Extension|Bodyweight|Glutes|Hamstrings|Set the pad below your hips and turn your toes out.;Round your upper back slightly and lower.;Drive your hips into the pad to rise.
+Back Extension Machine|Machine|Lower back|Glutes|Sit with the pad across your upper back.;Push back until your torso is upright or slightly past.;Return slowly.
+Superman|Bodyweight|Lower back|Glutes, Shoulders|Lie face down with your arms overhead.;Lift your arms, chest and legs together.;Lower with control.
+Bird Dog|Bodyweight|Lower back|Abs, Glutes|Start on your hands and knees.;Reach one arm forward and the opposite leg back.;Return and switch sides.
+Leg Press Calf Raise, Single Leg|Machine|Calves|None|Place the ball of one foot on the bottom of the plate.;Press through your toes.;Lower to a full stretch.
+Single-Leg Calf Raise|Bodyweight|Calves|None|Stand on the edge of a step on one foot.;Rise as high as you can.;Lower to a full stretch.
+Bodyweight Calf Raise|Bodyweight|Calves|None|Stand on the edge of a step.;Rise as high as you can.;Lower until you feel a stretch.
+Donkey Calf Raise Machine|Machine|Calves|None|Bend at the hips with the pad on your lower back.;Rise onto your toes.;Lower to a full stretch.
+Tibialis Raise|Bodyweight|Shins|None|Lean your back on a wall with your feet forward.;Lift your toes toward your shins.;Lower slowly.
+Tibialis Raise Machine|Machine|Shins|None|Set your feet under the pad.;Pull your toes toward your shins.;Lower slowly.
+Pec Deck|Machine|Chest|Shoulders|Sit with your forearms or hands on the pads.;Bring them together in front of your chest.;Open slowly to a stretch.
+Seated Chest Press Machine|Machine|Chest|Triceps, Shoulders|Set the handles at mid-chest height.;Press until your arms are nearly straight.;Return slowly.
+Iso-Lateral Chest Press|Machine|Chest|Triceps, Shoulders|Sit with the handles at mid-chest.;Press both sides, or one at a time.;Return to a stretch.
+Iso-Lateral Incline Press|Machine|Chest|Shoulders, Triceps|Sit with the handles at upper-chest height.;Press up and slightly in.;Return slowly.
+Iso-Lateral Decline Press|Machine|Chest|Triceps|Sit with the handles at lower-chest height.;Press down and forward.;Return slowly.
+Smith Machine Guillotine Press|Smith machine|Chest|Triceps|Lie under the bar with a wide grip.;Lower the bar with control toward your upper chest.;Press up and keep your elbows wide.
+Incline Barbell Press, Close Grip|Barbell|Triceps|Chest, Shoulders|Lie on an incline bench with a shoulder-width grip.;Lower to your upper chest with elbows close.;Press up.
+Paused Bench Press|Barbell|Chest|Triceps, Shoulders|Lower the bar to your chest.;Hold it still for one to two seconds.;Press up.
+Spoto Press|Barbell|Chest|Triceps|Lower the bar until it is about an inch above your chest.;Hold it still for a second.;Press up.
+Larsen Press|Barbell|Chest|Triceps, Shoulders|Bench press with your legs held straight off the floor.;Lower to your chest with your back tight.;Press up without using your legs.
+Dumbbell Squeeze Press|Dumbbell|Chest|Triceps|Lie down and press two dumbbells together over your chest.;Lower them while still squeezing.;Press up.
+Incline Cable Fly, Low to High|Cable|Chest|Shoulders|Set both pulleys low.;Bring your hands up and together at eye level.;Lower slowly.
+High to Low Cable Fly|Cable|Chest|Shoulders|Set both pulleys high.;Bring your hands down and together near your hips.;Return to a stretch.
+Seated Cable Fly|Cable|Chest|Shoulders|Sit on a bench between the pulleys.;Bring your hands together at chest height.;Open slowly.
+Cable Press-Around|Cable|Chest|Shoulders|Stand side on to the pulley with the handle at your chest.;Press across your body past the middle.;Return slowly.
+Assisted Dip Machine|Machine|Chest|Triceps, Shoulders|Kneel or stand on the assist pad.;Lower until your elbows are bent about 90 degrees.;Press back up.
+Weighted Dip|Bodyweight|Chest|Triceps, Shoulders|Hang weight from a belt and support yourself on the bars.;Lower with a slight forward lean.;Press up until your arms are straight.
+Korean Dip|Bodyweight|Shoulders|Triceps, Chest|Support yourself with a bar behind your back.;Lower until your elbows are bent.;Press back up.
+Diamond Push-up|Bodyweight|Triceps|Chest|Set your hands together under your chest.;Lower with your elbows close.;Press up with a straight body.
+Archer Push-up|Bodyweight|Chest|Triceps, Shoulders|Set your hands very wide.;Lower toward one hand while the other arm stays straight.;Press up and switch sides.
+Typewriter Push-up|Bodyweight|Chest|Triceps, Shoulders|Lower into a wide push-up over one hand.;Slide across to the other hand while staying low.;Press up.
+Pseudo Planche Push-up|Bodyweight|Shoulders|Chest, Triceps|Set your hands by your waist and lean forward.;Lower while keeping the lean.;Press up.
+Pike Push-up|Bodyweight|Shoulders|Triceps|Raise your hips so your body forms an upside-down V.;Lower your head toward the floor.;Press back up.
+Elevated Pike Push-up|Bodyweight|Shoulders|Triceps|Set your feet on a box and raise your hips.;Lower your head toward the floor.;Press back up.
+Hindu Push-up|Bodyweight|Chest|Shoulders, Triceps|Start with your hips high.;Swoop your chest down and forward, then up.;Push your hips back to the start.
+Dive Bomber Push-up|Bodyweight|Chest|Shoulders, Triceps|Start with your hips high.;Swoop your chest down, forward and up.;Reverse the same path back.
+Spiderman Push-up|Bodyweight|Chest|Abs, Triceps|Lower into a push-up.;Bring one knee toward your elbow as you go down.;Press up and switch sides.
+Clapping Push-up|Bodyweight|Chest|Triceps, Shoulders|Lower into a push-up.;Push up hard enough to leave the floor and clap.;Land with soft elbows.
+Knee Push-up|Bodyweight|Chest|Triceps|Set your knees on the floor with a straight line from knees to head.;Lower your chest.;Press up.
+Deficit Push-up|Bodyweight|Chest|Triceps, Shoulders|Set your hands on blocks or handles.;Lower your chest below your hands.;Press up.
+Weighted Push-up|Bodyweight|Chest|Triceps, Shoulders|Place a plate on your upper back or wear a vest.;Lower with a straight body.;Press up.
+Banded Push-up|Bands|Chest|Triceps, Shoulders|Loop a band across your back and hold the ends.;Lower with a straight body.;Press up against the band.
+Ring Push-up|Suspension|Chest|Triceps, Abs|Hold the rings with straight arms and a straight body.;Lower with your elbows close.;Press up and turn the rings out.
+Ring Fly|Suspension|Chest|Shoulders|Hold the rings in a push-up position.;Open your arms wide with soft elbows.;Squeeze back together.
+Handstand Hold|Bodyweight|Shoulders|Abs, Triceps|Kick up against a wall or balance freely.;Push tall through your shoulders and hold.|h
+Handstand Walk|Bodyweight|Shoulders|Abs, Triceps|Kick up into a handstand.;Take small steps with your hands.;Keep your body tight.
+Wall Walk|Bodyweight|Shoulders|Abs, Chest|Start face down with your feet at a wall.;Walk your feet up as your hands move in.;Walk back down with control.
+Planche Lean|Bodyweight|Shoulders|Abs, Chest|Start in a push-up position with your hands turned out.;Lean forward past your hands and hold.|h
+Tuck Planche|Bodyweight|Shoulders|Abs, Chest|Set your hands on the floor or handles.;Lift your tucked knees with straight arms and hold.|h
+Straddle Planche|Bodyweight|Shoulders|Abs, Chest|Lean forward over straight arms.;Hold your body level with your legs spread.|h
+Full Planche|Bodyweight|Shoulders|Abs, Chest|Lean forward over straight arms.;Hold your whole body level with your legs together.|h
+Bent-Arm Elbow Lever|Bodyweight|Abs|Shoulders|Rest your body on your bent elbows.;Balance with your legs straight and hold.|h
+Neutral-Grip Pull-up|Bodyweight|Lats|Biceps, Middle back|Hang with your palms facing each other.;Pull until your chin clears your hands.;Lower all the way.
+Assisted Pull-up Machine|Machine|Lats|Biceps, Middle back|Kneel or stand on the assist pad and grip the bar.;Pull until your chin clears the bar.;Lower until your arms are straight.
+Weighted Chin-up|Bodyweight|Lats|Biceps|Hang weight from a belt and grip with palms toward you.;Pull until your chin clears the bar.;Lower all the way.
+Negative Pull-up|Bodyweight|Lats|Biceps|Step or jump up so your chin is over the bar.;Lower as slowly as you can.;Step back up and repeat.
+Archer Pull-up|Bodyweight|Lats|Biceps, Middle back|Take a wide grip.;Pull toward one hand while the other arm straightens.;Lower and switch sides.
+Typewriter Pull-up|Bodyweight|Lats|Biceps, Middle back|Pull up with a wide grip.;Slide side to side with your chin over the bar.;Lower with control.
+L-Sit Pull-up|Bodyweight|Lats|Abs, Biceps|Hang and lift your straight legs to hip height.;Pull until your chin clears the bar.;Lower while your legs stay up.
+Commando Pull-up|Bodyweight|Lats|Biceps, Abs|Grip the bar with one hand in front of the other.;Pull your head to one side of the bar.;Lower and switch sides.
+Towel Pull-up|Bodyweight|Lats|Forearms, Biceps|Hang a towel over the bar and grip the ends.;Pull until your chin is near your hands.;Lower all the way.
+Chest-to-Bar Pull-up|Bodyweight|Lats|Middle back, Biceps|Hang with straight arms.;Pull until your chest touches the bar.;Lower with control.
+Ring Muscle-up|Suspension|Full body|Lats, Chest, Triceps|Hang from the rings with a false grip.;Pull your chest to the rings and roll over them.;Press up until your arms are straight.
+Dead Hang|Bodyweight|Forearms|Lats|Hang from a bar with straight arms.;Relax your body, keep your grip and hold.|h
+Active Hang|Bodyweight|Lats|Forearms|Hang from a bar with straight arms.;Pull your shoulders down away from your ears and hold.|h
+Tuck Front Lever|Bodyweight|Lats|Abs|Hang and tuck your knees to your chest.;Lift until your back is level and hold.|h
+Front Lever|Bodyweight|Lats|Abs|Hang from a bar with straight arms.;Hold your whole body level, facing up.|h
+Front Lever Raise|Bodyweight|Lats|Abs|Hang with straight arms and a tight body.;Raise your body until it is level.;Lower slowly.
+Back Lever|Bodyweight|Shoulders|Back, Abs|Pass your legs through your arms from a hang.;Hold your body level, facing down.|h
+Skin the Cat|Suspension|Shoulders|Lats, Abs|Hang and lift your legs up and over behind you.;Lower to a comfortable shoulder stretch.;Pull back the same way.
+Human Flag|Bodyweight|Obliques|Lats, Shoulders|Grip a pole with one hand high and one low.;Push and pull to hold your body out sideways.|h
+Seal Row|Barbell|Middle back|Lats, Biceps|Lie face down on a raised bench.;Pull the bar to the bench.;Lower until your arms are straight.
+Dumbbell Seal Row|Dumbbell|Middle back|Lats, Biceps|Lie face down on a raised bench with dumbbells.;Pull them toward your hips.;Lower until your arms are straight.
+Pendlay Row|Barbell|Middle back|Lats, Biceps|Start each rep with the bar on the floor and your back level.;Pull fast to your lower chest.;Return the bar to the floor.
+Yates Row|Barbell|Lats|Biceps, Middle back|Lean forward slightly with palms up.;Pull the bar to your waist.;Lower with control.
+Chest-Supported Dumbbell Row|Dumbbell|Middle back|Lats, Biceps|Lie face down on an incline bench.;Pull the dumbbells toward your hips.;Lower to a full stretch.
+Chest-Supported T-Bar Row|Machine|Middle back|Lats, Biceps|Set your chest on the pad and grip the handles.;Pull toward your torso.;Lower to a full stretch.
+Chest-Supported Row Machine|Machine|Middle back|Lats, Biceps|Sit with your chest on the pad.;Pull the handles back and squeeze.;Return to a stretch.
+Seated Row Machine|Machine|Middle back|Lats, Biceps|Sit tall and grip the handles.;Pull toward your stomach.;Return until your arms are straight.
+Iso-Lateral Low Row|Machine|Lats|Middle back, Biceps|Sit with your chest on the pad.;Pull the handles low toward your hips.;Return to a full stretch.
+Iso-Lateral High Row|Machine|Lats|Middle back, Biceps|Reach up to the handles.;Pull down and back toward your ribs.;Return to a full stretch.
+Iso-Lateral Pulldown|Machine|Lats|Biceps|Sit with your thighs under the pad.;Pull the handles down to your shoulders.;Return to a full stretch.
+Lat Pulldown Machine|Machine|Lats|Biceps|Sit with your thighs under the pad.;Pull the handles to your upper chest.;Let them rise slowly.
+Pullover Machine|Machine|Lats|Chest, Triceps|Sit with your elbows or hands on the pads.;Drive them down in an arc to your hips.;Return to a stretch.
+Close-Grip Lat Pulldown|Cable|Lats|Biceps, Middle back|Grip a close handle with your thighs under the pad.;Pull to your upper chest.;Let it rise until your arms are straight.
+Neutral-Grip Lat Pulldown|Cable|Lats|Biceps|Grip a bar with palms facing each other.;Pull to your upper chest.;Let it rise slowly.
+Half-Kneeling Single-Arm Pulldown|Cable|Lats|Biceps|Kneel on one knee facing a high pulley.;Pull your elbow down to your hip.;Return to a full stretch.
+Lat Prayer|Cable|Lats|Triceps|Hold a rope on a high pulley and hinge forward.;Pull your hands to your hips with straight arms.;Return to a stretch.
+Single-Arm Cable Row|Cable|Lats|Middle back, Biceps|Hold one handle and sit or stand tall.;Pull your elbow back to your hip.;Return to a stretch.
+Wide-Grip Seated Cable Row|Cable|Middle back|Lats, Rear delts|Sit tall with a wide bar.;Pull to your lower chest with elbows out.;Return slowly.
+Kelso Shrug|Dumbbell|Middle back|Traps|Lie face down on an incline bench with dumbbells.;Squeeze your shoulder blades together with straight arms.;Relax to a stretch.
+Gorilla Row|Kettlebell|Middle back|Lats, Biceps, Abs|Hinge over two kettlebells on the floor.;Row one while pushing the other into the floor.;Switch sides.
+Renegade Row|Dumbbell|Middle back|Abs, Chest|Hold a push-up position on two dumbbells.;Row one to your hip without twisting.;Lower and switch sides.
+Prone Y Raise|Dumbbell|Traps|Shoulders|Lie face down on an incline bench.;Raise your arms up and out into a Y.;Lower slowly.
+Prone T Raise|Dumbbell|Middle back|Rear delts|Lie face down on an incline bench.;Raise your arms straight out to the sides.;Lower slowly.
+Cable Y Raise|Cable|Shoulders|Traps|Cross the cables from low pulleys.;Raise your arms up and out into a Y.;Lower slowly.
+Cable Lateral Raise|Cable|Shoulders|None|Stand side on to a low pulley.;Raise your arm out to shoulder height.;Lower slowly.
+Behind-the-Back Cable Lateral Raise|Cable|Shoulders|None|Run a low cable behind your back.;Raise your arm out to shoulder height.;Lower slowly.
+Lateral Raise Machine|Machine|Shoulders|None|Sit with your arms against the pads.;Raise them to shoulder height.;Lower slowly.
+Leaning Lateral Raise|Dumbbell|Shoulders|None|Hold a post and lean away with a dumbbell in the other hand.;Raise it to shoulder height.;Lower slowly.
+Lu Raise|Dumbbell|Shoulders|Traps|Hold light weights at your sides.;Raise your arms out and all the way overhead.;Lower with control.
+Banded Face Pull|Bands|Rear delts|Upper back|Anchor a band at face height.;Pull toward your forehead with high elbows.;Return slowly.
+Rear Delt Machine Fly|Machine|Rear delts|Upper back|Sit facing the pad with your arms out in front.;Open them wide to the sides.;Return slowly.
+Single-Arm Cable Rear Delt Fly|Cable|Rear delts|Upper back|Hold a cable across your body at shoulder height.;Pull your arm out and back.;Return slowly.
+Z Press|Barbell|Shoulders|Abs, Triceps|Sit on the floor with your legs straight.;Press the bar overhead without leaning back.;Lower to your collarbones.
+Seated Barbell Overhead Press|Barbell|Shoulders|Triceps|Sit with your back supported and the bar at your collarbones.;Press straight up.;Lower with control.
+Push Press, Dumbbell|Dumbbell|Shoulders|Quads, Triceps|Hold dumbbells at your shoulders and dip your knees.;Drive up and press overhead.;Lower to your shoulders.
+Bottoms-Up Kettlebell Press|Kettlebell|Shoulders|Forearms, Triceps|Hold a kettlebell upside down by the handle.;Press overhead while keeping it balanced.;Lower slowly.
+Iso-Lateral Shoulder Press|Machine|Shoulders|Triceps|Sit with the handles at shoulder height.;Press overhead.;Lower slowly.
+Viking Press|Machine|Shoulders|Triceps|Hold the handles at shoulder height.;Press up and slightly forward.;Lower slowly.
+Bayesian Curl|Cable|Biceps|Forearms|Face away from a low pulley with your arm behind you.;Curl without moving your elbow.;Lower to a full stretch.
+Cable Curl, Rope Hammer Single Arm|Cable|Biceps|Forearms|Hold one end of a rope on a low pulley.;Curl with your thumb up.;Lower slowly.
+Incline Cable Curl|Cable|Biceps|Forearms|Sit on an incline bench facing away from a low pulley.;Curl with your elbows behind your body.;Lower to a stretch.
+Waiter Curl|Dumbbell|Biceps|None|Hold one dumbbell upright with flat palms.;Curl it to chest height.;Lower slowly.
+Barbell 21s|Barbell|Biceps|Forearms|Curl the lower half of the movement seven times.;Curl the upper half seven times.;Finish with seven full curls.
+Inverted Curl|Suspension|Biceps|Back|Hang under the straps with palms up and a straight body.;Curl your hands to your forehead.;Lower slowly.
+Resistance Band Curl|Bands|Biceps|Forearms|Stand on a band and hold the ends.;Curl up without swinging.;Lower slowly.
+Cross-Body Cable Triceps Extension|Cable|Triceps|None|Hold a high cable from the opposite side.;Straighten your arm down and across.;Return slowly.
+Katana Triceps Extension|Cable|Triceps|None|Hold a low cable behind your head.;Straighten your arm up at an angle.;Return to a stretch.
+Dumbbell Skull Crusher|Dumbbell|Triceps|None|Lie down with dumbbells over your shoulders.;Bend your elbows to lower them beside your head.;Straighten your arms.
+Rolling Triceps Extension|Dumbbell|Triceps|None|Lie on the floor with dumbbells overhead.;Lower and roll your elbows back slightly.;Drive forward and straighten your arms.
+Overhead Triceps Extension Machine|Machine|Triceps|None|Sit with the handles behind your head.;Straighten your arms.;Return to a stretch.
+Bodyweight Skull Crusher|Bodyweight|Triceps|Abs|Lean on a fixed bar with straight arms.;Bend your elbows to bring your head under the bar.;Press back to straight arms.
+Banded Triceps Pushdown|Bands|Triceps|None|Anchor a band overhead.;Push down until your arms are straight.;Return slowly.
+Reverse-Grip Wrist Curl|Barbell|Forearms|None|Rest your forearms on a bench with palms down.;Raise the bar with your wrists.;Lower slowly.
+Hand Gripper|Other|Forearms|None|Set the gripper deep in your palm.;Close it fully.;Open slowly.
+Suitcase Carry|Dumbbell|Obliques|Forearms, Traps|Hold one heavy dumbbell at your side.;Walk tall without leaning.;Switch sides.
+Farmer's Carry, Dumbbell|Dumbbell|Forearms|Traps, Abs|Hold heavy dumbbells at your sides.;Walk tall with short steps.;Set them down safely.
+Overhead Carry|Kettlebell|Shoulders|Abs, Traps|Press a kettlebell overhead and lock your arm.;Walk tall with your ribs down.;Switch sides.
+Goblet Carry|Kettlebell|Abs|Upper back|Hold a kettlebell at your chest.;Walk tall with steady steps.;Keep your ribs down.
+Side Plank|Bodyweight|Obliques|Shoulders|Prop yourself on one forearm with your body straight.;Keep your hips up and hold.|h
+Copenhagen Plank|Bodyweight|Inner thighs|Obliques|Rest your top leg on a bench in a side plank.;Lift your hips and hold.|h
+Weighted Plank|Bodyweight|Abs|Shoulders|Set a plate on your back in a forearm plank.;Squeeze your glutes and hold.|h
+RKC Plank|Bodyweight|Abs|Glutes|Set up a forearm plank with your elbows slightly forward.;Squeeze everything as hard as you can and hold.|h
+Hollow Body Hold|Bodyweight|Abs|Hip flexors|Lie on your back and press it into the floor.;Lift your arms and legs slightly and hold.|h
+Hollow Rock|Bodyweight|Abs|Hip flexors|Get into a hollow body position.;Rock back and forth without changing shape.
+Arch Hold|Bodyweight|Lower back|Glutes|Lie face down with your arms overhead.;Lift your chest and legs and hold.|h
+L-Sit|Bodyweight|Abs|Hip flexors, Triceps|Support yourself on straight arms.;Lift your straight legs level and hold.|h
+V-Sit|Bodyweight|Abs|Hip flexors, Triceps|Support yourself on straight arms.;Lift your straight legs above hip height and hold.|h
+V-up|Bodyweight|Abs|Hip flexors|Lie flat with your arms overhead.;Lift your arms and legs to meet in the middle.;Lower slowly.
+Dragon Flag|Bodyweight|Abs|Hip flexors, Lats|Lie on a bench and hold it behind your head.;Lift your body in one straight line.;Lower slowly without bending at the hips.
+Toes-to-Bar|Bodyweight|Abs|Hip flexors, Lats|Hang from a bar.;Lift your feet until they touch it.;Lower with control.
+Hanging Knee Raise|Bodyweight|Abs|Hip flexors|Hang from a bar.;Lift your knees to your chest.;Lower without swinging.
+Hanging Windshield Wiper|Bodyweight|Obliques|Abs, Lats|Hang and lift your legs toward the bar.;Rotate them side to side.;Move slowly.
+Captain's Chair Leg Raise|Bodyweight|Abs|Hip flexors|Rest your forearms on the pads.;Lift your straight legs to hip height.;Lower slowly.
+Bicycle Crunch|Bodyweight|Obliques|Abs|Lie on your back with your hands by your head.;Bring one elbow toward the opposite knee.;Switch sides in a steady rhythm.
+Reverse Plank|Bodyweight|Glutes|Shoulders, Hamstrings|Sit with your hands behind you.;Lift your hips until your body is straight and hold.|h
+Bear Crawl|Bodyweight|Abs|Shoulders, Quads|Start on your hands and toes with knees just off the floor.;Crawl with the opposite hand and foot.;Keep your hips low.
+Bear Plank|Bodyweight|Abs|Shoulders, Quads|Start on your hands and knees.;Lift your knees an inch and hold.|h
+Plank Shoulder Tap|Bodyweight|Abs|Shoulders|Hold a push-up position with your feet wide.;Tap one shoulder with the opposite hand.;Switch without rocking your hips.
+Body Saw|Suspension|Abs|Shoulders|Set your feet in the straps in a forearm plank.;Rock your body back and forth.;Keep your hips level.
+Stir the Pot|Exercise ball|Abs|Shoulders|Rest your forearms on the ball in a plank.;Draw slow circles with your elbows.;Switch direction.
+Torso Rotation Machine|Machine|Obliques|Abs|Sit with your chest or arms against the pads.;Rotate to one side.;Return slowly.
+Cable Woodchop, Low to High|Cable|Obliques|Shoulders|Hold a low cable with both hands.;Rotate and lift it across your body.;Return slowly.
+Dumbbell Woodchop|Dumbbell|Obliques|Shoulders|Hold one dumbbell by one hip.;Lift it across to the opposite shoulder.;Return with control.
+Decline Weighted Sit-up|Plate|Abs|Hip flexors|Lock your feet on a decline bench and hold a plate.;Sit up with control.;Lower slowly.
+Dumbbell Thruster|Dumbbell|Full body|Quads, Shoulders|Hold dumbbells at your shoulders and squat.;Stand up fast and press overhead.;Lower into the next rep.
+Barbell Thruster|Barbell|Full body|Quads, Shoulders|Hold the bar on the front of your shoulders and squat.;Stand up fast and press overhead.;Lower into the next rep.
+Dumbbell Snatch|Dumbbell|Full body|Glutes, Shoulders|Stand over one dumbbell with a flat back.;Pull it up close to your body in one motion.;Catch it overhead with a straight arm.
+Devil's Press|Dumbbell|Full body|Chest, Glutes|Do a burpee with your hands on two dumbbells.;Swing them between your legs.;Lift them overhead in one motion.
+Man Maker|Dumbbell|Full body|Chest, Back, Shoulders|Do a push-up on two dumbbells, then row each side.;Jump your feet in and clean the dumbbells.;Squat and press.
+Burpee|Bodyweight|Full body|Chest, Quads|Drop your hands to the floor and jump your feet back.;Lower your chest, then push up.;Jump your feet in and jump up.
+Burpee Pull-up|Bodyweight|Full body|Lats, Chest|Do a burpee under a bar.;Jump up and grab it.;Pull until your chin clears the bar.
+Wall Ball|Medicine ball|Full body|Quads, Shoulders|Hold the ball at your chest and squat.;Stand up fast and throw it at a high target.;Catch it into the next squat.
+Medicine Ball Rotational Throw|Medicine ball|Obliques|Shoulders|Stand side on to a wall with the ball.;Rotate and throw it hard.;Catch it and reset.
+Sandbag Clean|Sandbag|Full body|Glutes, Back|Straddle the bag and grip it with a flat back.;Pull it up fast and drop your elbows under.;Catch it at your chest.
+Sandbag Squat|Sandbag|Quads|Glutes, Abs|Hold the bag at your chest.;Squat down with your chest up.;Drive back up.
+Sandbag Carry|Sandbag|Full body|Abs, Back|Lift the bag to your chest.;Walk tall with steady steps.;Set it down with a flat back.
+Zercher Carry|Barbell|Full body|Abs, Upper back|Hold the bar in the bend of your elbows.;Walk tall with short steps.;Set it down in a rack.
+Barbell Step-Down|Barbell|Quads|Glutes|Stand on a low box with the bar on your upper back.;Lower one heel to the floor slowly.;Straighten the standing leg.
+Zercher Deadlift|Barbell|Lower back|Glutes, Upper back|Hook the low bar in the bend of your elbows.;Brace hard before you lift.;Stand tall, then lower with control.
+Dumbbell Pullover, Decline|Dumbbell|Lats|Chest|Lie on a decline bench with one dumbbell over your chest.;Lower it behind your head.;Pull back over your chest.
+Neck Curl, Plate|Plate|Neck|None|Lie face up with your head off the bench and a light plate on your forehead.;Curl your chin toward your chest.;Lower slowly.
+Four-Way Neck Machine|Machine|Neck|Traps|Sit with your head against the pad.;Push smoothly in the chosen direction.;Return slowly.
+Plate Overhead Lunge|Plate|Quads|Shoulders, Glutes|Hold a plate overhead with straight arms.;Step into a lunge.;Push back to standing.
+Kettlebell Front Rack Lunge|Kettlebell|Quads|Glutes, Abs|Hold kettlebells at your shoulders.;Step into a lunge.;Drive through your front foot to stand.
+Kettlebell Clean and Press|Kettlebell|Full body|Shoulders, Glutes|Swing the bell back and bring it to your shoulder.;Press it overhead.;Lower and repeat.
+Ring Row|Suspension|Middle back|Lats, Biceps|Hang under the rings with a straight body.;Pull until the rings reach your ribs.;Lower with control.
+Suspension Y Fly|Suspension|Rear delts|Upper back|Lean back holding the straps.;Open your arms up into a Y.;Return slowly.
+Suspension Hamstring Curl|Suspension|Hamstrings|Glutes|Lie down with your heels in the straps and hips up.;Pull your heels toward you.;Return without dropping your hips.
+Suspension Triceps Extension|Suspension|Triceps|Abs|Lean forward holding the straps with straight arms.;Bend your elbows to bring your hands to your forehead.;Straighten your arms.
+Resistance Band Row|Bands|Middle back|Lats, Biceps|Anchor a band at chest height.;Pull the ends to your ribs.;Return slowly.
+Resistance Band Lat Pulldown|Bands|Lats|Biceps|Anchor a band overhead and kneel.;Pull the ends to your shoulders.;Return to a stretch.
+Resistance Band Deadlift|Bands|Glutes|Hamstrings|Stand on a band and hold the ends.;Hinge with a flat back.;Stand tall against the band.
+Resistance Band Chest Press|Bands|Chest|Triceps|Anchor a band behind you at chest height.;Press forward until your arms are straight.;Return slowly.
+Resistance Band Leg Curl|Bands|Hamstrings|Calves|Anchor a band low and loop it around your ankle.;Curl your heel toward your glutes.;Return slowly.

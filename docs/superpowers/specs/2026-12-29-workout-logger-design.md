@@ -22,7 +22,8 @@ accurate progress, analytics, customization, social.
 
 - Following, feeds, likes and comments. The data model leaves room for them.
 - App Store submission.
-- Cardio, distance and timed exercises. Sets are weight and reps.
+- Cardio and distance exercises. Sets are weight and reps, except that holds such
+  as planks log seconds in place of reps.
 - Exercise videos. Exercises have written instructions and a placeholder image.
 
 ## What would make this a failure
@@ -108,7 +109,8 @@ history. Signing out asks before removing anything not yet uploaded.
   becomes unreliable.
 - **Records:** heaviest weight, most reps at a weight, best estimated one-rep
   max, highest exercise volume in a workout, longest workout, and most total
-  weight in a workout. A tie is not a record. The first time an exercise is
+  weight in a workout. Exercises with no added weight use most reps, and holds use
+  longest time. A tie is not a record. The first time an exercise is
   logged sets a baseline and is not celebrated.
 - **Recalculation:** records are derived from sets and rebuilt for the affected
   exercises when a past workout changes.
@@ -145,8 +147,12 @@ above the tabs. Minimizing it leaves a bar showing the timer on every tab.
 - **Finish:** unchecked sets are listed and left out only after confirming.
   Discard always asks first.
 - **Workouts tab:** start, repeat, history list and monthly calendar.
-- **Exercise library:** instant search, with muscle and equipment filters. Opens
-  as a sheet while training, so the workout is never left.
+- **Exercise library:** 970 exercises, with instant search and muscle and
+  equipment filters. Common exercises come first, and search understands plurals
+  and gym shorthand such as "db" and "rdl". Opens as a sheet while training, so
+  the workout is never left. Built by `tools/exercises/` from a public domain
+  database plus exercises written for this app. That database's photos are not
+  used, because their ownership is unclear.
 - **Routines:** one tab per split: Push / Pull / Legs, Upper / Lower, Full Body,
   Bro Split, My routines, and any split the user names. The first four come with
   ready-made routines that can be edited or removed. The user follows one split,
