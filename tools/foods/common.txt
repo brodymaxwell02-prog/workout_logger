@@ -1,0 +1,96 @@
+# Name|USDA number|Serving|Grams|Also search for
+Egg|01123|1 large|50|whole raw
+Hard-Boiled Egg|01129|1 large|50|
+Scrambled Eggs|01132|2 large|122|
+Egg White|01124|1 large|33|whites
+Chicken Breast, Cooked|05064|4 oz|113|grilled roasted skinless
+Chicken Breast, Raw|05062|4 oz|113|skinless uncooked
+Chicken Thigh, Cooked|05098|4 oz|113|roasted skinless
+Chicken Wings, Roasted|05103|4 oz|113|with skin cooked
+Ground Turkey, Cooked|05306|4 oz|113|mince
+Turkey Breast, Cooked|05186|4 oz|113|roasted
+Ground Beef 90% Lean, Raw|23562|4 oz|113|mince burger
+Ground Beef 80% Lean, Raw|23572|4 oz|113|mince burger
+Ground Beef 90% Lean, Cooked|23563|4 oz|113|patty burger mince
+Ground Beef 80% Lean, Cooked|23573|4 oz|113|patty burger mince
+Pork Tenderloin, Cooked|10061|4 oz|113|roasted
+Bacon, Cooked|10862|1 slice|11.5|
+Ham, Sliced|07029|2 slices|56|deli lunch meat
+Salmon, Cooked|15209|4 oz|113|atlantic wild baked
+Tuna, Canned in Water|15121|1 can|165|light
+Shrimp, Cooked|15151|4 oz|113|prawns
+Cod, Cooked|15016|4 oz|113|white fish
+Tilapia, Cooked|15262|4 oz|113|white fish
+Tofu, Firm|16426|1/2 cup|126|soy
+Whole Milk|01077|1 cup|244|
+2% Milk|01079|1 cup|244|reduced fat
+Skim Milk|01085|1 cup|245|nonfat fat free
+Greek Yogurt, Nonfat|01256|1 container|170|plain protein
+Plain Yogurt|01116|1 cup|245|whole milk
+Cottage Cheese, Low Fat|01015|1/2 cup|113|2%
+Cheddar Cheese|01009|1 slice|28|
+Mozzarella, Part Skim|01028|1 oz|28|cheese
+Parmesan, Grated|01032|1 tbsp|5|cheese
+Cream Cheese|01017|1 tbsp|14.5|
+Butter|01001|1 tbsp|14.2|salted
+White Rice, Cooked|20045|1 cup|158|long grain
+White Rice, Dry|20044|1/4 cup|46|uncooked raw long grain
+Brown Rice, Cooked|20037|1 cup|202|long grain
+Oats, Dry|08120|1/2 cup|40.5|rolled oatmeal porridge
+Oatmeal, Cooked With Water|08121|1 cup|234|porridge
+Pasta, Cooked|20121|1 cup|124|spaghetti noodles
+Pasta, Dry|20120|2 oz|56|spaghetti noodles uncooked
+Quinoa, Cooked|20137|1 cup|185|
+White Bread|18069|1 slice|29|toast
+Whole Wheat Bread|18075|1 slice|32|toast wholemeal
+Plain Bagel|18001|1 bagel|99|
+Flour Tortilla|18364|1 tortilla|48|wrap
+Corn Tortilla|18363|1 tortilla|24|
+Potato, Baked|11674|1 medium|173|with skin
+Sweet Potato, Baked|11508|1 medium|114|with skin
+French Fries|21138|1 medium|117|fast food chips
+Black Beans, Cooked|16015|1/2 cup|86|
+Kidney Beans, Cooked|16028|1/2 cup|88.5|
+Chickpeas, Cooked|16057|1/2 cup|82|garbanzo
+Lentils, Cooked|16070|1/2 cup|99|
+Edamame|11212|1 cup|155|soybeans
+Banana|09040|1 medium|118|
+Apple|09003|1 medium|182|with skin
+Orange|09200|1 medium|131|
+Strawberries|09316|1 cup|152|
+Blueberries|09050|1 cup|148|
+Grapes|09132|1 cup|151|
+Pineapple|09266|1 cup|165|
+Watermelon|09326|1 cup|152|
+Mango|09176|1 cup|165|
+Avocado|09037|1/2 avocado|100|
+Broccoli, Cooked|11091|1 cup|156|steamed boiled
+Spinach, Raw|11457|1 cup|30|
+Green Beans, Cooked|11053|1 cup|125|
+Carrot|11124|1 medium|61|raw
+Tomato|11529|1 medium|123|raw
+Cucumber|11205|1/2 cup|52|raw
+Romaine Lettuce|11251|1 cup|47|salad
+Onion|11282|1 medium|110|raw
+Bell Pepper, Red|11821|1 medium|119|capsicum
+Mushrooms|11260|1 cup|70|raw white
+Corn|11168|1 ear|103|cooked sweet
+Asparagus, Cooked|11012|1/2 cup|90|
+Peanut Butter|16098|2 tbsp|32|smooth
+Almond Butter|12195|2 tbsp|32|
+Almonds|12061|1 oz|28|nuts
+Peanuts, Dry Roasted|16090|1 oz|28|nuts
+Cashews|12085|1 oz|28|nuts roasted
+Walnuts|12155|1 oz|28|nuts
+Olive Oil|04053|1 tbsp|13.5|
+Mayonnaise|04025|1 tbsp|13.8|mayo
+Honey|19296|1 tbsp|21|
+Sugar|19335|1 tsp|4.2|white
+Ketchup|11935|1 tbsp|17|
+Salsa|06164|2 tbsp|36|
+Hummus|16158|2 tbsp|30|
+Orange Juice|09206|1 cup|248|
+Black Coffee|14209|1 cup|237|brewed
+Cola|14148|1 can|370|soda coke
+Dark Chocolate|19904|1 oz|28|70%
+Whey Protein Powder|14066|1 scoop|32|shake isolate

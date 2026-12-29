@@ -121,7 +121,7 @@ history. Signing out asks before removing anything not yet uploaded.
 
 ## Screens
 
-Five tabs: Home, Workouts, Routines, Progress, Profile. An active workout sits
+Six tabs: Home, Workouts, Routines, Meals, Progress, Profile. An active workout sits
 above the tabs. Minimizing it leaves a bar showing the timer on every tab.
 
 ```
@@ -153,6 +153,18 @@ above the tabs. Minimizing it leaves a bar showing the timer on every tab.
   the workout is never left. Built by `tools/exercises/` from a public domain
   database plus exercises written for this app. That database's photos are not
   used, because their ownership is unclear.
+- **Meals:** one day at a time, split into breakfast, lunch, dinner and snacks.
+  Each meal and the day show calories, protein, carbs and fat as you add food.
+  - Pick a food, set the amount in servings, grams or ounces, and the macros
+    update as you type.
+  - Save a meal to log it again in one step, or copy it from the day before.
+  - Create a food from its label. Calories come from the macros if left empty.
+  - Daily goals are set in grams, and the calorie goal is worked out from them.
+  - Each logged food keeps its own copy of the nutrition, so a later food list
+    update never changes past days.
+  - 12,208 foods from public domain USDA data, built by `tools/foods/` and
+    stored on the phone, so search works offline. USDA is credited in the app.
+  - Out for now: barcode scanning, photo recognition, and vitamins.
 - **Routines:** one tab per split: Push / Pull / Legs, Upper / Lower, Full Body,
   Bro Split, My routines, and any split the user names. The first four come with
   ready-made routines that can be edited or removed. The user follows one split,
@@ -175,7 +187,7 @@ phone's reduced motion setting.
    database schema with security rules.
 2. **Core:** exercise library, routines, logger, rest timer, history basics.
    Usable at the gym from here.
-3. **Progress:** full history editing, records, charts, analytics, calendar.
+3. **Progress and meals:** the Meals tab, full history editing, records, charts, analytics, calendar.
 4. **Accounts and polish:** login, sync, profile photo, accessibility, speed,
    screen sizes.
 5. **Advanced:** shareable summaries, then social, then App Store preparation.
