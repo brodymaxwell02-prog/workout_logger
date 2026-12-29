@@ -84,7 +84,9 @@ exercises, sets, splits, routines, routine exercises, routine sets, and
 personal records.
 
 - IDs are created on the phone, so everything works offline.
-- Every record has `updated_at` and `deleted_at`. Deletes are marked, then synced.
+- Every record has `updated_at` and `deleted_at`. Deletes are marked so other
+  devices learn about them, and the content and any photo are erased at once.
+  Only the ID and the dates stay, for up to 30 days.
 - A set stores the weight as typed, its unit, and a kilogram value for maths.
   135 lb always displays as 135 lb.
 - Workout exercises keep a copy of the exercise name, so renaming or deleting a
@@ -126,6 +128,12 @@ The full checklist and draft documents are in `docs/legal/`. The build rules are
   Profile. The photo is shrunk and saved again first, which removes its location.
 - Profile holds the privacy policy, terms, health notice, credits, export and
   delete. With accounts, delete also removes the account and the online copy.
+- Photos online sit in private storage, under a folder only their owner can reach,
+  and open through links that expire. Automatic tests check that a second account
+  and a signed-out visitor cannot open one, and that deleting a photo, an exercise
+  or an account removes the file itself.
+- Text typed for the AI is checked first. Words about self-harm bring up 988 and
+  are not sent. The function that calls the AI repeats the check.
 - The app works without an account. Sign-up asks for birth month and year first,
   and people under 13 cannot make one.
 - Every screen passes automatic accessibility checks (WCAG 2.2 AA), and every

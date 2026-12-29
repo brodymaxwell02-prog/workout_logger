@@ -31,7 +31,42 @@ the final documents before the App Store release.
 | 19 | Image and font licenses | Done | Own 3D pictures. Sources are listed in Profile under Credits and licenses |
 | 20 | Data deletion | Done for the preview. Release, phase 4 | Clears everything in the page. The real app must also delete the account and the online copy |
 
-## Not on that list, but this app needs them
+## A second checklist: eight ways small apps get sued
+
+| Risk | This app | What keeps it that way |
+|---|---|---|
+| No privacy policy | Done for the preview | See item 1 above |
+| Policy leaves out data that is collected | Done for the preview. Release, phase 4 | Before each release, compare the policy with what the app really sends and stores |
+| Uploads kept after a promise to delete | Fixed in the preview. Release, phase 4 | Deleting removes the file itself, not just the entry. A test checks that the file is gone |
+| Storage open to the public | Nothing is stored online yet. Release, phase 4 | Private storage only, links that expire, and a test where a second account and a signed-out visitor both fail to open a photo |
+| Fake testimonials | Done | There are none. Only real, unpaid reviews may be quoted, with permission |
+| Hard to cancel | Not needed | Nothing is sold. See "If the app ever charges" |
+| Free trial with no reminder | Not needed | Same |
+| AI with no response to self-harm | Done for the preview. Release, phase 4 | The app has no chatbot, but people can type to the AI with a food photo. Worrying words bring up 988 and are not sent |
+
+The dollar amounts quoted in videos are mostly the highest possible penalties, and
+some do not apply to an app this small:
+
+- California's main privacy law covers businesses with more than $26,625,000 a year
+  in revenue ($28,488,750 from January 1, 2027), those handling the data of 100,000
+  or more Californians, or those earning half their revenue from selling or sharing
+  data. [Current amounts](https://www.cppa.ca.gov/regulations/cpi_adjustment.html)
+- California's chatbot law, SB 243, is about companion chatbots. A food photo
+  estimate is not one. The self-harm response is there because it is right.
+- The federal "click to cancel" rule was thrown out in July 2025 and has not been
+  replaced as of December 2026. Other federal and state laws on subscriptions still
+  apply.
+- Washington's health data law has no such size limit, so it matters more here.
+
+### If the app ever charges
+
+- Show the full price, how often it bills and how to cancel, before the person pays.
+- Canceling takes no more taps than signing up.
+- Remind people before a free trial turns into a payment.
+- Sell through Apple's own subscriptions, and link to Apple's cancel page.
+- Write the refund policy, and check the subscription laws again first.
+
+## Not on either list, but this app needs them
 
 - **Health data in Washington State.** The My Health My Data Act covers small
   businesses too. It needs a separate health data policy with its own link, and
