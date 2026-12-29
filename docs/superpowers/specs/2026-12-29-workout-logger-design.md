@@ -1,0 +1,192 @@
+# Workout Logger: design
+
+Status: waiting for approval
+
+## What this is and why
+
+A gym workout tracker for one person's phone that can grow into an App Store
+product. Hevy is the benchmark for ease of use. The app has its own name, look
+and code, and uses none of Hevy's branding or assets.
+
+Priorities, in order: fast logging, premium look, reliable saving, routines,
+accurate progress, analytics, customization, social.
+
+## Goals
+
+- Log a repeat set in one tap: last time's numbers are already filled in.
+- Never lose a set, including when the app is closed mid-workout or offline.
+- Statistics stay correct after a past workout is edited or deleted.
+- Usable at the gym by the end of phase 2.
+
+## Not in the first four phases
+
+- Following, feeds, likes and comments. The data model leaves room for them.
+- App Store submission.
+- Cardio, distance and timed exercises. Sets are weight and reps.
+- Exercise videos. Exercises have written instructions and a placeholder image.
+
+## What would make this a failure
+
+- Logging a set is slower than typing it into a notes app.
+- A button that does nothing, or a screen with no way back.
+- Any lost workout.
+
+## Approaches considered
+
+| Approach | Trade-off |
+|---|---|
+| **A. Expo app, home screen first, App Store later (chosen)** | Free and usable early. Until the native version: no vibration on iPhone, and rest alerts may not fire while the phone is locked. |
+| B. Expo app, App Store build from the start | Vibration and lock-screen alerts, but needs a paid Apple developer account before a proper build can be installed. |
+| C. Separate native iPhone app in Swift | iPhone only, needs a Mac, and departs from the requested stack. |
+
+A was picked by the project owner. A and B share one codebase.
+
+## How it is built
+
+- Expo SDK 58, React Native, Expo Router, strict TypeScript, Reanimated.
+- Charts drawn with `react-native-svg`, so they match the app's look on both
+  the web and native versions.
+- Supabase (Postgres, login, file storage) for accounts and sync.
+- Hosted on GitHub Pages, with a service worker so it opens offline.
+
+### Layers
+
+| Layer | Job |
+|---|---|
+| `app/` | Screens and navigation only |
+| `components/` | Reusable UI: set row, cards, sheets, charts, timers |
+| `domain/` | Pure functions: volume, records, streaks, supersets, units |
+| `state/` | Active workout, settings, rest timer |
+| `data/` | One storage interface, two implementations, plus sync |
+
+Screens never touch storage directly. `domain/` imports nothing from the other
+layers, so all the maths can be tested alone.
+
+### Saving on the phone
+
+One storage interface with two implementations:
+
+- **Home screen version:** IndexedDB, the browser's built-in database.
+- **App Store version:** `expo-sqlite`.
+
+`expo-sqlite` can run in a browser, but only when the host sends two special
+security headers. GitHub Pages cannot send them.
+
+The app asks the browser for persistent storage and offers a backup file that
+can be exported and restored. The home screen version and the App Store version
+do not share storage, so moving between them uses account sync or that file.
+
+### Data
+
+Users, preferences, exercises (built-in and custom), workouts, workout
+exercises, sets, folders, routines, routine exercises, routine sets, and
+personal records.
+
+- IDs are created on the phone, so everything works offline.
+- Every record has `updated_at` and `deleted_at`. Deletes are marked, then synced.
+- A set stores the weight as typed, its unit, and a kilogram value for maths.
+  135 lb always displays as 135 lb.
+- Workout exercises keep a copy of the exercise name, so renaming or deleting a
+  custom exercise does not damage history.
+- Superset members share a group ID.
+- Every user-owned table has row-level security: you can only reach your own rows.
+
+### Sync
+
+The phone is the source of truth while logging. Changes go into a queue and
+upload when there is signal. If two devices edit the same record, the latest
+edit wins, record by record. Signing in for the first time uploads the existing
+history. Signing out asks before removing anything not yet uploaded.
+
+## Rules for the numbers
+
+- **Counted sets:** completed sets that are not warm-ups.
+- **Volume:** weight times reps over counted sets. Bodyweight sets with no added
+  weight count toward sets and reps, not volume.
+- **Estimated one-rep max:** Epley, `weight * (1 + reps / 30)`. One rep equals
+  the weight itself. Sets above 12 reps are left out because the estimate
+  becomes unreliable.
+- **Records:** heaviest weight, most reps at a weight, best estimated one-rep
+  max, highest exercise volume in a workout, longest workout, and most total
+  weight in a workout. A tie is not a record. The first time an exercise is
+  logged sets a baseline and is not celebrated.
+- **Recalculation:** records are derived from sets and rebuilt for the affected
+  exercises when a past workout changes.
+- **Streak:** consecutive weeks with at least one workout, so rest days do not
+  break it. The current week does not break the streak until it ends.
+- **Weeks** start on Monday; this can be changed in settings.
+- **Muscle volume:** full credit to the primary muscle, half to secondary ones.
+
+## Screens
+
+Five tabs: Home, Workouts, Routines, Progress, Profile. An active workout sits
+above the tabs. Minimizing it leaves a bar showing the timer on every tab.
+
+```
+ v   Push Day          24:10   Finish
+ ------------------------------------
+ Bench Press                      ...
+ SET   PREVIOUS     LB    REPS
+  W    45 x 10      45     10     [x]
+  1    135 x 8     135      8     [x]
+  2    135 x 8     135      8     [ ]
+ + Add set
+ ------------------------------------
+ + Add exercise
+ ====================================
+  Rest 1:12        -15   +15    Skip
+```
+
+- **Logging:** previous numbers are prefilled in grey; the check accepts them.
+  Tapping the set number changes its type. Swipe deletes a set; duplicate and
+  reorder are in the menu. Every change saves immediately.
+- **Rest timer:** starts on check, stored as an end time so it stays correct
+  after the app was in the background.
+- **Finish:** unchecked sets are listed and left out only after confirming.
+  Discard always asks first.
+- **Workouts tab:** start, repeat, history list and monthly calendar.
+- **Exercise library:** instant search, with muscle and equipment filters. Opens
+  as a sheet while training, so the workout is never left.
+- **Routines:** folders, starter splits, and targets for sets, reps and weight.
+- **Progress:** the date ranges and charts from the brief, muscle breakdown, and
+  records.
+
+**Look:** near-black background, charcoal cards, electric lime for the main
+action. Light mode uses a darker lime so text stays readable. Tap targets are at
+least 44 points, and main actions sit within thumb reach. Animations respect the
+phone's reduced motion setting.
+
+## Phases
+
+1. **Foundation:** project, design system, navigation, storage, hosting, and
+   database schema with security rules.
+2. **Core:** exercise library, routines, logger, rest timer, history basics.
+   Usable at the gym from here.
+3. **Progress:** full history editing, records, charts, analytics, calendar.
+4. **Accounts and polish:** login, sync, profile photo, accessibility, speed,
+   screen sizes.
+5. **Advanced:** shareable summaries, then social, then App Store preparation.
+
+Login moves from phase 1 to phase 4 so logging, the top priority, comes first.
+Each phase gets its own plan. A screen shows no control for an unbuilt feature.
+
+## Testing
+
+- Automated tests for `domain/`, and the same tests run against both storage
+  implementations.
+- Security rules tested against a local Postgres with two different users.
+- Browser tests at small, standard and large iPhone sizes, including closing the
+  app mid-workout and logging offline.
+- Not testable here: real iPhone behaviour. The owner checks that at the gym.
+
+## Needed from the owner
+
+- Turning on GitHub Pages in the repository settings, at the end of phase 1.
+- A Supabase account, at phase 4. No secret key goes in the repository, which is
+  public.
+- An Apple developer account, only for the App Store.
+
+## Left to the builder
+
+Exact spacing and type sizes, icon choices, animation timing, file names, and
+the wording of exercise instructions.
