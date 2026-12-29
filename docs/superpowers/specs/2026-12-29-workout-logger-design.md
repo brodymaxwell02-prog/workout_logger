@@ -1,6 +1,6 @@
 # Workout Logger: design
 
-Status: waiting for approval
+Status: approved 2026-12-29
 
 ## What this is and why
 
