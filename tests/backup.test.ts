@@ -21,7 +21,7 @@ describe('backup files', () => {
       expect(why(text)).toBe('That is not a Workout Logger backup file.');
   });
   it('are refused when a newer version made them', () => {
-    expect(why(file({ version: 2 }))).toBe('That backup is from a newer version of the app. Update the app, then try again.');
+    expect(why(file({ version: 99 }))).toBe('That backup is from a newer version of the app. Update the app, then try again.');
   });
   it('are refused when any record is damaged', () => {
     const one = recs[0]!;

@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import type { Op, Store } from '@/data/store';
 import { makeBackup } from '@/domain/backup';
 import type { Rec } from '@/domain/records';
+import { addSet, editSet, toggleSet } from '@/domain/active';
+import { PRESETS } from '@/domain/routines';
 import { DEFAULTS } from '@/domain/settings';
+import type { Workout } from '@/domain/workout';
 import { makeApp } from '@/state/app';
 
 /** A store in memory that can be slow or broken on demand. */
@@ -131,5 +134,132 @@ describe('backup, restore and delete', () => {
     s.broken = true;
     expect(await app.getState().wipe()).toBe(false);
     expect(app.getState().settings.look).toBe('light');
+  });
+});
+
+describe('a workout', () => {
+  const kinds = (s: ReturnType<typeof fake>) => s.now().map((r) => r.kind).sort();
+  const check = (free = true) => (w: Workout) => {
+    const r = toggleSet(editSet(w, 0, 0, { weight: 100, reps: 5 }, 'lb'), 0, 0, { now: Date.now(), rest: 90, free });
+    return 'workout' in r ? r.workout : w;
+  };
+  it('is saved from the first moment, and is there after the app was closed', async () => {
+    const s = fake();
+    const app = await started(s);
+    expect(app.getState().startWorkout({ routine: PRESETS[0]! })).toBe(true);
+    void app.getState().change(check());
+    expect(s.writes).toHaveLength(2);
+    await app.getState().change((w) => addSet(w, 0, 'lb'));
+    const again = await started(fake(s.now()));
+    expect(again.getState().active).toEqual(app.getState().active);
+    expect(again.getState().active).toMatchObject({ name: 'Push Day', routine: 'ppl-1', rest: { length: 90 } });
+    expect(again.getState().active!.exercises[0]!.sets).toHaveLength(4);
+  });
+  it('is not replaced by starting another', async () => {
+    const app = await started(fake());
+    app.getState().startWorkout(null);
+    const { id } = app.getState().active!;
+    expect(app.getState().startWorkout({ routine: PRESETS[1]! })).toBe(false);
+    expect(app.getState().active!.id).toBe(id);
+  });
+  it('moves into history in one write', async () => {
+    const s = fake();
+    const app = await started(s);
+    app.getState().startWorkout({ routine: PRESETS[0]! });
+    expect(await app.getState().finishWorkout()).toBeNull();
+    await app.getState().change(check());
+    const before = s.writes.length;
+    const done = await app.getState().finishWorkout();
+    expect(s.writes).toHaveLength(before + 1);
+    expect(kinds(s)).toEqual(['workout']);
+    expect(app.getState()).toMatchObject({ active: null, workouts: [{ id: done!.id }] });
+  });
+  it('stays open when finishing could not be saved', async () => {
+    const s = fake();
+    const app = await started(s);
+    app.getState().startWorkout({ routine: PRESETS[0]! });
+    await app.getState().change(check());
+    s.broken = true;
+    expect(await app.getState().finishWorkout()).toBeNull();
+    expect(app.getState().active!.exercises[0]!.sets[0]!.done).toBe(true);
+    expect(app.getState().workouts).toEqual([]);
+  });
+  it('can be repeated, filled in with last time', async () => {
+    const app = await started(fake());
+    app.getState().startWorkout({ routine: PRESETS[0]! });
+    await app.getState().change(check());
+    const done = (await app.getState().finishWorkout())!;
+    app.getState().startWorkout({ workout: done });
+    expect(app.getState().active).toMatchObject({ name: 'Push Day', exercises: [{ exercise: 'benchpress', sets: [{ weight: 100, reps: 5, done: false }] }] });
+    await app.getState().discardWorkout();
+    expect(app.getState().active).toBeNull();
+    await app.getState().deleteWorkout(done.id);
+    expect(app.getState().workouts).toEqual([]);
+  });
+  it('that is already in history does not come back as unfinished', async () => {
+    const s = fake();
+    const app = await started(s);
+    app.getState().startWorkout({ routine: PRESETS[0]! });
+    await app.getState().change(check());
+    const left = s.now().find((r) => r.kind === 'active')!;
+    await app.getState().finishWorkout();
+    expect((await started(fake([...s.now(), left]))).getState().active).toBeNull();
+  });
+  it('started in another tab is picked up, not overwritten', async () => {
+    const s = fake();
+    const [one, two] = [await started(s), await started(s)];
+    one.getState().startWorkout({ routine: PRESETS[0]! });
+    await one.getState().change(check());
+    await two.getState().refresh();
+    expect(two.getState().active).toEqual(one.getState().active);
+    expect(two.getState().startWorkout(null)).toBe(false);
+  });
+  it('typed into while the app is catching up keeps what was typed', async () => {
+    const s = fake();
+    const app = await started(s);
+    app.getState().startWorkout({ routine: PRESETS[0]! });
+    await app.getState().change(check());
+    const catchingUp = app.getState().refresh();
+    const typed = app.getState().change((w) => ({ ...w, note: 'Felt good' }));
+    await Promise.all([catchingUp, typed]);
+    expect(app.getState().active!.note).toBe('Felt good');
+  });
+});
+
+describe('routines, own exercises and photos', () => {
+  const own = { id: 'own-1', name: 'My Press', muscle: 'Chest', equipment: 'Machine', notes: 'Seat 4', removed: false };
+  const photo = 'data:image/jpeg;base64,AAAA';
+  it('remember changes to ready-made routines', async () => {
+    const s = fake();
+    const app = await started(s);
+    await app.getState().saveRoutine({ ...PRESETS[0]!, name: 'Push!' });
+    await app.getState().removeRoutine('ppl-2');
+    const again = (await started(fake(s.now()))).getState().routines;
+    expect(again).toHaveLength(14);
+    expect(again[0]!.name).toBe('Push!');
+  });
+  it('forget a removed exercise, its photo and its notes', async () => {
+    const s = fake();
+    const app = await started(s);
+    await app.getState().saveOwn(own, photo);
+    expect(app.getState().library.list[0]!.name).toBe('My Press');
+    expect(app.getState().photos).toEqual({ 'own-1': photo });
+    await app.getState().removeOwn('own-1');
+    expect(s.now()).toEqual([]);
+    expect(app.getState().photos).toEqual({});
+  });
+  it('keep only the name, muscle and equipment when a routine still uses it', async () => {
+    const s = fake();
+    const app = await started(s);
+    await app.getState().saveOwn(own, photo);
+    const base = PRESETS[0]!;
+    await app.getState().saveRoutine({ ...base, exercises: [{ ...base.exercises[0]!, exercise: 'own-1', name: 'My Press' }] });
+    await app.getState().removeOwn('own-1');
+    expect(s.now().filter((r) => r.kind !== 'routine').map((r) => r.data)).toEqual([{ ...own, notes: '', removed: true }]);
+    expect(app.getState().library.get('own-1', '?').name).toBe('My Press');
+  });
+  it('skip a damaged record instead of failing to open', async () => {
+    const app = await started(fake([{ kind: 'workout', id: 'x', updatedAt: 1, data: { nope: 1 } }, saved({ units: 'kg' })]));
+    expect(app.getState()).toMatchObject({ status: 'ready', workouts: [], settings: { units: 'kg' } });
   });
 });

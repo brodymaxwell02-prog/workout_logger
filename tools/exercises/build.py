@@ -1,5 +1,5 @@
 """Merge the exercise sources into exercises.json (list) and how.json (instructions)."""
-import collections, json, os, re, sys
+import shutil, collections, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
@@ -122,5 +122,7 @@ rows = [[k, *(items[k][f] for f in ('n', 'g', 'm', 'e', 's', 'a')), int(items[k]
 dump = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
 with open(f'{OUT}/exercises.json', 'w') as f: f.write('[\n' + ',\n'.join(map(dump, rows)) + '\n]\n')
 with open(f'{OUT}/how.json', 'w') as f: f.write('{\n' + ',\n'.join(f'{dump(k)}:{dump(items[k]["how"])}' for k in order) + '\n}\n')
+# The app keeps its own copy, so the mockup can stay as it is.
+for name in ('exercises.json', 'how.json'): shutil.copy(f'{OUT}/{name}', f'{HERE}/../../assets/data/{name}')
 print(len(rows), 'exercises,', skipped, 'merged or skipped')
 for f in 'g', 'e': print(collections.Counter(items[k][f] for k in order).most_common())

@@ -3,11 +3,13 @@ export type Settings = {
   look: 'dark' | 'light';
   restSeconds: number;
   weekStart: 'monday' | 'sunday';
+  /** The split Home suggests the next routine from. */
+  split: string;
 };
 
 export const REST = { min: 15, max: 600, step: 15 };
 
-export const DEFAULTS: Settings = { units: 'lb', look: 'dark', restSeconds: 90, weekStart: 'monday' };
+export const DEFAULTS: Settings = { units: 'lb', look: 'dark', restSeconds: 90, weekStart: 'monday', split: 'Push / Pull / Legs' };
 
 const oneOf = <T>(value: unknown, options: readonly T[], fallback: T): T =>
   options.includes(value as T) ? (value as T) : fallback;
@@ -24,5 +26,6 @@ export const readSettings = (raw: unknown): Settings => {
         ? Math.min(REST.max, Math.max(REST.min, Math.round(rest)))
         : DEFAULTS.restSeconds,
     weekStart: oneOf(r.weekStart, ['monday', 'sunday'], DEFAULTS.weekStart),
+    split: typeof r.split === 'string' && r.split.trim() && r.split.length <= 60 ? r.split : DEFAULTS.split,
   };
 };

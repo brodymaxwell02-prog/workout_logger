@@ -1,7 +1,8 @@
-import { KINDS, type Rec } from './records';
+import { KINDS, readData, type Rec } from './records';
 
 const APP = 'workout-logger';
-const VERSION = 1;
+// Goes up when older versions of the app could not read the file. This version reads every one so far.
+const VERSION = 2;
 
 export const makeBackup = (records: Rec[], now: Date): string =>
   JSON.stringify({ app: APP, version: VERSION, savedAt: now.toISOString(), records }, null, 1);
@@ -18,7 +19,8 @@ const good = (r: unknown): r is Rec => {
     typeof id === 'string' &&
     id !== '' &&
     typeof updatedAt === 'number' &&
-    data !== undefined
+    data !== undefined &&
+    readData(kind as Rec['kind'], data) !== null
   );
 };
 

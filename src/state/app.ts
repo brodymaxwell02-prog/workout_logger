@@ -1,19 +1,57 @@
 import { create } from 'zustand';
 import { openStore } from '@/data/open';
-import type { Store } from '@/data/store';
+import type { Op, Store } from '@/data/store';
+import { addExercise, begin, finish, type Goal } from '@/domain/active';
 import { makeBackup, readBackup } from '@/domain/backup';
-import type { Rec } from '@/domain/records';
+import { makeLibrary, type Library, type OwnExercise } from '@/domain/library';
+import { readData, type Kind } from '@/domain/records';
+import { mergeRoutines, PRESETS, type Routine, type SavedRoutine } from '@/domain/routines';
 import { DEFAULTS, readSettings, type Settings } from '@/domain/settings';
+import type { Workout } from '@/domain/workout';
 
-type App = {
+type Toast = { text: string; action?: { title: string; run(): void } };
+
+/** Everything the person saved, in memory. */
+type Saved = {
+  settings: Settings;
+  /** Finished workouts, newest first. */
+  workouts: Workout[];
+  /** The workout going on now. */
+  active: Workout | null;
+  /** Ready-made routines with the person's changes, plus their own. */
+  routines: Routine[];
+  own: OwnExercise[];
+  /** The person's own pictures, by exercise. */
+  photos: Record<string, string>;
+  library: Library;
+};
+
+type App = Saved & {
   /** `blocked` means the phone will not let the app save, so nothing else is shown. */
   status: 'loading' | 'ready' | 'blocked';
-  settings: Settings;
-  toast: { text: string } | null;
+  toast: Toast | null;
   start(open?: () => Promise<Store>): Promise<void>;
+  /** Reads everything again, in case another tab changed it. */
+  refresh(): Promise<void>;
   set(patch: Partial<Settings>): Promise<void>;
-  say(text: string): void;
+  say(text: string, action?: Toast['action']): void;
   clearToast(): void;
+
+  /** Gives back false when a workout is already going. */
+  startWorkout(from: { routine: Routine } | { workout: Workout } | null): boolean;
+  change(step: (w: Workout) => Workout): Promise<void>;
+  /** Gives back the finished workout, or null when there was nothing to save or it did not save. */
+  finishWorkout(): Promise<Workout | null>;
+  discardWorkout(): Promise<void>;
+  deleteWorkout(id: string): Promise<boolean>;
+
+  saveRoutine(routine: Routine): Promise<boolean>;
+  removeRoutine(id: string): Promise<boolean>;
+  saveOwn(exercise: OwnExercise, photo: string | null): Promise<boolean>;
+  /** Removes an exercise with its photo and notes. Past workouts keep its name. */
+  removeOwn(id: string): Promise<boolean>;
+  setPhoto(exercise: string, photo: string | null): Promise<boolean>;
+
   backup(): Promise<string>;
   /** Replaces everything with a backup. Gives back the reason if it could not. */
   restore(text: string): Promise<string | null>;
@@ -21,76 +59,203 @@ type App = {
   wipe(): Promise<boolean>;
 };
 
-const settingsRec = (data: Settings): Rec => ({ kind: 'settings', id: 'main', updatedAt: Date.now(), data });
+const put = (kind: Kind, id: string, data: unknown): Op => ({ put: { kind, id, updatedAt: Date.now(), data } });
+const remove = (kind: Kind, id: string): Op => ({ remove: { kind, id } });
+
+const read = async (store: Store): Promise<Saved> => {
+  let settings = DEFAULTS;
+  let active: Workout | null = null;
+  const workouts: Workout[] = [];
+  const routines: SavedRoutine[] = [];
+  const own: OwnExercise[] = [];
+  const photos: Record<string, string> = {};
+  for (const { kind, id, data } of await store.all()) {
+    // A damaged record is left where it is and skipped, so the rest still opens.
+    if (kind === 'settings') settings = readSettings(data);
+    else if (kind === 'photo') {
+      const photo = readData(kind, data);
+      if (photo) photos[id] = photo;
+    } else if (kind === 'active') active = readData(kind, data);
+    else if (kind === 'workout') workouts.push(...[readData(kind, data)].filter((x) => x !== null));
+    else if (kind === 'routine') routines.push(...[readData(kind, data)].filter((x) => x !== null));
+    else if (kind === 'exercise') own.push(...[readData(kind, data)].filter((x) => x !== null));
+  }
+  if (workouts.some((w) => w.id === active?.id)) active = null;
+  workouts.sort((a, b) => b.start - a.start);
+  return { settings, active, workouts, routines: mergeRoutines(routines), own, photos, library: makeLibrary(own) };
+};
 
 export const makeApp = () =>
   create<App>()((set, get) => {
     let store: Store | undefined;
-    let saved: Settings = DEFAULTS;
     let pending = 0;
     let failed = false;
+    let edits = 0;
     const opened = (): Store => {
       if (!store) throw new Error('Storage is not open');
       return store;
     };
-    const load = async (s: Store) => {
-      saved = readSettings((await s.get('settings', 'main'))?.data);
-      set({ settings: saved });
+
+    /** Shows what is saved, unless something changed while it was being read. */
+    const load = async () => {
+      const before = edits;
+      const saved = await read(opened());
+      if (edits === before && pending === 0) set(saved);
     };
+
+    /** Shows a change and saves it in the same moment, so closing the app right after a tap does not lose it. */
+    const commit = async (ops: Op[], shown: Partial<Saved>): Promise<boolean> => {
+      set(shown);
+      pending++;
+      edits++;
+      let ok = true;
+      try {
+        await opened().write(ops);
+      } catch {
+        ok = false;
+        failed = true;
+        get().say('That did not save. Try again.');
+      }
+      // Only once every quick change has finished is it clear what was really saved.
+      if (--pending === 0 && failed) {
+        failed = false;
+        await load().catch(() => {});
+      }
+      return ok;
+    };
+
+    const showRoutine = (r: SavedRoutine) => {
+      // Ready-made routines that were removed stay removed, because only the ones still shown are passed on.
+      const rest: SavedRoutine[] = get().routines.filter((x) => x.id !== r.id);
+      const shown = new Set(rest.map((x) => x.id));
+      const gone = PRESETS.filter((x) => !shown.has(x.id) && x.id !== r.id).map((x) => ({ id: x.id, removed: true as const }));
+      return { routines: mergeRoutines([...rest, ...gone, r]) };
+    };
+    const showOwn = (own: OwnExercise[]) => ({ own, library: makeLibrary(own) });
+    const without = (photos: Record<string, string>, id: string) => Object.fromEntries(Object.entries(photos).filter(([k]) => k !== id));
 
     return {
       status: 'loading',
-      settings: DEFAULTS,
       toast: null,
+      settings: DEFAULTS,
+      workouts: [],
+      active: null,
+      routines: mergeRoutines([]),
+      own: [],
+      photos: {},
+      library: makeLibrary([]),
+
       async start(open = openStore) {
         try {
           store = await open();
-          await load(store);
-          set({ status: 'ready' });
+          set({ ...(await read(store)), status: 'ready' });
         } catch {
           set({ status: 'blocked' });
         }
       },
+      async refresh() {
+        if (get().status === 'ready' && pending === 0) await load().catch(() => {});
+      },
       async set(patch) {
         const settings = readSettings({ ...get().settings, ...patch });
-        set({ settings });
-        pending++;
-        try {
-          // Goes to storage straight away, so closing the app right after a tap does not lose it.
-          await opened().write([{ put: settingsRec(settings) }]);
-          saved = settings;
-        } catch {
-          failed = true;
-          get().say('That did not save. Try again.');
-        }
-        // Only once every quick change has finished is it clear what was really saved.
-        if (--pending === 0 && failed) {
-          failed = false;
-          set({ settings: saved });
-        }
+        await commit([put('settings', 'main', settings)], { settings });
       },
-      say: (text) => set({ toast: { text } }),
+      say: (text, action) => set({ toast: { text, action } }),
       clearToast: () => set({ toast: null }),
+
+      startWorkout(from) {
+        const { active, workouts, settings, library } = get();
+        if (active) return false;
+        const ctx = { workouts, unit: settings.units };
+        const now = Date.now();
+        let w = begin('Workout', null, now);
+        if (from && 'routine' in from) {
+          w = begin(from.routine.name, from.routine.id, now);
+          for (const x of from.routine.exercises) {
+            const goal: Goal = { sets: x.sets, reps: x.reps, weight: x.weight, unit: x.unit };
+            w = addExercise(w, library.get(x.exercise, x.name), goal, ctx, x.group);
+          }
+        } else if (from) {
+          w = begin(from.workout.name, from.workout.routine, now);
+          for (const x of from.workout.exercises) w = addExercise(w, { ...library.get(x.exercise, x.name), hold: x.hold }, null, ctx, x.group);
+        }
+        void commit([put('active', 'now', w)], { active: w });
+        return true;
+      },
+      async change(step) {
+        const { active } = get();
+        if (!active) return;
+        const next = step(active);
+        if (next !== active) await commit([put('active', 'now', next)], { active: next });
+      },
+      async finishWorkout() {
+        const { active, workouts } = get();
+        const done = active && finish(active, Date.now());
+        if (!done) return null;
+        const ok = await commit([remove('active', 'now'), put('workout', done.id, done)], {
+          active: null,
+          workouts: [done, ...workouts].sort((a, b) => b.start - a.start),
+        });
+        return ok ? done : null;
+      },
+      async discardWorkout() {
+        await commit([remove('active', 'now')], { active: null });
+      },
+      deleteWorkout: (id) => commit([remove('workout', id)], { workouts: get().workouts.filter((w) => w.id !== id) }),
+
+      saveRoutine: (routine) => commit([put('routine', routine.id, routine)], showRoutine(routine)),
+      removeRoutine(id) {
+        const gone = { id, removed: true as const };
+        // A ready-made routine needs a note that it was removed. Any other is simply deleted.
+        const preset = PRESETS.some((r) => r.id === id);
+        return commit([preset ? put('routine', id, gone) : remove('routine', id)], showRoutine(gone));
+      },
+      saveOwn(exercise, photo) {
+        const { id } = exercise;
+        const photos = without(get().photos, id);
+        return commit([put('exercise', id, exercise), photo ? put('photo', id, photo) : remove('photo', id)], {
+          ...showOwn([...get().own.filter((x) => x.id !== id), exercise]),
+          photos: photo ? { ...photos, [id]: photo } : photos,
+        });
+      },
+      removeOwn(id) {
+        const { own, workouts, active, routines, photos } = get();
+        const old = own.find((x) => x.id === id);
+        const used = [...workouts, ...(active ? [active] : []), ...routines].some((w) => w.exercises.some((x) => x.exercise === id));
+        const rest = own.filter((x) => x.id !== id);
+        const left = old && used ? { ...old, notes: '', removed: true } : null;
+        return commit([left ? put('exercise', id, left) : remove('exercise', id), remove('photo', id)], {
+          ...showOwn(left ? [...rest, left] : rest),
+          photos: without(photos, id),
+        });
+      },
+      setPhoto(id, photo) {
+        const photos = without(get().photos, id);
+        return commit([photo ? put('photo', id, photo) : remove('photo', id)], { photos: photo ? { ...photos, [id]: photo } : photos });
+      },
+
       backup: async () => makeBackup(await opened().all(), new Date()),
       async restore(text) {
         const file = readBackup(text);
         if (!file.ok) return file.why;
         try {
-          await opened().write([{ clear: true }, ...file.recs.map((put) => ({ put }))]);
-          await load(opened());
-          return null;
+          await opened().write([{ clear: true }, ...file.recs.map((rec) => ({ put: rec }))]);
         } catch {
           return 'That did not save, so nothing was changed.';
         }
+        edits++;
+        await load().catch(() => {});
+        return null;
       },
       async wipe() {
         try {
           await opened().write([{ clear: true }]);
-          await load(opened());
-          return true;
         } catch {
           return false;
         }
+        edits++;
+        await load().catch(() => {});
+        return true;
       },
     };
   });
