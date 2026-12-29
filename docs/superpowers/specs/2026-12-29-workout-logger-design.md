@@ -170,6 +170,13 @@ above the tabs. Minimizing it leaves a bar showing the timer on every tab.
   the workout is never left. Built by `tools/exercises/` from a public domain
   database plus exercises written for this app. That database's photos are not
   used, because their ownership is unclear.
+- **Own exercises:** create one with a name, muscle, equipment, a photo of the
+  machine and setup notes such as seat height. They come first in the library and
+  have their own filter. Editing keeps their history. Removing one hides it from
+  the library, and past workouts and routines keep it. Any built-in exercise can
+  also show the user's own photo.
+  - Photos are shrunk to 720 pixels and saved again on the phone, which removes
+    location data. They are private, work offline, and sync after sign-in.
 - **Meals:** one day at a time, split into breakfast, lunch, dinner and snacks.
   Each meal and the day show calories, protein, carbs and fat as you add food.
   - Pick a food, set the amount in servings, grams or ounces, and the macros
