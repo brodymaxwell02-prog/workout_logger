@@ -116,6 +116,23 @@ The real app cannot do that, so it works like this:
 - It needs a signal. Without one, the food list still works.
 - Before release, compare estimates with weighed meals and publish the error.
 
+### Privacy and legal
+
+The full checklist and draft documents are in `docs/legal/`. The build rules are:
+
+- The app loads nothing from other companies unless `docs/legal/` lists it. No ads
+  and no tracking.
+- A food photo is sent only after the person agrees, and they can undo that in
+  Profile. The photo is shrunk and saved again first, which removes its location.
+- Profile holds the privacy policy, terms, health notice, credits, export and
+  delete. With accounts, delete also removes the account and the online copy.
+- The app works without an account. Sign-up asks for birth month and year first,
+  and people under 13 cannot make one.
+- Every screen passes automatic accessibility checks (WCAG 2.2 AA), and every
+  screen works with no data in it.
+- Accounts do not launch until the items marked phase 4 in `docs/legal/README.md`
+  are done.
+
 ## Rules for the numbers
 
 - **Counted sets:** completed sets that are not warm-ups.

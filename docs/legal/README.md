@@ -1,0 +1,64 @@
+# Legal and privacy checklist
+
+Status of the app against a 20-point checklist, plus the rules that apply to a
+fitness and food app. This is preparation, not legal advice. Have a lawyer read
+the final documents before the App Store release.
+
+- **Done:** in the preview now, and checked.
+- **Release:** a requirement for the real app. It blocks the phase named.
+- **Not needed:** does not apply, with the change that would make it apply.
+
+| # | Item | Status | Notes |
+|---|---|---|---|
+| 1 | Privacy policy | Done for the preview. Release, phase 4 | In Profile. Draft for the real app: `privacy-policy.md` |
+| 2 | Terms of service | Done for the preview. Release, phase 4 | In Profile. Draft: `terms.md` |
+| 3 | Refund policy | Not needed | Nothing is sold. Write one before selling anything. Apple handles refunds for App Store purchases |
+| 4 | Cookie policy | Not needed | The app sets no cookies. The privacy policy says so |
+| 5 | Cookie consent banner | Not needed | Same reason. Adding analytics or ads would change this |
+| 6 | Form consents | Done for the preview. Release, phase 4 | Nothing is sent to the AI until the person agrees, and the choice can be undone. No boxes ticked in advance |
+| 7 | Collect only needed data | Done for the preview | No name, email, location or contacts. Location is removed from photos |
+| 8 | Third-party code | Done for the preview. Release, every phase | The page loads nothing from other companies. List every package and service before release |
+| 9 | No dark patterns | Done for the preview | "Not now" and delete are as easy to reach as the yes buttons |
+| 10 | No hidden fees | Done for the preview | Free. Photo estimates say they use the viewer's own Claude usage |
+| 11 | No fake reviews | Done | There are none. Never add invented ones to the App Store page |
+| 12 | No unsupported claims | Done for the preview | Estimates are labeled, and the health notice explains how they are worked out |
+| 13 | Alt text | Done for the preview. Release, every phase | Checked with axe-core |
+| 14 | Color contrast | Done for the preview. Release, every phase | WCAG 2.2 AA checks in dark and light, with axe-core |
+| 15 | Keyboard navigation | Done for the preview. Release, every phase | Focus stays in place after each action. Test VoiceOver on a real iPhone |
+| 16 | Business details | **Needs the owner** | A contact email made for the app, and the seller name |
+| 17 | Age and children | Release, phase 4 | 13 and up. Ask for birth month and year before sign-up, with no hint about the right answer, and keep nothing if too young |
+| 18 | Unsubscribe link | Not needed | No marketing email. Any later one needs a working unsubscribe link and a postal address |
+| 19 | Image and font licenses | Done | Own 3D pictures. Sources are listed in Profile under Credits and licenses |
+| 20 | Data deletion | Done for the preview. Release, phase 4 | Clears everything in the page. The real app must also delete the account and the online copy |
+
+## Not on that list, but this app needs them
+
+- **Health data in Washington State.** The My Health My Data Act covers small
+  businesses too. It needs a separate health data policy with its own link, and
+  consent for collecting or sharing beyond what the person asked for. People can
+  sue under it. Draft: `health-data-policy.md`.
+  [Law](https://app.leg.wa.gov/RCW/default.aspx?cite=19.373)
+- **Data breaches.** The FTC's Health Breach Notification Rule covers many health
+  apps that can pull data from more than one source, such as Apple Health. Before
+  accounts launch, write down who does what if data leaks. Confirm the current
+  deadline for telling people in the
+  [rule](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-318).
+- **Apple's rules.** Link the privacy policy in the app and on the store page,
+  get permission before personal data goes to an AI, delete accounts inside the
+  app, explain health numbers, and never use health data for ads.
+  [Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+- **Age laws for app stores.** Texas has one in force and other states follow in
+  2027. Check Apple's current steps for developers just before release.
+- **Social features, phase 5.** Apple requires a filter, a report button, a way to
+  block people and public contact details before users can post to each other.
+- **Outside the United States.** Europe and the United Kingdom treat health data
+  as sensitive and need more. Release in the United States first, or get advice.
+- **App name.** Search the App Store and the US trademark database before
+  choosing one.
+
+## Needed from the owner
+
+1. A contact email made for the app, not a personal one.
+2. The seller name. An individual Apple account shows the person's legal name.
+3. The state the owner lives in, for the terms.
+4. A lawyer's review of the three drafts before release.
