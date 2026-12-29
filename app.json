@@ -1,10 +1,44 @@
 {
-  "plugins": [
-    "expo-router",
-    "expo-font",
-    "expo-sqlite",
-    "expo-splash-screen",
-    "expo-status-bar",
-    "expo-sharing"
-  ]
+  "expo": {
+    "name": "Workout Logger",
+    "slug": "workout-logger",
+    "version": "0.1.0",
+    "scheme": "workoutlogger",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "web"
+    ],
+    "web": {
+      "output": "static",
+      "bundler": "metro"
+    },
+    "experiments": {
+      "baseUrl": "/workout_logger/app",
+      "typedRoutes": true
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "root": "./src/app",
+          "sitemap": false
+        }
+      ],
+      "expo-font",
+      "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0b0c0d",
+          "image": "./assets/icon.png",
+          "imageWidth": 160
+        }
+      ],
+      "expo-status-bar",
+      "expo-sharing"
+    ]
+  }
 }

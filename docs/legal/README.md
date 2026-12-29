@@ -4,6 +4,24 @@ Status of the app against a 20-point checklist, plus the rules that apply to a
 fitness and food app. This is preparation, not legal advice. Have a lawyer read
 the final documents before the App Store release.
 
+## The first release
+
+The real app starts without accounts, online storage or photo estimates, in the
+United States only and free. What applies to it:
+
+- Its privacy policy, terms, health notice and credits are in the app, in
+  `src/content/legal.ts`. They describe only what that version does. The drafts in
+  this folder describe the later version with accounts.
+- Checked by tests on every change: no requests to other companies, delete leaves
+  nothing in the database, a refused backup changes nothing, and every screen passes
+  the accessibility checks in dark and light.
+- Before the App Store: a contact email, the seller name, a lawyer's read, and a
+  check with VoiceOver on a real iPhone.
+- Anything marked "phase 4" below waits for accounts. Add the matching policy text
+  before that code goes live.
+
+## The full checklist
+
 - **Done:** in the preview now, and checked.
 - **Release:** a requirement for the real app. It blocks the phase named.
 - **Not needed:** does not apply, with the change that would make it apply.

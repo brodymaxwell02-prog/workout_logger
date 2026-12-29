@@ -3,7 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "main": "expo-router/entry",
-  "scripts": {},
+  "scripts": {
+    "start": "expo start",
+    "types": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "expo export -p web --source-maps && node tools/web/finish.mjs",
+    "e2e": "node e2e/run.mjs"
+  },
   "dependencies": {
     "expo": "~58.1.5",
     "expo-constants": "~58.0.16",

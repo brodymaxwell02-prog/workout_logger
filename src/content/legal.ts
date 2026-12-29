@@ -1,0 +1,55 @@
+export type Page = { slug: string; title: string; intro: string; parts: [title: string, text: string][] };
+
+/**
+ * Every line here must match what the app really does. When a change collects, stores or sends something new,
+ * change this text in the same commit and check docs/legal/README.md.
+ */
+export const PAGES: Page[] = [
+  {
+    slug: 'privacy',
+    title: 'Privacy policy',
+    intro:
+      'Everything you enter stays on your phone. There are no accounts, ads, tracking or cookies, and the maker of this app never receives your data. Last updated December 29, 2026.',
+    parts: [
+      ['What the app keeps', 'What you enter and your settings are saved on this device only. If you clear your browser data or remove the app, they are gone unless you saved a backup file.'],
+      ['Backup files', 'A backup file is made only when you ask for one. It holds everything you entered and is not locked with a password, so keep it somewhere private.'],
+      ['The website itself', 'The app comes from GitHub, which may record visits, such as your IP address, under its own privacy policy. It does not see what you enter.'],
+      ['Your choices', 'You can save a copy of everything, or delete everything, in Profile. Nobody else has a copy to delete, apart from backup files you saved or shared.'],
+      ['Children', 'This app is not meant for anyone under 13.'],
+      ['Changes', 'If a later version stores or sends anything online, this policy will change first and the app will ask you.'],
+      ['Contact', 'Ask the person who shared this app with you. A contact address will be listed here before the App Store release.'],
+    ],
+  },
+  {
+    slug: 'terms',
+    title: 'Terms of use',
+    intro: 'By using this app, you agree to these terms.',
+    parts: [
+      ['It is an early version', 'It can have mistakes. Save a backup file now and then.'],
+      ['Who can use it', 'You must be at least 13. If you are under 18, ask a parent or guardian first.'],
+      ['Your content', 'What you enter stays yours.'],
+      ['Cost', 'It is free. Nothing is for sale, so there are no fees, subscriptions or refunds.'],
+      ['No guarantees', 'The app is provided as is, without promises about accuracy or results. Nothing here limits rights the law gives you.'],
+    ],
+  },
+  {
+    slug: 'health',
+    title: 'Health notice',
+    intro: 'This app is for tracking. It is not medical advice.',
+    parts: [
+      ['See a doctor first', 'Talk to a doctor before starting a new training plan or diet, especially if you are pregnant, injured, have a health condition or have had an eating disorder.'],
+      ['When to stop', 'Stop exercising if you feel pain, dizziness or trouble breathing. Call emergency services for chest pain or fainting.'],
+      ['If you are struggling', 'If you think about hurting yourself, call or text 988 in the United States at any time, or your local emergency number.'],
+    ],
+  },
+  {
+    slug: 'credits',
+    title: 'Credits and licenses',
+    intro: 'What this app is built from.',
+    parts: [
+      ['Pictures', 'The gym equipment was modeled and rendered for this app. No stock photos are used.'],
+      ['Font', 'Archivo, copyright 2020 The Archivo Project Authors, under the SIL Open Font License 1.1.'],
+      ['Software', 'Built with Expo, React Native and other open source software. Their licenses come with the app in licenses.txt.'],
+    ],
+  },
+];

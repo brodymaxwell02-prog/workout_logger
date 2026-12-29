@@ -45,11 +45,11 @@
 - Produces: `makeBackup(recs, now: Date): string`, `readBackup(text): { ok: true; recs: Rec[] } | { ok: false; why: string }`
 - Produces: `openStore(): Promise<Store>`
 
-- [ ] **Step 1:** Write failing tests. Settings: missing, wrong-type and out-of-range values fall back per field; rest clamps to 15 to 600. Backup: round trip; not JSON, another app's file, version 2, unknown kind, duplicate or malformed record all refused with a plain sentence. Store, run against both versions: put and get, overwrite, remove leaves nothing behind, clear, a failing op in a batch leaves the store unchanged, data survives close and reopen.
-- [ ] **Step 2:** Run `npx vitest run`. Expected: FAIL, modules not found.
-- [ ] **Step 3:** Implement. IndexedDB: database `workout-logger`, one object store `records` with key `[kind, id]` and index `kind`; resolve on transaction complete, with `durability: 'strict'`. SQLite: one table `records(kind, id, updated_at, data)`, written through a small `SqlDb` interface so tests can use `node:sqlite`.
-- [ ] **Step 4:** Run `npx vitest run` and `npx tsc --noEmit`. Expected: PASS, no type errors.
-- [ ] **Step 5:** Commit.
+- [x] **Step 1:** Write failing tests. Settings: missing, wrong-type and out-of-range values fall back per field; rest clamps to 15 to 600. Backup: round trip; not JSON, another app's file, version 2, unknown kind, duplicate or malformed record all refused with a plain sentence. Store, run against both versions: put and get, overwrite, remove leaves nothing behind, clear, a failing op in a batch leaves the store unchanged, data survives close and reopen.
+- [x] **Step 2:** Run `npx vitest run`. Expected: FAIL, modules not found.
+- [x] **Step 3:** Implement. IndexedDB: database `workout-logger`, one object store `records` with key `[kind, id]` and index `kind`; resolve on transaction complete, with `durability: 'strict'`. SQLite: one table `records(kind, id, updated_at, data)`, written through a small `SqlDb` interface so tests can use `node:sqlite`.
+- [x] **Step 4:** Run `npx vitest run` and `npx tsc --noEmit`. Expected: PASS, no type errors.
+- [x] **Step 5:** Commit.
 
 ### Task 2: Look, navigation and saved settings
 
@@ -62,11 +62,11 @@
 - Produces: `useApp` (zustand) with `status: 'loading'|'ready'|'blocked'`, `settings`, `start(open?)`, `set(patch: Partial<Settings>)`, `say(text)`, `toast`. `set` updates the screen at once, saves in order, and on failure puts the old value back and says "That did not save."
 - Produces: `useColors(): Colors`
 
-- [ ] **Step 1:** Write failing state tests: start loads saved settings; blocked storage gives `blocked`; quick changes save in order and the last wins; a failed save rolls back and says so.
-- [ ] **Step 2:** Run them. Expected: FAIL. Implement `state/app.ts`. Expected: PASS.
-- [ ] **Step 3:** Build the theme, components, six tabs and Profile settings (units, look, rest timer, week start). Unbuilt tabs say in one line what comes next and have no controls. Blocked storage shows a full screen with "Try again".
-- [ ] **Step 4:** Write `e2e/settings.mjs`: change every setting, close the page at once, reopen, check they held; blocked storage; keyboard use; no outside requests; axe on every tab in dark and light; no sideways scroll at 320, 390 and 1200.
-- [ ] **Step 5:** Run `npm run build && npm run e2e`. Expected: every line `ok`. Commit.
+- [x] **Step 1:** Write failing state tests: start loads saved settings; blocked storage gives `blocked`; quick changes save in order and the last wins; a failed save rolls back and says so.
+- [x] **Step 2:** Run them. Expected: FAIL. Implement `state/app.ts`. Expected: PASS.
+- [x] **Step 3:** Build the theme, components, six tabs and Profile settings (units, look, rest timer, week start). Unbuilt tabs say in one line what comes next and have no controls. Blocked storage shows a full screen with "Try again".
+- [x] **Step 4:** Write `e2e/settings.mjs`: change every setting, close the page at once, reopen, check they held; blocked storage; keyboard use; no outside requests; axe on every tab in dark and light; no sideways scroll at 320, 390 and 1200.
+- [x] **Step 5:** Run `npm run build && npm run e2e`. Expected: every line `ok`. Commit.
 
 ### Task 3: Backup, restore, delete and legal screens
 
@@ -79,11 +79,11 @@
 - Consumes: `makeBackup`, `readBackup`, `Store.write`
 - Produces: `useApp` gains `backup(): Promise<string>`, `restore(text): Promise<string|null>` (null means it worked, otherwise the reason), `wipe(): Promise<void>`
 
-- [ ] **Step 1:** Write failing tests: restore replaces everything in one write; a refused file changes nothing; wipe leaves zero records and default settings.
-- [ ] **Step 2:** Run them. Expected: FAIL. Implement. Expected: PASS.
-- [ ] **Step 3:** Add to Profile: Save a backup file, Restore from a file (asks first), Delete all my data (asks first), and pages for privacy policy, terms, health notice and credits. The text says what this version really does.
-- [ ] **Step 4:** Write `e2e/data.mjs`: download a backup, change settings, restore, check; a bad file; delete, then check the database itself is empty; open every legal page directly by address.
-- [ ] **Step 5:** Run the full suite. Expected: PASS. Commit.
+- [x] **Step 1:** Write failing tests: restore replaces everything in one write; a refused file changes nothing; wipe leaves zero records and default settings.
+- [x] **Step 2:** Run them. Expected: FAIL. Implement. Expected: PASS.
+- [x] **Step 3:** Add to Profile: Save a backup file, Restore from a file (asks first), Delete all my data (asks first), and pages for privacy policy, terms, health notice and credits. The text says what this version really does.
+- [x] **Step 4:** Write `e2e/data.mjs`: download a backup, change settings, restore, check; a bad file; delete, then check the database itself is empty; open every legal page directly by address.
+- [x] **Step 5:** Run the full suite. Expected: PASS. Commit.
 
 ### Task 4: Home screen install and offline use
 
@@ -95,10 +95,10 @@
 - Produces: `npm run build` leaves a finished site in `dist/`, with `sw.js` listing every file and `licenses.txt`
 - Produces: `useUpdate(): { ready: boolean; apply(): void }`
 
-- [ ] **Step 1:** Write failing `e2e/offline.mjs`: after one visit, go offline and open every tab by address; a changed setting survives; a second build shows "Update ready" and does not reload until tapped; the mockup's files are never touched by the service worker.
-- [ ] **Step 2:** Run it. Expected: FAIL. Implement. Expected: PASS.
-- [ ] **Step 3:** Home shows how to add the app to the home screen, only in a browser tab, and says to do it before logging because Safari and the home screen app keep separate data.
-- [ ] **Step 4:** Commit.
+- [x] **Step 1:** Write failing `e2e/offline.mjs`: after one visit, go offline and open every tab by address; a changed setting survives; a second build shows "Update ready" and does not reload until tapped; the mockup's files are never touched by the service worker.
+- [x] **Step 2:** Run it. Expected: FAIL. Implement. Expected: PASS.
+- [x] **Step 3:** Home shows how to add the app to the home screen, only in a browser tab, and says to do it before logging because Safari and the home screen app keep separate data.
+- [x] **Step 4:** Commit.
 
 ### Task 5: Hosting and handover
 
@@ -106,6 +106,6 @@
 - Create: `.github/workflows/app.yml`, `README.md`
 - Modify: `docs/index.html`, the spec's phases
 
-- [ ] **Step 1:** The workflow runs types, unit tests, build and browser tests on every push, and deploys only when GitHub Pages is on.
-- [ ] **Step 2:** Test the exact site folder it would deploy, served under `/workout_logger/`.
-- [ ] **Step 3:** Push and check that the workflow passes on GitHub.
+- [x] **Step 1:** The workflow runs types, unit tests, build and browser tests on every push, and deploys only when GitHub Pages is on.
+- [x] **Step 2:** Test the exact site folder it would deploy, served under `/workout_logger/`.
+- [x] **Step 3:** Push and check that the workflow passes on GitHub.

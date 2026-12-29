@@ -1,0 +1,79 @@
+import { useFonts } from 'expo-font';
+import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { Platform, View } from 'react-native';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Button } from '@/components/Button';
+import { Text } from '@/components/Text';
+import { Toast } from '@/components/Toast';
+import { startOffline } from '@/data/web-app';
+import { useApp } from '@/state/app';
+import { useColors } from '@/theme/colors';
+import { FONTS } from '@/theme/fonts';
+
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
+/** Keeps scrolling text out from under the clock. Home screen apps always get white clock text, so it stays dark there. */
+const ClockBar = () => {
+  const c = useColors();
+  const { top } = useSafeAreaInsets();
+  return <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: top, backgroundColor: Platform.OS === 'web' ? '#0b0c0d' : c.bg }} />;
+};
+
+const Blocked = () => {
+  const start = useApp((s) => s.start);
+  return (
+    <View role="main" style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 16 }}>
+      <Text kind="title" heading>The app cannot save on this device</Text>
+      <Text>
+        Private browsing or a full phone can cause this. Open the app in a normal tab or from your home screen, or free
+        up some space.
+      </Text>
+      <Button title="Try again" look="main" onPress={() => start()} />
+    </View>
+  );
+};
+
+export default function RootLayout() {
+  const c = useColors();
+  const look = useApp((s) => s.settings.look);
+  const status = useApp((s) => s.status);
+  const start = useApp((s) => s.start);
+  const [fontsLoaded, fontsFailed] = useFonts(FONTS);
+  const shown = status !== 'loading' && (fontsLoaded || !!fontsFailed);
+
+  useEffect(() => {
+    void start();
+    startOffline();
+  }, [start]);
+  useEffect(() => {
+    if (shown) SplashScreen.hideAsync().catch(() => {});
+  }, [shown]);
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    document.documentElement.style.background = document.body.style.background = c.bg;
+    document.documentElement.style.colorScheme = look;
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', c.bg);
+  }, [c.bg, look]);
+
+  return (
+    <SafeAreaProvider>
+      <StatusBar style={look === 'dark' ? 'light' : 'dark'} />
+      <View style={{ flex: 1, backgroundColor: c.bg, alignItems: 'center' }}>
+        <View style={{ flex: 1, width: '100%', maxWidth: 560 }}>
+          {!shown ? null : status === 'blocked' ? (
+            <Blocked />
+          ) : (
+            <ThemeProvider value={{ ...DarkTheme, dark: look === 'dark', colors: { ...DarkTheme.colors, background: c.bg, card: c.card, text: c.ink, border: c.line, primary: c.accent } }}>
+              <Stack screenOptions={{ headerShown: false }} />
+            </ThemeProvider>
+          )}
+          <Toast />
+        </View>
+        <ClockBar />
+      </View>
+    </SafeAreaProvider>
+  );
+}
