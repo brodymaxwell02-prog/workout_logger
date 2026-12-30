@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: iphone-${{ github.ref }}${{ inputs.flows && '-some' }}
+  group: iphone-${{ github.ref }}-${{ inputs.flows }}
   # Free Macs can take a while to get, so a build that waits for one keeps its place.
   cancel-in-progress: false
 
@@ -54,8 +54,12 @@ jobs:
           mv build/derived/Build/Products/Release-iphonesimulator/MainLift.app build/MainLift.app
       - name: Put the new JavaScript in the app kept from before
         if: steps.kept.outputs.cache-hit == 'true'
+        env:
+          FLOWS: ${{ inputs.flows }}
         run: |
           entry=$(node -e "require('expo/scripts/resolveAppEntry')" "$PWD" ios absolute | tail -n 1)
+          # Something to compare the app with. See phone/lab.
+          case "$FLOWS" in lab*) entry="$PWD/phone/lab/index.tsx";; esac
           rm -rf build/MainLift.app/main.jsbundle build/MainLift.app/assets
           npx expo export:embed --platform ios --dev false --minify true --bytecode --entry-file "$entry" \
             --bundle-output build/MainLift.app/main.jsbundle --assets-dest build/MainLift.app

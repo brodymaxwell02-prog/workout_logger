@@ -13,7 +13,7 @@ const out = resolve('phone-results');
 const app = resolve(process.env.APP ?? 'MainLift.app');
 const APP_ID = 'com.mainlift.workouttracker';
 const model = process.env.DEVICE ?? 'iPhone 17';
-const all = readdirSync(join(here, 'flows')).filter((f) => f.endsWith('.yaml')).map((f) => basename(f, '.yaml'));
+const all = readdirSync(join(here, 'flows')).filter((f) => f.endsWith('.yaml') && f !== 'lab.yaml').map((f) => basename(f, '.yaml'));
 const flows = process.argv.length > 2 ? process.argv.slice(2) : all;
 
 /** Waits until the text is really written. Otherwise a Mac forgets what is still on its way when this ends. */
@@ -109,7 +109,7 @@ const setLook = (look) => {
 /** When the app was started and ended, and by whom, according to the phone. */
 const lives = (from) => {
   const text = spawnSync('xcrun', ['simctl', 'spawn', id, 'log', 'show', '--style', 'compact', '--start', from.toISOString().slice(0, 19).replace('T', ' ') + '+0000', '--predicate', `(process == "runningboardd" OR process == "SpringBoard") AND eventMessage CONTAINS "${APP_ID}" AND (eventMessage CONTAINS[c] "terminat" OR eventMessage CONTAINS[c] "exited" OR eventMessage CONTAINS[c] "launch request")`], { encoding: 'utf8', timeout: 120_000, maxBuffer: 1e8 }).stdout ?? '';
-  return [...new Set(text.split('\n').slice(1).map((l) => l.slice(0, 330)))].slice(-40).join('\n');
+  return [...new Set(text.split('\n').filter((l) => /^\d{4}-/.test(l)).map((l) => l.slice(0, 330)))].slice(-40).join('\n');
 };
 
 /** A question of the phone that nobody answered stays on the screen, even when the app is gone. */
@@ -137,7 +137,7 @@ const attempt = async (name, last) => {
   const shots = join(out, 'debug', name.replace(':', '-'));
   rmSync(shots, { recursive: true, force: true });
   mkdirSync(shots, { recursive: true });
-  const go = () => spawnSync('maestro', ['--device', id, 'test', '--debug-output', shots, '--flatten-debug-output', join(here, 'flows', `${flow}.yaml`)], { cwd: shots, encoding: 'utf8', timeout: 900_000, maxBuffer: 1e8 });
+  const go = () => spawnSync('maestro', ['--device', id, 'test', '--debug-output', shots, '--flatten-debug-output', '-e', `CASE=${way ?? ''}`, join(here, 'flows', `${flow}.yaml`)], { cwd: shots, encoding: 'utf8', timeout: 900_000, maxBuffer: 1e8 });
   let run = go();
   // A step that fails says so. Without that, the tool itself stopped, which says nothing about the app.
   if (run.status !== 0 && !/FAILED/.test(run.stdout)) {
@@ -153,6 +153,7 @@ const attempt = async (name, last) => {
   const ok = run.status === 0;
   if (!ok && last) bad++;
   await say(`${ok ? 'ok  ' : last ? 'FAIL' : 'again'} ${name} on ${model}, ${Math.round((Date.now() - start) / 1000)} s`);
+  if (flow === 'lab') await say([...new Set(files(shots, 'maestro.log').flatMap((f) => readFileSync(f, 'utf8').split('\n').filter((l) => /LAB .* got /.test(l))))].map((l) => `ok   ${l.slice(0, 600)}`).join('\n') || 'ok   lab: nothing measured');
   if (!ok) await say(`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-6000));
   if (ok && CHECKS[flow]) {
     try {
