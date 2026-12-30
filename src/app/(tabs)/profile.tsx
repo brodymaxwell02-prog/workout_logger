@@ -7,11 +7,14 @@ import { Stepper } from '@/components/Field';
 import { Card, List, Row, RowButton } from '@/components/List';
 import { Screen } from '@/components/Screen';
 import { Segmented } from '@/components/Segmented';
+import { Stats } from '@/components/Stats';
 import { Text } from '@/components/Text';
 import { PAGES } from '@/content/legal';
 import { pickFile, saveFile } from '@/data/files';
 import { useUpdate } from '@/data/web-app';
+import { lifted } from '@/domain/format';
 import { REST } from '@/domain/settings';
+import { streak, volumeKg } from '@/domain/stats';
 import { clock } from '@/domain/units';
 import { useApp } from '@/state/app';
 
@@ -94,6 +97,9 @@ const YourData = () => {
 
 export default function Profile() {
   const update = useUpdate();
+  const workouts = useApp((s) => s.workouts);
+  const { units, weekStart } = useApp((s) => s.settings);
+  const weeks = streak(workouts, Date.now(), weekStart);
   return (
     <Screen title="Profile">
       {update.ready ? (
@@ -102,6 +108,15 @@ export default function Profile() {
           <Text>A new version of the app is ready. Your data stays.</Text>
           <Button title="Update now" look="main" onPress={update.apply} />
         </Card>
+      ) : null}
+      {workouts.length ? (
+        <Stats
+          items={[
+            [workouts.length.toLocaleString('en-US'), workouts.length === 1 ? 'workout' : 'workouts'],
+            [String(weeks), weeks === 1 ? 'week in a row' : 'weeks in a row'],
+            [lifted(workouts.reduce((n, w) => n + volumeKg(w), 0), units), `${units} lifted`],
+          ]}
+        />
       ) : null}
       <Settings />
       <YourData />

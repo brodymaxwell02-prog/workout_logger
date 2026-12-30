@@ -2,13 +2,15 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { Button } from '@/components/Button';
+import { ExerciseProgress } from '@/components/ExerciseProgress';
 import { Gear } from '@/components/Gear';
-import { List, RowButton } from '@/components/List';
+import { Card, List, RowButton } from '@/components/List';
 import { Screen, useBack } from '@/components/Screen';
 import { Confirm } from '@/components/Sheet';
 import { Text } from '@/components/Text';
 import { pickPhoto } from '@/data/photo';
-import { dayText, setText } from '@/domain/format';
+import { insights } from '@/domain/bests';
+import { BEST, bestText, dayText, onDay, setText } from '@/domain/format';
 import { useApp } from '@/state/app';
 
 type Steps = Record<string, string[]>;
@@ -21,11 +23,13 @@ export default function ExerciseInfo() {
   const { say, setPhoto, removeOwn } = useApp.getState();
   const [steps, setSteps] = useState<string[]>([]);
   const [asking, setAsking] = useState(false);
+  const [now] = useState(() => Date.now());
   const past = useMemo(
     () => workouts.flatMap((w) => w.exercises.filter((x) => x.exercise === id).map((x) => ({ w, x }))).slice(0, 5),
     [workouts, id],
   );
   const x = library.get(id, past[0]?.x.name ?? '');
+  const best = Object.values(insights(workouts).bests.get(id) ?? {});
   const mine = own.find((o) => o.id === id && !o.removed);
   const known = !!mine || (!x.own && library.list.some((y) => y.id === id));
 
@@ -75,6 +79,23 @@ export default function ExerciseInfo() {
       ) : (
         <Text color="mute">You removed this exercise. Past workouts keep its name.</Text>
       )}
+      {best.length ? (
+        <Card>
+          <Text kind="heading" heading>Your bests</Text>
+          {best.map((b) => (
+            <View key={b.kind}>
+              <Text kind="heading">{bestText(b, settings.units)}</Text>
+              <Text kind="small" color="mute">{BEST[b.kind]}, {onDay(b.at, Date.now())}</Text>
+            </View>
+          ))}
+        </Card>
+      ) : null}
+      {past.length ? (
+        <Card>
+          <Text kind="heading" heading>Over time</Text>
+          <ExerciseProgress id={id} name={x.name} range="all" now={now} />
+        </Card>
+      ) : null}
       {past.length ? (
         <View style={{ gap: 12 }}>
           <Text kind="heading" heading>Last times</Text>

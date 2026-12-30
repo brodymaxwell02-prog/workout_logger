@@ -28,6 +28,16 @@ export const List = ({ children }: { children: ReactNode }) => {
   );
 };
 
+/** A small highlighted word or two, such as for a record. */
+export const Badge = ({ text }: { text: string }) => {
+  const c = useColors();
+  return (
+    <View style={{ backgroundColor: c.done, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 }}>
+      <Text kind="small" color="accentText" style={{ fontFamily: 'ArchivoSemi', fontSize: 13, lineHeight: 18 }}>{text}</Text>
+    </View>
+  );
+};
+
 const ROW = { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingVertical: 8 } as const;
 
 export const Row = ({ title, note, children }: { title: string; note?: string; children?: ReactNode }) => (
@@ -40,10 +50,10 @@ export const Row = ({ title, note, children }: { title: string; note?: string; c
   </View>
 );
 
-type RowPress = { title: string; note?: string } & ({ onPress(): void; href?: undefined } | { href: Href; onPress?: undefined });
+type RowPress = { title: string; note?: string; badge?: string } & ({ onPress(): void; href?: undefined } | { href: Href; onPress?: undefined });
 
 /** A row that does something, or goes somewhere when it has an `href`. */
-export const RowButton = ({ title, note, onPress, href }: RowPress) => {
+export const RowButton = ({ title, note, badge, onPress, href }: RowPress) => {
   const c = useColors();
   const row = (
     <Pressable role={href ? 'link' : 'button'} onPress={onPress}>
@@ -54,6 +64,7 @@ export const RowButton = ({ title, note, onPress, href }: RowPress) => {
             <Text>{title}</Text>
             {note ? <Text kind="small" color="mute">{note}</Text> : null}
           </View>
+          {badge ? <Badge text={badge} /> : null}
           <Icon name="right" color={c.mute} />
         </View>
       )}

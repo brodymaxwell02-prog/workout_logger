@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { bestText } from '@/domain/format';
 import { countedSets, endOf, lastSets, minutes, previousFor, streak, thisWeek, volumeKg } from '@/domain/stats';
 import { clock, inUnit, parseNumber, toKg } from '@/domain/units';
 import { DAY, ex, NOON, set, workout } from './make';
@@ -87,5 +88,20 @@ describe('last time', () => {
     const last = lastSets([recent], 'a');
     const now = [set(1, 1), set(1, 1, { type: 'warmup' }), set(1, 1), set(1, 1)];
     expect(now.map((_, i) => previousFor(last, now, i)?.weight)).toEqual([100, 45, 105, undefined]);
+  });
+});
+
+describe('records in words', () => {
+  const at = { at: NOON, workout: 'w' };
+  it('say what was done, in the person\u2019s unit', () => {
+    const s = set(140, 5);
+    expect(bestText({ kind: 'weight', value: s.kg!, set: s, ...at }, 'lb')).toBe('140 lb x 5');
+    expect(bestText({ kind: 'weight', value: s.kg!, set: s, ...at }, 'kg')).toBe('63.5 kg x 5');
+    expect(bestText({ kind: 'e1rm', value: toKg(163.333, 'lb'), set: s, ...at }, 'lb')).toBe('163.3 lb');
+    expect(bestText({ kind: 'volume', value: toKg(12345, 'lb'), set: null, ...at }, 'lb')).toBe('12,345 lb');
+    expect(bestText({ kind: 'reps', value: 1, set: set(null, 1), ...at }, 'lb')).toBe('1 rep');
+    expect(bestText({ kind: 'reps', value: 9, set: set(135, 9), ...at }, 'lb')).toBe('9 reps at 135 lb');
+    expect([45, 60, 95].map((value) => bestText({ kind: 'time', value, set: s, ...at }, 'lb'))).toEqual(['45 sec', '1:00', '1:35']);
+    expect([1, 59, 60, 125].map((value) => bestText({ kind: 'longest', value, ...at }, 'lb'))).toEqual(['1 min', '59 min', '1 hr', '2 hr 5 min']);
   });
 });

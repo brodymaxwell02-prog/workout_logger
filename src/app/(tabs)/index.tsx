@@ -5,11 +5,13 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Button } from '@/components/Button';
 import { useStart } from '@/components/hooks';
 import { InstallCard } from '@/components/InstallCard';
-import { Card } from '@/components/List';
+import { Card, List } from '@/components/List';
+import { RecordRow } from '@/components/Records';
 import { Screen } from '@/components/Screen';
 import { Stats } from '@/components/Stats';
 import { Text } from '@/components/Text';
 import { WorkoutRows } from '@/components/WorkoutRows';
+import { insights } from '@/domain/bests';
 import { lifted, namesOf } from '@/domain/format';
 import { nextRoutine } from '@/domain/routines';
 import { streak, thisWeek, volumeKg } from '@/domain/stats';
@@ -75,12 +77,12 @@ const Week = ({ today }: { today: Date }) => {
           const now = d.toDateString() === today.toDateString();
           const did = days.has(d.toDateString());
           return (
-            <View key={d.getTime()} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
+            <View key={d.getTime()} style={{ flex: 1, alignItems: 'center', gap: 6, paddingHorizontal: 2 }}>
               <Text kind="small" color="mute">{d.toLocaleDateString('en-US', { weekday: 'narrow' })}</Text>
               <View
                 role="img"
                 aria-label={`${d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}${now ? ', today' : ''}${did ? ', trained' : ''}`}
-                style={{ width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: did ? c.accent : c.raised, borderWidth: 2, borderColor: now ? c.ink : 'transparent' }}>
+                style={{ width: '100%', maxWidth: 38, aspectRatio: 1, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: did ? c.accent : c.raised, borderWidth: 2, borderColor: now ? c.ink : 'transparent' }}>
                 <Text kind="strong" color={did ? 'onAccent' : now ? 'ink' : 'mute'} style={{ fontSize: 15 }}>{d.getDate()}</Text>
               </View>
             </View>
@@ -106,6 +108,8 @@ export default function Home() {
     return () => sub.remove();
   }, []);
   const workouts = useApp((s) => s.workouts);
+  const { hits } = insights(workouts);
+  const record = hits.get(workouts.find((w) => hits.has(w.id))?.id ?? '')?.[0];
   const h = now.getHours();
   return (
     <Screen
@@ -118,6 +122,12 @@ export default function Home() {
       <InstallCard />
       <Hero />
       <Week today={now} />
+      {record ? (
+        <View style={{ gap: 12 }}>
+          <Text kind="heading" heading>Latest record</Text>
+          <List><RecordRow hit={record} href="/records" /></List>
+        </View>
+      ) : null}
       {workouts.length ? (
         <View style={{ gap: 12 }}>
           <Text kind="heading" heading>Recent workouts</Text>

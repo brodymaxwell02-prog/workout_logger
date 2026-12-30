@@ -14,7 +14,8 @@ import { Confirm, Menu, Sheet, type MenuItem } from '@/components/Sheet';
 import { Stats } from '@/components/Stats';
 import { Text } from '@/components/Text';
 import * as A from '@/domain/active';
-import { lifted, plural } from '@/domain/format';
+import { liveHit } from '@/domain/bests';
+import { BEST, bestText, lifted, plural } from '@/domain/format';
 import { countedSets, endOf, lastSets, minutes, previousFor, volumeKg } from '@/domain/stats';
 import { LIMITS, SET_TYPES, type WExercise, type Workout } from '@/domain/workout';
 import { useApp } from '@/state/app';
@@ -68,7 +69,10 @@ const ExerciseCard = memo(({ x, i, last, joined }: CardProps) => {
       problem = r.problem;
       return w;
     });
-    if (problem) say(problem);
+    if (problem) return say(problem);
+    const { active, workouts: old } = useApp.getState();
+    const best = active && liveHit(old, active, i, j);
+    if (best) say(`New record: ${bestText(best, units)}. ${BEST[best.kind]}.`);
   };
 
   return (
@@ -182,7 +186,7 @@ export default function Logger() {
     const done = await finishWorkout();
     if (!done) return setLeaving(false);
     say('Workout saved.');
-    router.replace({ pathname: '/history', params: { id: done.id } });
+    router.replace({ pathname: '/history', params: { id: done.id, fresh: '1' } });
   };
 
   return (
