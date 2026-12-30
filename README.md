@@ -2,13 +2,14 @@
 
 A fast, private workout logger for your phone. Everything stays on the phone: no accounts, ads or tracking.
 
-**Where it stands:** phase 2 of 5. You can train with it: 970 exercises plus your own, ready-made and custom routines,
-fast set logging, a rest timer, supersets and history, all of it offline. Meals, records, charts and the calendar come
-in phase 3. The clickable mockup shows the full design.
+**Where it stands:** phase 3 of 5. You can log workouts, records, charts and meals: 970 exercises plus your own, custom
+routines, a rest timer, a calendar, past workouts you can correct, and 13,552 foods with calories and macros, all of it
+offline. Accounts, sync and photo estimates come in phase 4. The clickable mockup shows the full design.
 
 - [Design](docs/superpowers/specs/2026-12-29-workout-logger-design.md)
 - [Phase 1 plan](docs/superpowers/plans/2026-12-29-phase-1-foundation.md)
 - [Phase 2 plan](docs/superpowers/plans/2026-12-29-phase-2-core.md)
+- [Phase 3 plan](docs/superpowers/plans/2026-12-30-phase-3-progress-and-meals.md)
 - [Legal checklist](docs/legal/README.md)
 
 ## Put it online

@@ -1,6 +1,6 @@
 # Phase 3: Progress and Meals Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Someone can see how they are improving, fix a past workout, and log what they eat.
 
@@ -50,7 +50,7 @@ Everything in the earlier plans' Global Constraints still holds. In addition:
 - `ticks(min, max, fromZero): number[]`
 - `dayKey(time): 'YYYY-MM-DD'`, `fromKey(key): Date`, `addDays(key, n)`, `monthOf(year, month, weekStart): (Date|null)[]`
 
-- [ ] Write failing tests for each rule in the spec, plus Review Focus 1 to 4. Assisted machines never set weight records, since more weight is more help. Run: FAIL. Implement. Run: PASS. Commit.
+- [x] Write failing tests for each rule in the spec, plus Review Focus 1 to 4. Assisted machines never set weight records, since more weight is more help. Run: FAIL. Implement. Run: PASS. Commit.
 
 ### Task 2: Progress tab, charts and records
 
@@ -58,7 +58,7 @@ Everything in the earlier plans' Global Constraints still holds. In addition:
 
 **Interfaces, produced:** `<Chart label kind='line'|'bar' points={{ at, title, value }[]} show={(v) => string} fromZero? />`: drag, hover or arrow keys read out a point; "Show as a list" swaps it for rows.
 
-- [ ] One row of ranges above everything it changes: totals, a chart of weight lifted, workouts or minutes, one exercise's progress, a breakdown by muscle or exercise, records. New records show when a set is checked, when a workout is finished, in history, on Home and on their own screen. Reduced motion is respected.
+- [x] One row of ranges above everything it changes: totals, a chart of weight lifted, workouts or minutes, one exercise's progress, a breakdown by muscle or exercise, records. New records show when a set is checked, when a workout is finished, in history, on Home and on their own screen. Reduced motion is respected.
 
 ### Task 3: Calendar and editing past workouts
 
@@ -66,7 +66,7 @@ Everything in the earlier plans' Global Constraints still holds. In addition:
 
 **Interfaces, produced:** `settle(workout, isFree): { workout } | { problem }`; `useApp().saveWorkout(workout): Promise<boolean>`; `<Calendar month marked onDay last />`
 
-- [ ] The month shows trained days, and tapping one opens it. Editing covers the name, day, start time, length, note, exercises and sets. Leaving with changes asks. A set with missing numbers is pointed out, never dropped quietly. The logger and the editor share one exercise card.
+- [x] The month shows trained days, and tapping one opens it. Editing covers the name, day, start time, length, note, exercises and sets. Leaving with changes asks. A set with missing numbers is pointed out, never dropped quietly. The logger and the editor share one exercise card.
 
 ### Task 4: Meals
 
@@ -79,8 +79,8 @@ Everything in the earlier plans' Global Constraints still holds. In addition:
 - `macros(food)`, `total(foods)`, `amountText(food)`, `switchUnit(food, i)`, `stepAmount(food, sign)`, `caloriesOf(goals)`, `fromLabel(...)`, `searchFoods(...)`, `recentFoods(meals)`, `average(meals, today)`
 - `useApp` gains `meals, foods, savedMeals`, `setMeal`, `saveFood`, `removeFood`, `saveMealAs`, `removeSavedMeal`
 
-- [ ] Search all 13,552 foods offline, add with one tap or set the amount first, edit, remove with Undo, save and reuse meals, copy from the day before, create foods from a label, goals, a 7-day average.
+- [x] Search all 13,552 foods offline, add with one tap or set the amount first, edit, remove with Undo, save and reuse meals, copy from the day before, create foods from a label, goals, a 7-day average.
 
 ### Task 5: Finish
 
-- [ ] README, spec wording, every new screen in `e2e/screens.mjs` and `e2e/offline.mjs`, speed with 800 workouts and a year of meals, iOS compile. Self-review the whole diff. Push, check GitHub's Chrome and Safari runs, then the live site.
+- [x] README, spec wording, every new screen in `e2e/screens.mjs` and `e2e/offline.mjs`, speed with 800 workouts and a year of meals, iOS compile. Self-review the whole diff. Push, check GitHub's Chrome and Safari runs, then the live site.
