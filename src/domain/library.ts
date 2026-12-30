@@ -47,6 +47,10 @@ export const LIBRARY: Exercise[] = (data as unknown as Row[]).map(([id, name, gr
   make({ id, name, group, muscle, equipment, also, alias, hold: !!hold, common: !!common }),
 );
 
+const GROUPS = new Map(LIBRARY.map((x) => [x.muscle, x.group]));
+/** The filter a muscle is under, such as Legs for Quads. */
+export const groupOf = (muscle: string): string => GROUPS.get(muscle) ?? muscle;
+
 export type Library = {
   /** Everything that can be picked, the person's own first. */
   list: Exercise[];

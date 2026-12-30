@@ -1,3 +1,4 @@
+import { midnight } from './days';
 import { fromKg, inUnit, type Unit } from './units';
 import type { Workout, WSet } from './workout';
 
@@ -13,10 +14,6 @@ export const setText = (s: Pick<WSet, 'weight' | 'unit' | 'reps'>, unit: Unit, h
 
 export const lifted = (kg: number, unit: Unit): string => Math.round(fromKg(kg, unit)).toLocaleString('en-US');
 
-const midnight = (t: number) => {
-  const d = new Date(t);
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-};
 export const dayText = (time: number, now: number): string => {
   const days = Math.round((midnight(now) - midnight(time)) / 864e5);
   if (days === 0) return 'Today';

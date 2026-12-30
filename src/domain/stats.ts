@@ -2,7 +2,8 @@ import type { Settings } from './settings';
 import { weekOf } from './week';
 import type { Workout, WSet } from './workout';
 
-const counted = (s: WSet) => s.done && s.type !== 'warmup';
+/** A finished set that is not a warm-up. */
+export const counted = (s: WSet) => s.done && s.type !== 'warmup';
 
 /** Finished sets that are not warm-ups. */
 export const countedSets = (w: Workout): number => w.exercises.reduce((n, x) => n + x.sets.filter(counted).length, 0);
