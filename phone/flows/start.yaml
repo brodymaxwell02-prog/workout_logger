@@ -9,7 +9,8 @@ appId: com.mainlift.workouttracker
 - tapOn:
     text: Workouts
     index: 1
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: workouts
 - tapOn: Routines
 - assertVisible: Push Day
@@ -18,10 +19,17 @@ appId: com.mainlift.workouttracker
 - assertVisible: Breakfast
 - takeScreenshot: meals
 - tapOn: Progress
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: progress
 - tapOn: Profile
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: profile
 - tapOn: Home
 - assertVisible: Start Push Day
+# After looking around, a workout can still be read out and tapped.
+- tapOn: Start Push Day
+- waitForAnimationToEnd:
+    timeout: 3000
+- assertVisible: Bench Press, set 1, weight in lb

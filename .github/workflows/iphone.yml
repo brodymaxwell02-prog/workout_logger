@@ -92,6 +92,8 @@ jobs:
           name: app
       - run: tar -xzf app.tgz
       - name: Get Maestro
+        env:
+          MAESTRO_VERSION: 2.14.0
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"

@@ -12,7 +12,8 @@ export const Toast = () => {
   const clear = useApp((s) => s.clearToast);
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(clear, toast.action ? 6000 : 3500);
+    // Longer sentences stay longer.
+    const t = setTimeout(clear, toast.action ? 6000 : Math.max(3500, toast.text.length * 75));
     return () => clearTimeout(t);
   }, [toast, clear]);
   const action = toast?.action;

@@ -15,13 +15,15 @@ appId: com.mainlift.workouttracker
     centerElement: true
 - tapOn: Triceps Pushdown, set 3, weight in lb
 - inputText: "50"
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: typing
 - tapOn: Triceps Pushdown, set 3, done
 - assertVisible: Skip rest
 - assertVisible: Done
 - tapOn: Done
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - assertNotVisible: Done
 - takeScreenshot: resting
 - tapOn: Skip rest
@@ -32,7 +34,9 @@ appId: com.mainlift.workouttracker
     element: Bench Press, set 1, done
     direction: UP
     centerElement: true
-- tapOn: Bench Press, set 1, done
+- tapOn:
+    text: Bench Press, set 1, done
+    waitToSettleTimeoutMs: 500
 - assertVisible: Enter weight and reps first. Use 0 for no weight.
 - tapOn: Bench Press, set 1, weight in lb
 - inputText: "135"
@@ -42,7 +46,8 @@ appId: com.mainlift.workouttracker
 
 # Set type, then a set swiped away.
 - tapOn: Bench Press, set 2, options
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: options
 - tapOn: Drop set
 - assertVisible: Bench Press, set D, options
@@ -61,21 +66,25 @@ appId: com.mainlift.workouttracker
 - tapOn: Add exercises
 - tapOn: Search exercises
 - inputText: plank
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: library
 - tapOn:
-    text: Plank.*
+    text: Plank.+
     index: 0
 - tapOn: Add 1 exercise
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: added
 
 - tapOn: Finish
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: finish
 - tapOn: Finish workout
 - assertVisible: Workout saved.
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: summary
 - scrollUntilVisible:
     element: Repeat this workout

@@ -1,69 +1,96 @@
 appId: com.mainlift.workouttracker
 ---
+# `unset` leaves the phone's question for this test to answer. Otherwise the tool does that by itself.
 - launchApp:
     clearState: true
+    permissions:
+      all: unset
 - extendedWaitUntil:
     visible: Start Push Day
     timeout: 30000
-# The shortest rest, 15 seconds: five taps on "less".
 - tapOn: Profile
 - scrollUntilVisible:
     element: Rest timer, less
     direction: DOWN
     centerElement: true
 - repeat:
-    times: 5
+    times: 2
     commands:
       - tapOn: Rest timer, less
-- assertVisible: "0:15"
+- assertVisible: "1:00"
 - assertVisible: Rest alerts.*
 - takeScreenshot: before
-- tapOn: Home
+- stopApp
+- launchApp:
+    clearState: false
+    permissions:
+      all: unset
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
 - tapOn: Start Push Day
 - tapOn: Bench Press, set 1, weight in lb
 - inputText: "100"
+- tapOn: Done
 - tapOn: Bench Press, set 1, done
-- assertVisible: Allow
+- extendedWaitUntil:
+    visible: Allow
+    timeout: 10000
 - takeScreenshot: question
 - tapOn: Allow
 - pressKey: Home
-# The alert comes with the app out of sight.
+# The alert comes with the app out of sight. It shows for a few seconds, and then waits in the list of notifications.
 - extendedWaitUntil:
     visible: .*Rest is over.*
-    timeout: 25000
+    timeout: 75000
+    optional: true
 - takeScreenshot: alert
+- swipe:
+    start: 20%,0%
+    end: 20%,90%
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: list
+- assertVisible: .*Rest is over.*
 - launchApp:
     stopApp: false
-- waitForAnimationToEnd
+    permissions:
+      all: unset
+- waitForAnimationToEnd:
+    timeout: 3000
 - assertNotVisible: Skip rest
 
 # With the app open it says so itself.
 - tapOn: Bench Press, set 2, done
 - extendedWaitUntil:
     visible: Rest is over. Next set.
-    timeout: 25000
+    timeout: 75000
 - takeScreenshot: open
 
-# A skipped rest stays quiet.
+# A skipped rest stays quiet, and opening the app cleared the first alert.
 - tapOn: Bench Press, set 3, done
 - tapOn: Skip rest
 - pressKey: Home
-- runFlow:
-    when:
-      true: true
-    commands:
-      - extendedWaitUntil:
-          visible: Never shown
-          timeout: 20000
-          optional: true
-- assertNotVisible: .*Rest is over.*
+- extendedWaitUntil:
+    visible: .*Rest is over.*
+    timeout: 65000
+    optional: true
+- swipe:
+    start: 20%,0%
+    end: 20%,90%
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: quiet
+- assertNotVisible: .*Rest is over.*
 - launchApp:
     stopApp: false
+    permissions:
+      all: unset
 - tapOn: Keep it going and look around
 - tapOn: Profile
 - scrollUntilVisible:
     element: Rest alerts.*
     direction: DOWN
     centerElement: true
+- assertVisible: .*On, also when the phone is locked.*
 - takeScreenshot: after

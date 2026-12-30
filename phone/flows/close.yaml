@@ -19,5 +19,6 @@ appId: com.mainlift.workouttracker
 - takeScreenshot: back
 - tapOn: Push Day.*Rest \d:.*
 - assertVisible: Skip rest
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: kept

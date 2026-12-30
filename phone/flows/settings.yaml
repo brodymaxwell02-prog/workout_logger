@@ -11,8 +11,10 @@ appId: com.mainlift.workouttracker
     text: Name
     index: 1
 - inputText: Sam
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: name
+- pressKey: Enter
 - tapOn: Save
 - assertVisible: Sam.*
 - scrollUntilVisible:
@@ -21,7 +23,8 @@ appId: com.mainlift.workouttracker
     centerElement: true
 - tapOn: kg
 - tapOn: Light
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: light
 - stopApp
 - launchApp:
@@ -29,7 +32,8 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Profile
     timeout: 30000
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: home
 - tapOn: Profile
 - scrollUntilVisible:
@@ -37,7 +41,8 @@ appId: com.mainlift.workouttracker
     direction: DOWN
     centerElement: true
 - tapOn: Privacy policy
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: privacy
 - tapOn: Back
 - scrollUntilVisible:

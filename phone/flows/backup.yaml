@@ -21,7 +21,8 @@ appId: com.mainlift.workouttracker
       - tapOn: Browse
       - tapOn: On My iPhone
 - tapOn: mainlift-from-web.*
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 # Tapping the name does not always open the file. Tapping its picture does.
 - runFlow:
     when:
@@ -35,24 +36,30 @@ appId: com.mainlift.workouttracker
 - tapOn: Replace with the backup
 - assertVisible: Backup restored.
 - tapOn: Home
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: home
+# By its place, because the totals on Home can say "Workouts" too.
 - tapOn:
-    text: Workouts
-    index: 1
-- waitForAnimationToEnd
+    point: 25%,94%
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: workouts
 - tapOn: Progress
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: progress
 - scroll
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: chart
 - tapOn: Meals
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: meals
 - tapOn: Profile
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: profile
 
 # Saving one opens the share sheet. Closing that is not a backup.

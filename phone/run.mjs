@@ -67,9 +67,23 @@ const snap = async (name) => {
 await snap('first-start');
 simctl('terminate', id, APP_ID);
 
+// These two are about the question whether the app may send alerts. A phone asks that once, until the app is put on it again.
+const ASKS = ['rest', 'refused'];
+
+/** What a screen reader can find on the screen, to see why a step could not. */
+const labels = () => {
+  const { stdout } = spawnSync('maestro', ['--device', id, 'hierarchy'], { encoding: 'utf8', timeout: 120_000, maxBuffer: 1e8 });
+  const found = [...(stdout ?? '').matchAll(/"(?:accessibilityText|text)"\s*:\s*"([^"]+)"/g)].map((m) => m[1]);
+  return [...new Set(found)].slice(0, 120).join(' | ') || `nothing. ${(stdout ?? '').slice(0, 500)}`;
+};
+
 let bad = 0;
 for (const flow of flows) {
   const start = Date.now();
+  if (ASKS.includes(flow)) {
+    simctl('uninstall', id, APP_ID);
+    simctl('install', id, app);
+  }
   // Maestro puts the pictures it takes with its own notes.
   const shots = join(out, 'debug', flow);
   mkdirSync(shots, { recursive: true });
@@ -98,7 +112,10 @@ for (const flow of flows) {
     }
   }
   for (const f of files(shots, '.png').filter((f) => !/^(step|screenshot)-/.test(basename(f)))) await show(f);
-  if (!ok) await snap(`${flow}-failed`);
+  if (!ok) {
+    await snap(`${flow}-failed`);
+    await say(`On the screen: ${labels()}`);
+  }
   // The clock has to stand out from the page, whatever look the phone itself is set to.
   const home = join(shots, 'home.png');
   if (flow === 'start' && existsSync(home)) {

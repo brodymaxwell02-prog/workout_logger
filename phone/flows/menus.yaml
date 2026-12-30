@@ -9,7 +9,8 @@ appId: com.mainlift.workouttracker
 - tapOn: Routines
 - tapOn: Options for Push Day
 - tapOn: Remove routine
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: remove
 - assertVisible: Keep it
 - tapOn: Remove routine and keep past workouts

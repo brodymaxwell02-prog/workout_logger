@@ -15,6 +15,8 @@ export const Field = ({ label, hideLabel, multiline, ...rest }: FieldProps) => {
         aria-label={label}
         multiline={multiline}
         placeholderTextColor={c.mute}
+        // On one line, this key puts the keyboard away.
+        returnKeyType={multiline ? undefined : rest.inputMode === 'search' ? 'search' : 'done'}
         {...rest}
         style={{
           minHeight: multiline ? 92 : 48, borderRadius: 12, backgroundColor: c.raised, color: c.ink, fontFamily: 'ArchivoRegular', fontSize: 16,
@@ -50,6 +52,8 @@ export const NumberBox = ({ label, value, onChange, max, decimals = 0, faint, pl
       // Number keys have no way to close themselves. This puts a Done button above them on iPhones.
       returnKeyType="done"
       selectTextOnFocus
+      // On iPhones, a box otherwise keeps a sideways swipe that starts on it, and the row it is in cannot be swiped away.
+      rejectResponderTermination={false}
       autoComplete="off"
       value={typing ?? (value === null ? '' : String(value).padStart(digits, '0'))}
       onFocus={() => setTyping(value === null ? '' : String(value))}

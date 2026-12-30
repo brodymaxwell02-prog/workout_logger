@@ -8,14 +8,17 @@ appId: com.mainlift.workouttracker
 - tapOn: Routines
 - tapOn: Options for Push Day
 - tapOn: Edit
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: edit
 - tapOn: Options for Bench Press
 - tapOn: Move down
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: moved
 - tapOn: Save.*
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: saved
 - assertVisible: Incline Dumbbell Press, Bench Press.*
 # The library, and making an exercise with the keyboard up.
@@ -24,7 +27,8 @@ appId: com.mainlift.workouttracker
     direction: UP
     centerElement: true
 - tapOn: Exercise library.*
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: exercises
 - scrollUntilVisible:
     element: Create your own exercise
@@ -37,5 +41,6 @@ appId: com.mainlift.workouttracker
     text: Name
     index: 1
 - inputText: Blue Leg Press
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: own

@@ -10,6 +10,9 @@ appId: com.mainlift.workouttracker
 - tapOn:
     text: Protein, g
     index: 1
+# A person only starts typing once the keys are there.
+- waitForAnimationToEnd:
+    timeout: 3000
 - inputText: "150"
 - tapOn:
     text: Carbs, g
@@ -19,7 +22,8 @@ appId: com.mainlift.workouttracker
     text: Fat, g
     index: 1
 - inputText: "70"
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: goals
 - tapOn: Done
 - tapOn: Save goals
@@ -31,18 +35,21 @@ appId: com.mainlift.workouttracker
 - tapOn: Add food to breakfast
 - tapOn: Search foods
 - inputText: chicken breast
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: search
 - hideKeyboard
 - tapOn:
-    text: .*Chicken.*
+    text: .*Chicken.*protein.*
     index: 0
 - tapOn: Add to breakfast
 - assertVisible: .*calories so far
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: added
 - tapOn: Done
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: day
 # A menu that opens a panel with a keyboard.
 - scrollUntilVisible:
@@ -55,8 +62,10 @@ appId: com.mainlift.workouttracker
     text: Meal name
     index: 1
 - inputText: Usual
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: name
 - tapOn: Save meal
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - assertNotVisible: Save meal

@@ -5,22 +5,28 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Profile
     timeout: 30000
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: home
+# By its place, because the totals on Home can say "Workouts" too.
 - tapOn:
-    text: Workouts
-    index: 1
-- waitForAnimationToEnd
+    point: 25%,94%
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: workouts
 - tapOn: Routines
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: routines
 - tapOn: Meals
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: meals
 - tapOn: Progress
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: progress
 - tapOn: Profile
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: profile

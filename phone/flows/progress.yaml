@@ -6,23 +6,30 @@ appId: com.mainlift.workouttracker
     visible: Progress
     timeout: 30000
 - tapOn: Progress
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: progress
 - scrollUntilVisible:
     element: Pick another exercise
     direction: DOWN
     centerElement: true
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: exercise
 - tapOn: Pick another exercise
 - tapOn: Barbell Row.*
-- waitForAnimationToEnd
-- assertVisible: Barbell Row
+- waitForAnimationToEnd:
+    timeout: 3000
+- scrollUntilVisible:
+    element: Barbell Row
+    direction: UP
+    centerElement: true
 - takeScreenshot: picked
 - scrollUntilVisible:
     element: Exercises
     direction: DOWN
     centerElement: true
 - tapOn: Exercises
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: breakdown

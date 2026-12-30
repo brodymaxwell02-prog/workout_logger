@@ -8,16 +8,14 @@ appId: com.mainlift.workouttracker
 - tapOn: Start Push Day
 - tapOn: Bench Press.*Goal.*
 - tapOn: Use your own photo
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: choices
 - assertVisible: Take a photo
 # The simulator has no camera, so the app has to say so instead of breaking.
-- tapOn: Take a photo
-- runFlow:
-    when:
-      visible: Allow
-    commands:
-      - tapOn: Allow
+- tapOn:
+    text: Take a photo
+    waitToSettleTimeoutMs: 500
 - assertVisible: The camera could not be opened. You can choose a photo instead.
 - takeScreenshot: nocamera
 - tapOn: Use your own photo
@@ -28,8 +26,11 @@ appId: com.mainlift.workouttracker
 - tapOn:
     text: Photo,.*
     index: 0
-- assertVisible: Photo saved.
-- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: Change your photo
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: chosen
 - stopApp
 - launchApp:
@@ -41,5 +42,6 @@ appId: com.mainlift.workouttracker
 - tapOn: Meals
 - tapOn: Home
 - tapOn: .*Resume.*
-- waitForAnimationToEnd
+- waitForAnimationToEnd:
+    timeout: 3000
 - takeScreenshot: kept
