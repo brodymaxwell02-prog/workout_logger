@@ -40,10 +40,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = join(root, 'build/licenses');
   expo('expo', 'export', '-p', 'ios', '--source-maps', '--no-bytecode', '--output-dir', out);
   const js = readdirSync(out, { recursive: true }).filter((f) => f.endsWith('.map')).flatMap((f) => packagesIn(join(out, f)));
-  // Parts written for iPhones, which the JavaScript does not mention.
+  // Parts written for iPhones, which the JavaScript does not mention. The ones in modules/ are our own.
   const modules = Object.values(JSON.parse(expo('expo-modules-autolinking', 'search', '--platform', 'apple', '--json'))).map((m) => m.path);
   const native = Object.values(JSON.parse(expo('expo-modules-autolinking', 'react-native-config', '--platform', 'ios', '--json')).dependencies).map((m) => m.root);
-  const list = licensesOf([...js, ...[...modules, ...native].map((dir) => relative(root, dir))]);
+  const list = licensesOf([...js, ...[...modules, ...native].map((dir) => relative(root, dir)).filter((dir) => dir.includes('node_modules'))]);
   // Parts those bring along, which are not packages.
   const dir = join(root, 'tools/licenses');
   for (const f of readdirSync(dir).sort()) list.push([f.replace('.txt', ''), readFileSync(join(dir, f), 'utf8').trim()]);

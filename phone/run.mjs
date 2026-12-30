@@ -15,6 +15,8 @@ const model = process.env.DEVICE ?? 'iPhone 17';
 const all = readdirSync(join(here, 'flows')).filter((f) => f.endsWith('.yaml')).map((f) => basename(f, '.yaml'));
 const flows = process.argv.length > 2 ? process.argv.slice(2) : all;
 
+/** Waits until the text is really written. Otherwise a Mac forgets what is still on its way when this ends. */
+const say = (text) => new Promise((done) => process.stdout.write(`${text}\n`, done));
 const simctl = (...args) => execFileSync('xcrun', ['simctl', ...args], { encoding: 'utf8', maxBuffer: 1e8 }).trim();
 
 /** Finds the phone, or makes it when this Mac does not have that model ready. */
@@ -26,12 +28,12 @@ const phone = () => {
 
 const files = (dir, end) => (existsSync(dir) ? readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(end)).map((f) => join(dir, f)).sort() : []);
 
-const show = (file) => {
+const show = async (file) => {
   const small = `${file}.jpg`;
   execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '55', '-Z', '1000', file, '--out', small], { stdio: 'ignore' });
-  console.log(`SHOT ${basename(file, '.png').replaceAll(' ', '_')}`);
-  console.log(readFileSync(small).toString('base64').replace(/.{4000}/g, '$&\n'));
-  console.log('END');
+  await say(`SHOT ${basename(file, '.png').replaceAll(' ', '_')}`);
+  await say(readFileSync(small).toString('base64').replace(/.{4000}/g, '$&\n'));
+  await say('END');
 };
 
 /** Whether anything near white is in the strip where the clock is. */
@@ -52,17 +54,17 @@ const shared = simctl('get_app_container', id, 'com.apple.DocumentsApp', 'groups
 if (shared) {
   mkdirSync(join(shared, 'File Provider Storage'), { recursive: true });
   copyFileSync(join(here, 'fixtures/backup.json'), join(shared, 'File Provider Storage/mainlift-from-web.json'));
-} else console.log('Files has no folder on this phone yet');
+} else await say('Files has no folder on this phone yet');
 const since = new Date();
 // The first start on a Mac that was just switched on is slow for every app, and the tool that taps can give up on it.
 simctl('launch', id, APP_ID);
 await new Promise((r) => setTimeout(r, 30_000));
-const snap = (name) => {
+const snap = async (name) => {
   const file = join(out, `${name}.png`);
   spawnSync('xcrun', ['simctl', 'io', id, 'screenshot', file]);
-  if (existsSync(file)) show(file);
+  if (existsSync(file)) await show(file);
 };
-snap('first-start');
+await snap('first-start');
 simctl('terminate', id, APP_ID);
 
 let bad = 0;
@@ -75,43 +77,43 @@ for (const flow of flows) {
   let run = go();
   // A step that fails says so. Without that, the tool itself stopped, which says nothing about the app.
   if (run.status !== 0 && !/FAILED/.test(run.stdout)) {
-    console.log(`The tool stopped during ${flow}, so it runs once more. It said:\n${`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-1500)}`);
-    snap(`${flow}-stopped`);
+    await say(`The tool stopped during ${flow}, so it runs once more. It said:\n${`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-1500)}`);
+    await snap(`${flow}-stopped`);
     run = go();
   }
   const ok = run.status === 0;
   if (!ok) bad++;
-  console.log(`${ok ? 'ok  ' : 'FAIL'} ${flow} on ${model}, ${Math.round((Date.now() - start) / 1000)} s`);
-  if (!ok) console.log(`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-6000));
+  await say(`${ok ? 'ok  ' : 'FAIL'} ${flow} on ${model}, ${Math.round((Date.now() - start) / 1000)} s`);
+  if (!ok) await say(`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-6000));
   if (ok && CHECKS[flow]) {
     try {
       const data = simctl('get_app_container', id, APP_ID, 'data');
       for (const [what, good, extra = ''] of CHECKS[flow](records(data), data)) {
         if (!good) bad++;
-        console.log(`${good ? 'ok  ' : 'FAIL'} ${flow}: ${what}${good ? '' : ` ${extra}`}`);
+        await say(`${good ? 'ok  ' : 'FAIL'} ${flow}: ${what}${good ? '' : ` ${extra}`}`);
       }
     } catch (e) {
       bad++;
-      console.log(`FAIL ${flow}: ${e.message}`);
+      await say(`FAIL ${flow}: ${e.message}`);
     }
   }
-  for (const f of files(shots, '.png').filter((f) => !/^(step|screenshot)-/.test(basename(f)))) show(f);
-  if (!ok) snap(`${flow}-failed`);
+  for (const f of files(shots, '.png').filter((f) => !/^(step|screenshot)-/.test(basename(f)))) await show(f);
+  if (!ok) await snap(`${flow}-failed`);
   // The clock has to stand out from the page, whatever look the phone itself is set to.
   const home = join(shots, 'home.png');
   if (flow === 'start' && existsSync(home)) {
     const good = clockShows(home);
     if (!good) bad++;
-    console.log(`${good ? 'ok  ' : 'FAIL'} start: the clock can be read`);
+    await say(`${good ? 'ok  ' : 'FAIL'} start: the clock can be read`);
   }
 }
 
 const crashes = files(join(homedir(), 'Library/Logs/DiagnosticReports'), '.ips').filter((f) => basename(f).startsWith('MainLift'));
 if (crashes.length) {
   bad++;
-  console.log(`FAIL the app crashed ${crashes.length} times\n${readFileSync(crashes[0], 'utf8').slice(0, 6000)}`);
-} else console.log('ok   no crashes');
+  await say(`FAIL the app crashed ${crashes.length} times\n${readFileSync(crashes[0], 'utf8').slice(0, 6000)}`);
+} else await say('ok   no crashes');
 
 const errors = simctl('spawn', id, 'log', 'show', '--style', 'compact', '--start', since.toISOString().slice(0, 19).replace('T', ' ') + '+0000', '--predicate', 'process == "MainLift" AND (subsystem BEGINSWITH "com.facebook.react" OR subsystem BEGINSWITH "dev.expo") AND messageType >= 16').split('\n').slice(1);
-console.log(errors.length ? `Messages from the app:\n${[...new Set(errors)].slice(0, 40).join('\n')}` : 'ok   no error messages');
-process.exit(bad ? 1 : 0);
+await say(errors.length ? `Messages from the app:\n${[...new Set(errors)].slice(0, 40).join('\n')}` : 'ok   no error messages');
+process.exitCode = bad ? 1 : 0;
