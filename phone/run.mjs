@@ -76,11 +76,11 @@ simctl('terminate', id, APP_ID);
 const ASKS = ['rest', 'refused'];
 
 /** What a screen reader can find on the screen, to see why a step could not. */
-const labels = () => {
-  const { stdout } = spawnSync('maestro', ['--device', id, 'hierarchy'], { encoding: 'utf8', timeout: 120_000, maxBuffer: 1e8 });
-  const found = [...(stdout ?? '').matchAll(/"(?:accessibilityText|text)"\s*:\s*"([^"]+)"/g)].map((m) => m[1]);
-  return [...new Set(found)].slice(0, 120).join(' | ') || `nothing. ${(stdout ?? '').slice(0, 500)}`;
+const labels = (text) => {
+  const found = [...text.matchAll(/"(?:accessibilityText|text)"\s*:\s*"([^"]+)"/g)].map((m) => m[1]);
+  return [...new Set(found)].slice(0, 120).join(' | ') || `nothing. ${text.slice(0, 500)}`;
 };
+const labelsNow = () => labels(spawnSync('maestro', ['--device', id, 'hierarchy'], { encoding: 'utf8', timeout: 120_000, maxBuffer: 1e8 }).stdout ?? '');
 
 // Which addresses the app is connected to, every two seconds. It should never need any.
 const calls = join(out, 'calls.txt');
@@ -133,7 +133,13 @@ for (const name of flows) {
   for (const f of files(shots, '.png').filter((f) => !/^(step|screenshot)-/.test(basename(f)))) await show(f, `${name.replace(':', '-')}-${basename(f, '.png')}`);
   if (!ok) {
     await snap(`${name.replace(':', '-')}-failed`);
-    await say(`On the screen: ${labels()}`);
+    await say(`On the screen: ${labelsNow()}`);
+    // The tool keeps what it saw when the step failed. That can differ from what is there a moment later.
+    for (const f of files(shots, '.json').filter((f) => basename(f).startsWith('commands'))) {
+      const text = readFileSync(f, 'utf8');
+      const at = text.lastIndexOf('"hierarchyRoot"');
+      await say(`When it failed: ${at < 0 ? 'not kept' : labels(text.slice(at))}`);
+    }
   }
   // The clock has to stand out from the page, whatever look the phone itself is set to.
   const home = join(shots, 'home.png');

@@ -74,8 +74,12 @@ appId: com.mainlift.workouttracker
     direction: DOWN
     centerElement: true
 - tapOn: Save a backup file.*
+# The first time, a slow Mac can take a while to open it.
+- extendedWaitUntil:
+    visible: Save to Files
+    timeout: 60000
 - waitForAnimationToEnd:
-    timeout: 8000
+    timeout: 3000
 - takeScreenshot: share
 # This sheet has no button to close it. A tap above it does.
 - tapOn:
@@ -83,4 +87,6 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     notVisible: Save to Files
     timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 3000
 - assertNotVisible: Backup file ready.

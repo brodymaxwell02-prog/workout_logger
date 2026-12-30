@@ -109,3 +109,19 @@ lines like the browser tests, and prints each screenshot as a small JPEG in base
 - [ ] README: how to run it, what was tested, and what was not.
 - [ ] The 5B list in this file: camera, real vibration, alerts with the screen locked, silent switch, Focus, speed, one-handed use at the gym.
 - [ ] Self-review, push, live check that the home screen version did not change except on purpose.
+
+## For 5B: what only a real iPhone can show
+
+A simulated iPhone has no camera, no vibration and no real hand. Try each of these on a real one:
+
+- [ ] Camera: take a photo of a machine for an exercise. Say no to the camera question once, and see that the app explains it.
+- [ ] Vibration: feel it when a set is checked and when rest is over.
+- [ ] Rest alert with the screen locked, for a rest of 3 minutes.
+- [ ] Rest alert with the silent switch on, and with a Focus on.
+- [ ] Rest alert while music plays: the music goes on.
+- [ ] Speed: scrolling the 970 exercises, searching foods, and opening the app with a year of workouts in it.
+- [ ] One-handed use at the gym: a whole workout, with sweaty fingers and a bar in the way.
+- [ ] Typing fast with a thumb: no digit is lost.
+- [ ] VoiceOver: log a set with the screen reader on.
+- [ ] Backup: save it to Files and to another app, then restore it.
+- [ ] A phone call or a dead battery in the middle of a workout: nothing is lost.
