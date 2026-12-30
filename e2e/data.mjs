@@ -13,7 +13,7 @@ await run('data', async ({ server, phone, ok, engine }) => {
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Save a backup file/ }).click()]);
   const path = await download.path();
   const file = JSON.parse(readFileSync(path, 'utf8'));
-  ok('saves a backup with everything in it', /^workout-logger-\d{4}-\d\d-\d\d\.json$/.test(download.suggestedFilename()) && file.records[0]?.data.look === 'light');
+  ok('saves a backup with everything in it', /^main-fitness-\d{4}-\d\d-\d\d\.json$/.test(download.suggestedFilename()) && file.records[0]?.data.look === 'light');
 
   await page.getByRole('button', { name: 'Dark' }).click();
   const pick = async (what) => {
@@ -34,9 +34,9 @@ await run('data', async ({ server, phone, ok, engine }) => {
   for (const [what, text] of [['a photo', 'junk'], ['a damaged file', JSON.stringify({ ...file, records: [{}] })], ['a newer file', JSON.stringify({ ...file, version: 9 })]]) {
     await pick({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(text) });
     await page.getByRole('button', { name: 'Replace with the backup' }).click();
-    await page.getByText(/not a Workout Logger backup|damaged|newer version/).waitFor();
+    await page.getByText(/not a backup file from The Main Fitness App|damaged|newer version/).waitFor();
     ok(`refuses ${what} and changes nothing`, (await on('Light')) === 'true' && (await records(page)).length === 1);
-    await page.getByText(/not a Workout Logger backup|damaged|newer version/).waitFor({ state: 'detached' });
+    await page.getByText(/not a backup file from The Main Fitness App|damaged|newer version/).waitFor({ state: 'detached' });
   }
 
   await page.getByRole('button', { name: 'Delete all my data' }).click();

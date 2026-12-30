@@ -110,7 +110,8 @@ some do not apply to an app this small:
   block people and public contact details before users can post to each other.
 - **Outside the United States.** Europe and the United Kingdom treat health data
   as sensitive and need more. Release in the United States first, or get advice.
-- **App name.** Search the App Store and the US trademark database before
+- **App name.** The owner chose The Main Fitness App on 2026-12-30. A quick web search found no app or trademark with that
+  exact name, which is not the same as a real check. Search the App Store and the US trademark database before
   choosing one.
 
 ## Needed from the owner

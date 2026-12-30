@@ -1,4 +1,7 @@
-# Workout Logger: design
+# The Main Fitness App: design
+
+Called Workout Logger until 2026-12-30. The old name stays in the web address, the database and the backup format, because
+changing those would cut people off from their saved data.
 
 Status: approved 2026-12-29
 

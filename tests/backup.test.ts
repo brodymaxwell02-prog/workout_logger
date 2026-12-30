@@ -18,7 +18,7 @@ describe('backup files', () => {
   });
   it('are refused when they are not from this app', () => {
     for (const text of ['', 'hello', '[]', 'null', '{"records":[]}', file({ app: 'other' })])
-      expect(why(text)).toBe('That is not a Workout Logger backup file.');
+      expect(why(text)).toBe('That is not a backup file from The Main Fitness App.');
   });
   it('are refused when a newer version made them', () => {
     expect(why(file({ version: 99 }))).toBe('That backup is from a newer version of the app. Update the app, then try again.');

@@ -5,6 +5,9 @@ await run('settings', async ({ server, phone, ok }) => {
   let page = await ctx.newPage();
   await page.goto(`${server.app}/`);
   await page.getByRole('heading', { level: 1, name: /^Good / }).waitFor();
+  const app = await (await page.request.get(`${server.app}/manifest.webmanifest`)).json();
+  const icon = await page.locator('meta[name=apple-mobile-web-app-title]').getAttribute('content');
+  ok('goes by its name, and a short one under the icon', app.name === 'The Main Fitness App' && (await page.title()).endsWith('| The Main Fitness App') && app.short_name === 'Main Fitness' && icon === 'Main Fitness', `${app.name} ${await page.title()} ${icon}`);
   ok('opens on Home with today marked', (await page.getByText('This week').count()) === 1);
 
   for (const t of ['Workouts', 'Routines', 'Meals', 'Progress', 'Profile']) {

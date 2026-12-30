@@ -11,11 +11,11 @@ export default function Html({ children }: PropsWithChildren) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <title>Workout Logger</title>
+        <title>The Main Fitness App</title>
         <meta name="description" content="A fast, private workout logger. Everything stays on your phone." />
         <meta name="theme-color" content="#0b0c0d" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-title" content="Workouts" />
+        <meta name="apple-mobile-web-app-title" content="Main Fitness" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <link rel="manifest" href={`${BASE}/manifest.webmanifest`} />
         <link rel="apple-touch-icon" href={`${BASE}/icons/apple-touch-icon.png`} />

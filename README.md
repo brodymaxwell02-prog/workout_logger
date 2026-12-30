@@ -1,4 +1,4 @@
-# Workout Logger
+# The Main Fitness App
 
 A fast, private workout logger for your phone. Everything stays on the phone: no accounts, ads or tracking.
 

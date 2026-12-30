@@ -9,7 +9,7 @@ import { Text } from './Text';
 export const useTitle = (title: string) =>
   useFocusEffect(
     useCallback(() => {
-      if (Platform.OS === 'web') document.title = `${title} | Workout Logger`;
+      if (Platform.OS === 'web') document.title = `${title} | The Main Fitness App`;
     }, [title]),
   );
 

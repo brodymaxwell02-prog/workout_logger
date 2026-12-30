@@ -1,5 +1,6 @@
 import { KINDS, readData, type Rec } from './records';
 
+// The first name of this app. It stays, so backups made under that name still open.
 const APP = 'workout-logger';
 // Goes up when older versions of the app could not read the file. This version reads every one so far.
 const VERSION = 3;
@@ -32,7 +33,7 @@ export const readBackup = (text: string): BackupResult => {
   } catch {
     // Handled below, the same way as a file from another app.
   }
-  if (file?.app !== APP || typeof file.version !== 'number') return no('That is not a Workout Logger backup file.');
+  if (file?.app !== APP || typeof file.version !== 'number') return no('That is not a backup file from The Main Fitness App.');
   if (file.version > VERSION)
     return no('That backup is from a newer version of the app. Update the app, then try again.');
   const list = file.records;

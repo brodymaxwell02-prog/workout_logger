@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Workout Logger",
+    "name": "The Main Fitness App",
     "slug": "workout-logger",
     "version": "0.1.0",
     "scheme": "workoutlogger",
@@ -41,7 +41,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Lets you add your own photos to exercises. They stay on this phone.",
+          "photosPermission": "Lets you add your own photos to exercises and your profile. They stay on this phone.",
           "cameraPermission": false,
           "microphonePermission": false
         }
