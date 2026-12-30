@@ -3,7 +3,7 @@ import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { AppState, Platform, View } from 'react-native';
+import { Appearance, AppState, Platform, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import { RestWatch } from '@/components/Rest';
@@ -65,6 +65,10 @@ export default function RootLayout() {
     if (shown) SplashScreen.hideAsync().catch(() => {});
   }, [shown]);
   useEffect(() => {
+    // Without this, an iPhone goes by its own light or dark setting for the clock, the keyboard and its own panels.
+    if (Platform.OS !== 'web') Appearance.setColorScheme(look);
+  }, [look]);
+  useEffect(() => {
     // Until the settings are read, the page itself already shows the right look.
     if (Platform.OS !== 'web' || status === 'loading') return;
     rememberLook(look);
@@ -81,7 +85,7 @@ export default function RootLayout() {
             <Blocked />
           ) : (
             <ThemeProvider value={{ ...DarkTheme, dark: look === 'dark', colors: { ...DarkTheme.colors, background: c.bg, card: c.card, text: c.ink, border: c.line, primary: c.accent } }}>
-              <Stack screenOptions={{ headerShown: false }} />
+              <Stack screenOptions={{ headerShown: false, statusBarStyle: look === 'dark' ? 'light' : 'dark' }} />
             </ThemeProvider>
           )}
           <RestWatch />

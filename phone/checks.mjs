@@ -38,3 +38,16 @@ export const CHECKS = {
   },
   erase: (list) => [['nothing is left', list.length === 0, sorted(list).slice(0, 300)]],
 };
+
+/** Reads a .bmp picture of a dark screen: are there near-white pixels in the top left, where the clock is? */
+export const brightTop = (bmp) => {
+  const [from, width, height, bits] = [bmp.readUInt32LE(10), bmp.readInt32LE(18), bmp.readInt32LE(22), bmp.readUInt16LE(28)];
+  const [h, step] = [Math.abs(height), bits / 8];
+  const row = Math.ceil((width * step) / 4) * 4;
+  let bright = 0;
+  for (let y = 0; y < h * 0.055; y++) {
+    const at = from + (height > 0 ? h - 1 - y : y) * row;
+    for (let x = 0; x < width * 0.4; x++) if (Math.min(...bmp.subarray(at + x * step, at + x * step + 3)) > 200) bright++;
+  }
+  return bright > 30;
+};

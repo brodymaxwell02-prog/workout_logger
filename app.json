@@ -6,7 +6,7 @@
     "scheme": "mainlift",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "ios": {
       "bundleIdentifier": "com.mainlift.workouttracker",
       "supportsTablet": false,

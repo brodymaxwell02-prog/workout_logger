@@ -5,11 +5,12 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
-import { CHECKS, records } from './checks.mjs';
+import { brightTop, CHECKS, records } from './checks.mjs';
 
 const here = import.meta.dirname;
 const out = resolve('phone-results');
 const app = resolve(process.env.APP ?? 'MainLift.app');
+const APP_ID = 'com.mainlift.workouttracker';
 const model = process.env.DEVICE ?? 'iPhone 17';
 const all = readdirSync(join(here, 'flows')).filter((f) => f.endsWith('.yaml')).map((f) => basename(f, '.yaml'));
 const flows = process.argv.length > 2 ? process.argv.slice(2) : all;
@@ -33,6 +34,12 @@ const show = (file) => {
   console.log('END');
 };
 
+/** Whether anything near white is in the strip where the clock is. */
+const clockShows = (png) => {
+  execFileSync('sips', ['-s', 'format', 'bmp', png, '--out', `${png}.bmp`], { stdio: 'ignore' });
+  return brightTop(readFileSync(`${png}.bmp`));
+};
+
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const id = phone();
@@ -47,20 +54,37 @@ if (shared) {
   copyFileSync(join(here, 'fixtures/backup.json'), join(shared, 'File Provider Storage/mainlift-from-web.json'));
 } else console.log('Files has no folder on this phone yet');
 const since = new Date();
+// The first start on a Mac that was just switched on is slow for every app, and the tool that taps can give up on it.
+simctl('launch', id, APP_ID);
+await new Promise((r) => setTimeout(r, 30_000));
+const snap = (name) => {
+  const file = join(out, `${name}.png`);
+  spawnSync('xcrun', ['simctl', 'io', id, 'screenshot', file]);
+  if (existsSync(file)) show(file);
+};
+snap('first-start');
+simctl('terminate', id, APP_ID);
 
 let bad = 0;
 for (const flow of flows) {
   const start = Date.now();
   const shots = join(out, flow);
   mkdirSync(shots, { recursive: true });
-  const run = spawnSync('maestro', ['--device', id, 'test', '--debug-output', join(out, 'debug', flow), '--flatten-debug-output', join(here, 'flows', `${flow}.yaml`)], { cwd: shots, encoding: 'utf8', timeout: 600_000, maxBuffer: 1e8 });
+  const go = () => spawnSync('maestro', ['--device', id, 'test', '--debug-output', join(out, 'debug', flow), '--flatten-debug-output', join(here, 'flows', `${flow}.yaml`)], { cwd: shots, encoding: 'utf8', timeout: 600_000, maxBuffer: 1e8 });
+  let run = go();
+  // A step that fails says so. Without that, the tool itself stopped, which says nothing about the app.
+  if (run.status !== 0 && !/FAILED/.test(run.stdout)) {
+    console.log(`The tool stopped during ${flow}, so it runs once more. It said:\n${`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-1500)}`);
+    snap(`${flow}-stopped`);
+    run = go();
+  }
   const ok = run.status === 0;
   if (!ok) bad++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${flow} on ${model}, ${Math.round((Date.now() - start) / 1000)} s`);
   if (!ok) console.log(`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-6000));
   if (ok && CHECKS[flow]) {
     try {
-      const data = simctl('get_app_container', id, 'com.mainlift.workouttracker', 'data');
+      const data = simctl('get_app_container', id, APP_ID, 'data');
       for (const [what, good, extra = ''] of CHECKS[flow](records(data), data)) {
         if (!good) bad++;
         console.log(`${good ? 'ok  ' : 'FAIL'} ${flow}: ${what}${good ? '' : ` ${extra}`}`);
@@ -71,7 +95,14 @@ for (const flow of flows) {
     }
   }
   for (const f of files(shots, '.png')) show(f);
-  if (!ok) for (const f of files(join(out, 'debug', flow), '.png').slice(-1)) show(f);
+  if (!ok) snap(`${flow}-failed`);
+  // The clock has to stand out from the page, whatever look the phone itself is set to.
+  const home = join(shots, 'home.png');
+  if (flow === 'start' && existsSync(home)) {
+    const good = clockShows(home);
+    if (!good) bad++;
+    console.log(`${good ? 'ok  ' : 'FAIL'} start: the clock can be read`);
+  }
 }
 
 const crashes = files(join(homedir(), 'Library/Logs/DiagnosticReports'), '.ips').filter((f) => basename(f).startsWith('MainLift'));
