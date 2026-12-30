@@ -12,6 +12,7 @@ accounts. Sync may come after that. The clickable mockup shows the full design.
 - [Phase 2 plan](docs/superpowers/plans/2026-12-29-phase-2-core.md)
 - [Phase 3 plan](docs/superpowers/plans/2026-12-30-phase-3-progress-and-meals.md)
 - [Phase 4 plan](docs/superpowers/plans/2026-12-30-phase-4-safety-and-polish.md)
+- [Phase 5A plan](docs/superpowers/plans/2026-12-30-phase-5a-iphone-app.md)
 - [Legal checklist](docs/legal/README.md)
 
 ## Put it online
@@ -33,6 +34,15 @@ Needs Node 22.
 | `npm run types` and `npm test` | Checks types and rules |
 | `npm run build` | Makes the finished website in `site/` |
 | `npm run e2e` | Tests that website in a real browser. `BROWSER=webkit` uses Safari's engine |
+| `npm run licenses` | Updates the license list inside the iPhone app, after adding or updating a package |
+| `node phone/run.mjs` | Taps through the iPhone app on a simulated iPhone. Needs a Mac with Xcode and Maestro |
 
 `src/domain` holds the rules and uses nothing else, `src/data` saves things, `src/state` connects the two to the
-screens in `src/app`. When a change stores or sends something new, update `src/content/legal.ts` with it.
+screens in `src/app`. A file ending in `.native.ts` is the iPhone version of the one next to it. When a change stores
+or sends something new, update `src/content/legal.ts` with it.
+
+## The iPhone app
+
+GitHub builds it on a Mac after each change (**Actions, iPhone**) and taps through it on simulated iPhones, with the
+steps in `phone/flows`. That never holds up the website. Free Macs can be busy, and GitHub drops a job that waits 15
+minutes for one; **Re-run failed jobs** tries again. The app is not on any real phone yet. That is phase 5B.

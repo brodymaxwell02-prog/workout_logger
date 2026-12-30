@@ -19,6 +19,10 @@ United States only and free. What applies to it:
   gone, and that removing an exercise erases its photo.
 - Meals, foods and goals stay on the phone like everything else. Goals start off, the app suggests no numbers, and a goal
   under 1,200 calories shows a warning. The health notice covers estimates, allergens and anxiety about food tracking.
+- The iPhone app has its own wording where it differs from the website: no hosting, no browser, rest alerts made by the
+  phone itself, and that iCloud Backup, when it is on, includes the app. All licenses can be read inside it.
+- When Apple's test program starts (phase 5B), Apple can share crash reports with the seller. Check the privacy policy
+  and the App Store privacy answers against that first.
 - Before the App Store: a contact email, the seller name, a lawyer's read, and a
   check with VoiceOver on a real iPhone.
 - Anything marked "with accounts" below waits for the update that adds them. Add the matching policy text

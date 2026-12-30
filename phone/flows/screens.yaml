@@ -1,0 +1,24 @@
+appId: com.mainlift.workouttracker
+---
+# Every screen, for looking at. Runs on what the backup test left behind, so there is something to see.
+- launchApp
+- extendedWaitUntil:
+    visible: Profile
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: home
+- tapOn: Workouts
+- waitForAnimationToEnd
+- takeScreenshot: workouts
+- tapOn: Routines
+- waitForAnimationToEnd
+- takeScreenshot: routines
+- tapOn: Meals
+- waitForAnimationToEnd
+- takeScreenshot: meals
+- tapOn: Progress
+- waitForAnimationToEnd
+- takeScreenshot: progress
+- tapOn: Profile
+- waitForAnimationToEnd
+- takeScreenshot: profile

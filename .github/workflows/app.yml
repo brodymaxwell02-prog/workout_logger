@@ -28,6 +28,8 @@ jobs:
       - run: npm ci
       - run: npm run types
       - run: npm test
+      - name: The license list in the iPhone app is up to date
+        run: npm run licenses && git diff --exit-code assets/data/licenses.json
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,26 @@
+appId: com.mainlift.workouttracker
+---
+# Runs on what the backup test left behind.
+- launchApp
+- extendedWaitUntil:
+    visible: Progress
+    timeout: 30000
+- tapOn: Progress
+- waitForAnimationToEnd
+- takeScreenshot: progress
+- scrollUntilVisible:
+    element: Pick another exercise
+    direction: DOWN
+- waitForAnimationToEnd
+- takeScreenshot: exercise
+- tapOn: Pick another exercise
+- tapOn: Barbell Row.*
+- waitForAnimationToEnd
+- assertVisible: Barbell Row
+- takeScreenshot: picked
+- scrollUntilVisible:
+    element: Exercises
+    direction: DOWN
+- tapOn: Exercises
+- waitForAnimationToEnd
+- takeScreenshot: breakdown

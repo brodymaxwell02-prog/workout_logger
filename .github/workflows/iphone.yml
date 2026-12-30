@@ -80,7 +80,7 @@ jobs:
       matrix:
         include:
           - { device: iPhone 17, flows: start workout close menus meals settings }
-          - { device: iPhone 17, flows: rest refused photo backup erase routines }
+          - { device: iPhone 17, flows: rest refused photo routines backup progress erase }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
