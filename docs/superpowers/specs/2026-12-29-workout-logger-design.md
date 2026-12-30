@@ -251,6 +251,9 @@ phone's reduced motion setting.
 shareable summaries and social. The owner decided on 2026-12-30 to launch without accounts, so everything stays on the
 phone until then, and deleting a record removes it completely.
 
+**Photo estimates are on hold (2026-12-30).** Each one costs money, and the owner wants the app to stay free to use and
+to run. Do not build them until the owner asks. Everything about them in this document is kept for that day.
+
 ### Phase 4
 
 - **Backup reminder.** A phone holds the only copy of the log, so Home asks for a backup when something was logged since
