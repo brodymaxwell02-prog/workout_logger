@@ -249,6 +249,19 @@ phone's reduced motion setting.
 4. **Safety and polish (changed 2026-12-30):** backup reminder, name and profile photo, and the leftovers of phase 3.
    No accounts. See "Phase 4" below.
 5. **App Store:** a release without accounts, in the United States only and free.
+   - **5A, a working iPhone app:** the same screens and code, run and tested on simulated iPhones. Needs nothing from the
+     owner. The home screen version keeps working and keeps being released.
+   - **5B, on the owner's phone:** TestFlight. Needs the Apple and Expo accounts.
+   - **5C, the store:** page, screenshots, policies, lawyer, review.
+
+   What the iPhone app adds in 5A: an alert when rest ends, also with the phone locked; vibration; taking a photo inside
+   the app; a Done button above the number keys. Alerts are made on the phone, so nothing is sent to a server.
+
+   How to test it, considered 2026-12-30: **Maestro on GitHub's free Macs (chosen)**, short readable scripts that tap the
+   real app. Apple's own XCUITest is the fallback, more code and tied to generated project files. Only taking
+   screenshots was rejected, because it proves nothing about saving or tapping.
+
+   Not in 5A: iPad layout, Apple Watch, Apple Health, a countdown on the lock screen.
 
 **Later, after the App Store:** accounts, sync and photo estimates together, open to anyone who installs the app, then
 shareable summaries and social. The owner decided on 2026-12-30 to launch without accounts, so everything stays on the
