@@ -6,15 +6,19 @@ import { Menu } from './Sheet';
 /** Lets the person take or choose a photo. Put `menu` on the screen, and call `pick` from a tap. */
 export const usePhoto = (onPhoto: (photo: string) => void, onProblem: (text: string) => void) => {
   const [open, setOpen] = useState(false);
+  // A photo that is still in iCloud can take a while.
+  const [busy, setBusy] = useState(false);
   const from = async (source: 'camera' | 'library') => {
+    setBusy(true);
     try {
       const photo = await pickPhoto(source);
       if (photo) onPhoto(photo);
     } catch (e) {
       onProblem(e instanceof PhotoProblem ? e.message : 'That photo could not be opened. Try another one.');
     }
+    setBusy(false);
   };
-  if (!OFFERS_CAMERA) return { pick: () => void from('library'), menu: null };
+  if (!OFFERS_CAMERA) return { pick: () => void from('library'), menu: null, busy: false };
   const menu = (
     <Menu
       open={open}
@@ -26,5 +30,5 @@ export const usePhoto = (onPhoto: (photo: string) => void, onProblem: (text: str
       ]}
     />
   );
-  return { pick: () => setOpen(true), menu };
+  return { pick: () => setOpen(true), menu, busy };
 };

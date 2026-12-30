@@ -55,6 +55,10 @@ if (shared) {
   mkdirSync(join(shared, 'File Provider Storage'), { recursive: true });
   copyFileSync(join(here, 'fixtures/backup.json'), join(shared, 'File Provider Storage/mainlift-from-web.json'));
 } else await say('Files has no folder on this phone yet');
+// The tool counts as a keyboard with real keys, and phones then put the one on the screen away, at any moment.
+for (const domain of ['com.apple.Preferences', 'com.apple.keyboard.preferences']) simctl('spawn', id, 'defaults', 'write', domain, 'AutomaticMinimizationEnabled', '-bool', 'NO');
+// Without this, the first keys can go to a tip about sliding over the keys.
+simctl('spawn', id, 'defaults', 'write', 'com.apple.Preferences', 'DidShowContinuousPathIntroduction', '-bool', 'YES');
 const since = new Date();
 // The first start on a Mac that was just switched on is slow for every app, and the tool that taps can give up on it.
 simctl('launch', id, APP_ID);

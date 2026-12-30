@@ -1,0 +1,64 @@
+appId: com.mainlift.workouttracker
+---
+# Twelve numbers in a row. Not one digit may be lost.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+- tapOn: Start Push Day
+- tapOn: Bench Press, set 1, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "123.5"
+- tapOn: Bench Press, set 1, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "14"
+- tapOn: Bench Press, set 2, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "234.5"
+- tapOn: Bench Press, set 2, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "25"
+- tapOn: Bench Press, set 3, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "345.5"
+- tapOn: Bench Press, set 3, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "36"
+- takeScreenshot: bench
+- tapOn: Done
+# The number keys would cover the next row here.
+- tapOn: Incline Dumbbell Press, set 1, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "456.5"
+- tapOn: Incline Dumbbell Press, set 1, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "47"
+- tapOn: Done
+- tapOn: Incline Dumbbell Press, set 2, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "567.5"
+- tapOn: Incline Dumbbell Press, set 2, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "58"
+- tapOn: Done
+- tapOn: Incline Dumbbell Press, set 3, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "678.5"
+- tapOn: Incline Dumbbell Press, set 3, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "69"
+- takeScreenshot: incline
+- tapOn: Done

@@ -19,7 +19,7 @@ export default function EditProfile() {
   const [problem, setProblem] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
 
-  const { pick, menu } = usePhoto((photo) => {
+  const { pick, menu, busy } = usePhoto((photo) => {
     setDraft((d) => ({ ...d, photo }));
     setProblem(null);
   }, setProblem);
@@ -43,7 +43,7 @@ export default function EditProfile() {
         <Avatar name={draft.name} photo={draft.photo} size={128} />
       </View>
       <View style={{ gap: 4 }}>
-        <Button title={draft.photo ? 'Change photo' : 'Add a photo'} onPress={pick} />
+        <Button title={busy ? 'Getting your photo' : draft.photo ? 'Change photo' : 'Add a photo'} onPress={pick} disabled={busy} />
         {menu}
         {draft.photo ? <Button title="Remove photo" look="quiet" onPress={() => setDraft((d) => ({ ...d, photo: null }))} /> : null}
       </View>

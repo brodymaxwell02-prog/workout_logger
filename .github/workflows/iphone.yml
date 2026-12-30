@@ -80,7 +80,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { device: iPhone 17, flows: start workout close menus meals settings }
+          - { device: iPhone 17, flows: start typing workout close menus meals settings }
           - { device: iPhone 17, flows: rest refused photo routines backup progress erase }
     steps:
       - uses: actions/checkout@v4

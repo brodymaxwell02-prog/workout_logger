@@ -44,7 +44,7 @@ export default function ExerciseInfo() {
       here = false;
     };
   }, [id]);
-  const { pick, menu } = usePhoto((photo) => void setPhoto(id, photo).then((ok) => ok && say('Photo saved.')), say);
+  const { pick, menu, busy } = usePhoto((photo) => void setPhoto(id, photo).then((ok) => ok && say('Photo saved.')), say);
 
   if (!x.name)
     return (
@@ -65,7 +65,7 @@ export default function ExerciseInfo() {
       {known ? (
         <View style={{ gap: 8 }}>
           {mine ? <Button title="Edit exercise" onPress={() => router.push({ pathname: '/own-exercise', params: { id } })} /> : null}
-          {mine ? null : <Button title={photos[id] ? 'Change your photo' : 'Use your own photo'} onPress={pick} />}
+          {mine ? null : <Button title={busy ? 'Getting your photo' : photos[id] ? 'Change your photo' : 'Use your own photo'} onPress={pick} disabled={busy} />}
           {menu}
           {photos[id] && !mine ? <Button title="Remove your photo" look="quiet" onPress={() => void setPhoto(id, null)} /> : null}
         </View>

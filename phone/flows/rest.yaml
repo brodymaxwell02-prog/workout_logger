@@ -9,10 +9,6 @@ appId: com.mainlift.workouttracker
     visible: Start Push Day
     timeout: 30000
 - tapOn: Profile
-- scrollUntilVisible:
-    element: Rest timer, less
-    direction: DOWN
-    centerElement: true
 - repeat:
     times: 2
     commands:
@@ -90,9 +86,5 @@ appId: com.mainlift.workouttracker
       all: unset
 - tapOn: Keep it going and look around
 - tapOn: Profile
-- scrollUntilVisible:
-    element: Rest alerts.*
-    direction: DOWN
-    centerElement: true
 - assertVisible: .*On, also when the phone is locked.*
 - takeScreenshot: after

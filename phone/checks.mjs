@@ -17,6 +17,10 @@ export const CHECKS = {
     const set = of(list, 'active')[0]?.data.exercises[0].sets[0];
     return [['the checked set is saved', set?.done === true], ['with the weight that was typed', set?.weight === 135, set?.weight]];
   },
+  typing: (list) => {
+    const typed = of(list, 'active')[0]?.data.exercises.slice(0, 2).flatMap((x) => x.sets.map((s) => `${s.weight}x${s.reps}`)).join();
+    return [['every digit is saved', typed === '123.5x14,234.5x25,345.5x36,456.5x47,567.5x58,678.5x69', typed]];
+  },
   workout: (list) => {
     const [w] = of(list, 'workout');
     const sets = w?.data.exercises.flatMap((x) => x.sets) ?? [];

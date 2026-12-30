@@ -20,6 +20,9 @@ appId: com.mainlift.workouttracker
 - takeScreenshot: nocamera
 - tapOn: Use your own photo
 - tapOn: Choose a photo
+- extendedWaitUntil:
+    visible: Photo,.*
+    timeout: 30000
 - waitForAnimationToEnd:
     timeout: 6000
 - takeScreenshot: library
@@ -28,7 +31,7 @@ appId: com.mainlift.workouttracker
     index: 0
 - extendedWaitUntil:
     visible: Change your photo
-    timeout: 15000
+    timeout: 90000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: chosen

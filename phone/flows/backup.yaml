@@ -34,7 +34,10 @@ appId: com.mainlift.workouttracker
     visible: Replace with the backup
     timeout: 15000
 - tapOn: Replace with the backup
-- assertVisible: Backup restored.
+# This stays, while the message goes away by itself.
+- extendedWaitUntil:
+    visible: Save a backup file, Last saved.*
+    timeout: 15000
 - tapOn: Home
 - waitForAnimationToEnd:
     timeout: 3000

@@ -51,9 +51,10 @@ appId: com.mainlift.workouttracker
     centerElement: true
 - tapOn: Credits and licenses
 - scrollUntilVisible:
-    element: zustand
+    # Halfway. The browser test reads the whole list.
+    element: expo-linking
     direction: DOWN
-    timeout: 90000
+    timeout: 120000
     speed: 90
     centerElement: true
 - takeScreenshot: licenses

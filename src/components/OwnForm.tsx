@@ -26,7 +26,7 @@ export const OwnForm = ({ id, inside, onDone }: { id: string | null; inside?: bo
   const [saving, setSaving] = useState(false);
   const set = (patch: Partial<OwnExercise>) => setDraft((d) => ({ ...d, x: { ...d.x, ...patch } }));
 
-  const { pick, menu } = usePhoto((picked) => {
+  const { pick, menu, busy } = usePhoto((picked) => {
     setDraft((d) => ({ ...d, photo: picked }));
     setProblem(null);
   }, setProblem);
@@ -58,7 +58,7 @@ export const OwnForm = ({ id, inside, onDone }: { id: string | null; inside?: bo
       <View style={{ gap: 8 }}>
         <Text kind="small" color="mute">Photo of the machine</Text>
         {photo ? <Image source={{ uri: photo }} aria-label="Your photo" resizeMode="cover" style={{ width: '100%', height: 200, borderRadius: 18 }} /> : null}
-        <Button title={photo ? 'Change photo' : 'Add a photo'} onPress={pick} />
+        <Button title={busy ? 'Getting your photo' : photo ? 'Change photo' : 'Add a photo'} onPress={pick} disabled={busy} />
         {menu}
         {photo ? <Button title="Remove photo" look="quiet" onPress={() => setDraft((d) => ({ ...d, photo: null }))} /> : null}
         <Text kind="small" color="mute">Photos stay on this phone. Keep other people at the gym out of them.</Text>

@@ -24,9 +24,5 @@ appId: com.mainlift.workouttracker
 - assertNotVisible: Allow
 - tapOn: Keep it going and look around
 - tapOn: Profile
-- scrollUntilVisible:
-    element: Rest alerts.*
-    direction: DOWN
-    centerElement: true
 - assertVisible: .*Off. Turn on Notifications in iPhone Settings.*
 - takeScreenshot: refused
