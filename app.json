@@ -3,10 +3,17 @@
     "name": "MainLift",
     "slug": "workout-logger",
     "version": "0.1.0",
-    "scheme": "workoutlogger",
+    "scheme": "mainlift",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.mainlift.workouttracker",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
     "platforms": [
       "ios",
       "web"

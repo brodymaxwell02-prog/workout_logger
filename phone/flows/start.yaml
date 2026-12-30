@@ -1,0 +1,25 @@
+appId: com.mainlift.workouttracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+- takeScreenshot: home
+- tapOn: Workouts
+- waitForAnimationToEnd
+- takeScreenshot: workouts
+- tapOn: Routines
+- assertVisible: Push Day
+- takeScreenshot: routines
+- tapOn: Meals
+- assertVisible: Breakfast
+- takeScreenshot: meals
+- tapOn: Progress
+- waitForAnimationToEnd
+- takeScreenshot: progress
+- tapOn: Profile
+- waitForAnimationToEnd
+- takeScreenshot: profile
+- tapOn: Home
+- assertVisible: Start Push Day

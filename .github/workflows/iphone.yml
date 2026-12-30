@@ -1,0 +1,89 @@
+# Builds the iPhone app and taps through it on simulated iPhones. It never holds up the web release.
+name: iPhone
+
+on:
+  push:
+    branches: [claude/eloquent-hopper-dwzlg6]
+    paths: [src/**, assets/**, phone/**, app.json, package*.json, .github/workflows/iphone.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EXPO_NO_TELEMETRY: 1
+  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Everything that ends up in the app apart from its JavaScript and pictures.
+      - id: native
+        run: echo "print=$(npx @expo/fingerprint fingerprint:generate --platform ios | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).hash')" >> "$GITHUB_OUTPUT"
+      - id: kept
+        uses: actions/cache@v4
+        with:
+          path: build/MainLift.app
+          key: iphone-xcode26.6-${{ steps.native.outputs.print }}
+      - name: Build all of it
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          npx expo prebuild -p ios --no-install
+          (cd ios && pod install)
+          xcodebuild -workspace ios/MainLift.xcworkspace -scheme MainLift -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/derived ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > build.log 2>&1 \
+            || { grep -nE "error:|fatal|FAILED" build.log | head -60; tail -40 build.log; exit 1; }
+          mv build/derived/Build/Products/Release-iphonesimulator/MainLift.app build/MainLift.app
+      - name: Put the new JavaScript in the app kept from before
+        if: steps.kept.outputs.cache-hit == 'true'
+        run: |
+          entry=$(node -e "require('expo/scripts/resolveAppEntry')" "$PWD" ios absolute | tail -n 1)
+          rm -rf build/MainLift.app/main.jsbundle build/MainLift.app/assets
+          npx expo export:embed --platform ios --dev false --minify true --bytecode --entry-file "$entry" \
+            --bundle-output build/MainLift.app/main.jsbundle --assets-dest build/MainLift.app
+      - run: ls build/MainLift.app && du -sh build/MainLift.app && tar -czf app.tgz -C build MainLift.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: app.tgz
+
+  phones:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { device: iPhone 17, flows: start }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: app
+      - run: tar -xzf app.tgz
+      - name: Get Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - run: node phone/run.mjs ${{ matrix.flows }}
+        env:
+          DEVICE: ${{ matrix.device }}
+          MAESTRO_CLI_NO_ANALYTICS: 1
