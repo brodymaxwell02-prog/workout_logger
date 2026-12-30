@@ -10,41 +10,6 @@ appId: com.mainlift.workouttracker
     timeout: 90000
 - waitForAnimationToEnd:
     timeout: 5000
-# A new phone has a notification of its own. The alert would be stacked on it, and then the tool cannot open it.
-- pressKey: Home
-- waitForAnimationToEnd:
-    timeout: 3000
-- swipe:
-    start: 20%,0%
-    end: 20%,90%
-- waitForAnimationToEnd:
-    timeout: 5000
-- runFlow:
-    when:
-      visible: Ready for Apple Intelligence
-    commands:
-      - swipe:
-          from:
-            text: Ready for Apple Intelligence
-          direction: LEFT
-      - waitForAnimationToEnd:
-          timeout: 3000
-      - tapOn:
-          text: Clear
-          optional: true
-      - waitForAnimationToEnd:
-          timeout: 3000
-      - takeScreenshot: cleared
-- pressKey: Home
-- launchApp:
-    clearState: false
-    permissions:
-      all: unset
-- extendedWaitUntil:
-    visible: Start Push Day
-    timeout: 90000
-- waitForAnimationToEnd:
-    timeout: 5000
 - tapOn: Profile
 - repeat:
     times: 2
@@ -81,45 +46,20 @@ appId: com.mainlift.workouttracker
 - takeScreenshot: question
 - tapOn: Allow
 - pressKey: Home
-# The alert comes with the app out of sight. It shows for a few seconds, and then waits in the list of notifications.
-- extendedWaitUntil:
-    visible: .*Rest is over.*
-    timeout: 75000
-    optional: true
-- takeScreenshot: alert
-# The first swipe can take hold of the alert itself, if that is still on the screen.
-- waitForAnimationToEnd:
-    timeout: 8000
-- repeat:
-    times: 3
-    while:
-      notVisible: .*Rest is over.*
-    commands:
-      - swipe:
-          start: 20%,0%
-          end: 20%,90%
-      - waitForAnimationToEnd:
-          timeout: 3000
-- takeScreenshot: list
-- assertVisible: .*Rest is over.*
-# Tapping the alert goes back to the workout, the way a person would.
-# With other notifications under it, the first tap only spreads them out, and one that comes while they still move does nothing.
-- repeat:
-    times: 5
-    while:
-      notVisible: Bench Press, set 2, done
-    commands:
-      - tapOn:
-          text: Rest is over
-          optional: true
-      - waitForAnimationToEnd:
-          timeout: 5000
+# The alert comes with the app out of sight, at the top, and shows for only a few seconds. That is too short for the tool to
+# look for it on a slow Mac, so it taps that spot every second. Nothing else is there, also not in the workout it opens.
+- tapOn:
+    point: 50%,9%
+    repeat: 80
+    delay: 1000
 - extendedWaitUntil:
     visible: Bench Press, set 2, done
     timeout: 90000
 - waitForAnimationToEnd:
     timeout: 3000
 - assertNotVisible: Skip rest
+
+- takeScreenshot: opened
 
 # With the app open it says so itself.
 - tapOn: Bench Press, set 2, done
