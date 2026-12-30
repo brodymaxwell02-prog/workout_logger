@@ -110,9 +110,9 @@ some do not apply to an app this small:
   block people and public contact details before users can post to each other.
 - **Outside the United States.** Europe and the United Kingdom treat health data
   as sensitive and need more. Release in the United States first, or get advice.
-- **App name.** The owner chose The Maine Fitness App on 2026-12-30. An Australian gym already has an app called Maine
-  Fitness on the App Store (MAINE FITNESS PTY LTD, id6471837798), so settle this before the App Store. Search the App Store and the US trademark database before
-  choosing one.
+- **App name.** The owner chose MainLift on 2026-12-30. Quick web searches found no app with that exact name, but
+  several close ones, such as SetLift and Liftly. That is not a real check. Search the App Store and the US
+  trademark database before the release.
 
 ## Needed from the owner
 

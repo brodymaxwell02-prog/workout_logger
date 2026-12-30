@@ -33,7 +33,7 @@ export const readBackup = (text: string): BackupResult => {
   } catch {
     // Handled below, the same way as a file from another app.
   }
-  if (file?.app !== APP || typeof file.version !== 'number') return no('That is not a backup file from The Maine Fitness App.');
+  if (file?.app !== APP || typeof file.version !== 'number') return no('That is not a backup file from MainLift.');
   if (file.version > VERSION)
     return no('That backup is from a newer version of the app. Update the app, then try again.');
   const list = file.records;

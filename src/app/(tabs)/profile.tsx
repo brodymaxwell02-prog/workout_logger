@@ -156,7 +156,7 @@ export default function Profile() {
           ))}
         </List>
       </View>
-      <Text kind="small" color="mute">The Maine Fitness App, version {Constants.expoConfig?.version}</Text>
+      <Text kind="small" color="mute">MainLift, version {Constants.expoConfig?.version}</Text>
     </Screen>
   );
 }

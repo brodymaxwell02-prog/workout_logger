@@ -113,7 +113,7 @@ describe('backup, restore and delete', () => {
   it('changes nothing when the file is refused or cannot be saved', async () => {
     const s = fake([saved({ units: 'kg' })]);
     const app = await started(s);
-    expect(await app.getState().restore('junk')).toBe('That is not a backup file from The Maine Fitness App.');
+    expect(await app.getState().restore('junk')).toBe('That is not a backup file from MainLift.');
     s.broken = true;
     expect(await app.getState().restore(makeBackup([], new Date()))).toBe('That did not save, so nothing was changed.');
     expect(app.getState().settings.units).toBe('kg');
