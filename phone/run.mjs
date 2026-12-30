@@ -13,7 +13,7 @@ const out = resolve('phone-results');
 const app = resolve(process.env.APP ?? 'MainLift.app');
 const APP_ID = 'com.mainlift.workouttracker';
 const model = process.env.DEVICE ?? 'iPhone 17';
-const all = readdirSync(join(here, 'flows')).filter((f) => f.endsWith('.yaml') && !['lab.yaml', 'alerts.yaml'].includes(f)).map((f) => basename(f, '.yaml'));
+const all = readdirSync(join(here, 'flows')).filter((f) => f.endsWith('.yaml') && f !== 'lab.yaml').map((f) => basename(f, '.yaml'));
 const flows = process.argv.length > 2 ? process.argv.slice(2) : all;
 
 /** Waits until the text is really written. Otherwise a Mac forgets what is still on its way when this ends. */
@@ -75,8 +75,8 @@ const snap = async (name) => {
 await snap('first-start');
 simctl('terminate', id, APP_ID);
 
-// These are about the question whether the app may send alerts. A phone asks that once, until the app is put on it again.
-const ASKS = ['rest', 'refused', 'alerts'];
+// These two are about the question whether the app may send alerts. A phone asks that once, until the app is put on it again.
+const ASKS = ['rest', 'refused'];
 
 /** What a screen reader can find on the screen, to see why a step could not. */
 const labels = (text) => {

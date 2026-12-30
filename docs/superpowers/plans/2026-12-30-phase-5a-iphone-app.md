@@ -116,7 +116,7 @@ A simulated iPhone has no camera, no vibration and no real hand. Try each of the
 
 - [ ] Camera: take a photo of a machine for an exercise. Say no to the camera question once, and see that the app explains it.
 - [ ] Vibration: feel it when a set is checked and when rest is over.
-- [ ] Rest alert with the screen locked, for a rest of 3 minutes.
+- [ ] Rest alert with the screen locked, for a rest of 3 minutes. Tap it there, and another time in the list of notifications: the workout opens. (The test tool cannot open any notification from that list, also not one of the phone itself.)
 - [ ] Rest alert with the silent switch on, and with a Focus on.
 - [ ] Rest alert while music plays: the music goes on.
 - [ ] Speed: scrolling the 970 exercises, searching foods, and opening the app with a year of workouts in it.
