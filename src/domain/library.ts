@@ -85,3 +85,11 @@ export const search = (library: Library, { text, muscle, equipment, mine }: Quer
     x.flat === joined ? 0 : x.common && x.flat.includes(joined) ? 1 : x.flat.startsWith(joined) ? 2 : x.common ? 3 : x.flat.includes(joined) ? 4 : 5;
   return found.map((x) => [rank(x), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
 };
+
+/** What is wrong with a name for the person's own exercise, or null. `id` is the exercise being renamed. */
+export const nameProblem = (library: Library, name: string, id: string | null): string | null => {
+  const n = name.trim();
+  if (!n) return 'Enter a name.';
+  const same = (x: Exercise) => (flat(n) ? x.flat === flat(n) : x.name === n);
+  return library.list.some((x) => x.id !== id && same(x)) ? 'That name is taken.' : null;
+};

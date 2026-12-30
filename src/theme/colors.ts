@@ -10,6 +10,8 @@ const dark = {
   accent: '#e0211f',
   onAccent: '#ffffff',
   accentText: '#ff6b66',
+  /** Behind a set that is checked. */
+  done: '#2a1719',
 };
 export type Colors = typeof dark;
 
@@ -25,6 +27,7 @@ export const COLORS: Record<'dark' | 'light', Colors> = {
     accent: '#d51b1b',
     onAccent: '#ffffff',
     accentText: '#b01217',
+    done: '#fbe9e8',
   },
 };
 

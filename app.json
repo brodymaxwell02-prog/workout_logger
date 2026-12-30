@@ -38,6 +38,14 @@
         }
       ],
       "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Lets you add your own photos to exercises. They stay on this phone.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
       "expo-sharing"
     ]
   }

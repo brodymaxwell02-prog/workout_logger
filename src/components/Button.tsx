@@ -4,17 +4,20 @@ import { Text } from './Text';
 
 type Props = {
   title: string;
+  /** Says more than the title for screen readers. Must begin with it. */
+  label?: string;
   onPress(): void;
   /** `main` is the one thing to do here, `quiet` is for removing and backing out. */
   look?: 'main' | 'plain' | 'quiet';
   disabled?: boolean;
 };
 
-export const Button = ({ title, onPress, look = 'plain', disabled }: Props) => {
+export const Button = ({ title, label, onPress, look = 'plain', disabled }: Props) => {
   const c = useColors();
   return (
     <Pressable
       role="button"
+      aria-label={label}
       onPress={onPress}
       disabled={disabled}
       style={({ pressed }) => ({

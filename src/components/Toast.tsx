@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp } from '@/state/app';
 import { useColors } from '@/theme/colors';
@@ -12,14 +12,28 @@ export const Toast = () => {
   const clear = useApp((s) => s.clearToast);
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(clear, 3500);
+    const t = setTimeout(clear, toast.action ? 6000 : 3500);
     return () => clearTimeout(t);
   }, [toast, clear]);
+  const action = toast?.action;
+  // Under the top row when it has a button, so it never sits on Back or Finish. Without one, taps go through it.
+  const from = top + (action ? 60 : 8);
   return (
-    <View role="status" aria-live="polite" pointerEvents="none" style={{ position: 'absolute', top: top + 12, left: 16, right: 16 }}>
+    <View role="status" aria-live="polite" pointerEvents="box-none" style={{ position: 'absolute', top: from, left: 16, right: 16 }}>
       {toast ? (
-        <View style={{ backgroundColor: c.ink, borderRadius: 16, padding: 14 }}>
-          <Text kind="strong" color="bg">{toast.text}</Text>
+        <View pointerEvents={action ? 'auto' : 'none'} style={{ backgroundColor: c.ink, borderRadius: 16, paddingLeft: 14, paddingRight: action ? 4 : 14, flexDirection: 'row', alignItems: 'center' }}>
+          <Text kind="strong" color="bg" style={{ flex: 1, paddingVertical: 14 }}>{toast.text}</Text>
+          {action ? (
+            <Pressable
+              role="button"
+              onPress={() => {
+                clear();
+                action.run();
+              }}
+              style={{ minHeight: 44, minWidth: 64, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 }}>
+              <Text kind="strong" color="bg" style={{ textDecorationLine: 'underline' }}>{action.title}</Text>
+            </Pressable>
+          ) : null}
         </View>
       ) : null}
     </View>

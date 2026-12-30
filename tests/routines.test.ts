@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LIBRARY, makeLibrary, search } from '@/domain/library';
+import { LIBRARY, makeLibrary, nameProblem, search } from '@/domain/library';
 import { mergeRoutines, nextRoutine, PRESETS, SPLITS, splitsOf } from '@/domain/routines';
 import { DAY, ex, NOON, set, workout } from './make';
 
@@ -67,5 +67,13 @@ describe('library', () => {
     expect(lib.get('own-2', 'x').name).toBe('Old One');
     expect(lib.get('gone', 'Mystery Lift')).toMatchObject({ name: 'Mystery Lift', equipment: 'Other' });
     expect(ex('gone', [set(1, 1)]).name).toBe('gone');
+  });
+  it('refuses a name that is empty or already used', () => {
+    expect(nameProblem(lib, '  ', null)).toBe('Enter a name.');
+    expect(nameProblem(lib, 'bench  press', null)).toBe('That name is taken.');
+    expect(nameProblem(lib, "Hack Squat at Joe's", null)).toBe('That name is taken.');
+    expect(nameProblem(lib, "Hack Squat at Joe's", 'own-1')).toBeNull();
+    expect(nameProblem(lib, 'Old One', null)).toBeNull();
+    expect(nameProblem(lib, '深蹲', null)).toBeNull();
   });
 });

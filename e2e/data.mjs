@@ -55,11 +55,11 @@ await run('data', async ({ server, phone, ok, engine }) => {
   for (const [slug, name] of [['privacy', 'Privacy policy'], ['terms', 'Terms of use'], ['health', 'Health notice'], ['credits', 'Credits and licenses']]) {
     await page.getByRole('link', { name }).click();
     await title(page, name);
-    await page.getByRole('button', { name: 'Profile' }).click();
+    await page.getByRole('button', { name: 'Back' }).click();
     await title(page, 'Profile');
     await page.goto(`${server.app}/legal/${slug}`);
     await title(page, name);
-    await page.getByRole('button', { name: 'Profile' }).click();
+    await page.getByRole('button', { name: 'Back' }).click();
     await title(page, 'Profile');
     ok(`${name} opens from Profile and by its own address, and goes back`, true);
   }

@@ -78,3 +78,41 @@ export const records = (page) =>
       all.onsuccess = () => { open.result.close(); res(all.result); };
     };
   }));
+/** Puts records straight into the app's database, then opens `path` fresh. */
+export const seed = async (page, app, recs, path = '') => {
+  await page.goto(`${app}/`);
+  await page.getByText('This week').waitFor();
+  await page.evaluate((list) => new Promise((res, rej) => {
+    const open = indexedDB.open('workout-logger');
+    open.onsuccess = () => {
+      const tx = open.result.transaction('records', 'readwrite');
+      list.forEach((r) => tx.objectStore('records').put(r));
+      tx.oncomplete = () => { open.result.close(); res(); };
+      tx.onerror = () => rej(tx.error);
+    };
+  }), recs);
+  await page.goto(`${app}/${path}`);
+};
+/** A finished workout, `days` ago. Exercises are [library id, name, [weight, reps][]]. */
+export const past = (id, days, exercises, more = {}) => {
+  const start = Date.now() - days * 864e5 - 36e5;
+  const data = {
+    id, name: 'Push Day', routine: 'ppl-1', start, end: start + 45 * 6e4, note: '', rest: null,
+    exercises: exercises.map(([exercise, name, sets], i) => ({
+      id: `${id}-${i}`, exercise, name, hold: false, note: null, group: null, goal: null,
+      sets: sets.map(([weight, reps, type = 'normal'], j) => ({ id: `${id}-${i}-${j}`, type, weight, unit: 'lb', kg: weight === null ? null : weight * 0.45359237, reps, done: true, doneAt: start + j * 6e4, touched: true })),
+    })),
+    ...more,
+  };
+  return { kind: 'workout', id, updatedAt: start, data };
+};
+/** The one saved record of a kind. */
+export const saved = async (page, kind) => (await records(page)).filter((r) => r.kind === kind).map((r) => r.data);
+/** Tries `check` until it is true, for up to five seconds. */
+export const until = async (check) => {
+  for (let i = 0; i < 50; i++) {
+    if (await check()) return true;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  return false;
+};

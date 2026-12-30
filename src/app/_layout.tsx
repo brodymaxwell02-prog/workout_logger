@@ -3,9 +3,10 @@ import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Platform, View } from 'react-native';
+import { AppState, Platform, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
+import { RestWatch } from '@/components/Rest';
 import { Text } from '@/components/Text';
 import { Toast } from '@/components/Toast';
 import { startOffline } from '@/data/web-app';
@@ -48,6 +49,11 @@ export default function RootLayout() {
     void start();
     startOffline();
   }, [start]);
+  // Another tab may have changed something while this one was in the background.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => state === 'active' && void useApp.getState().refresh());
+    return () => sub.remove();
+  }, []);
   useEffect(() => {
     if (shown) SplashScreen.hideAsync().catch(() => {});
   }, [shown]);
@@ -70,6 +76,7 @@ export default function RootLayout() {
               <Stack screenOptions={{ headerShown: false }} />
             </ThemeProvider>
           )}
+          <RestWatch />
           <Toast />
         </View>
         <ClockBar />

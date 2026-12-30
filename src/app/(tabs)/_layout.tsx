@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@/components/Icon';
+import { MiniBar } from '@/components/Rest';
 import { Text } from '@/components/Text';
 import { useColors } from '@/theme/colors';
 
@@ -41,7 +42,9 @@ export default function TabLayout() {
   return (
     <Tabs style={{ flex: 1 }}>
       <View role="main" style={{ flex: 1 }}>
-        <TabSlot />
+        {/* Without this a tall page pushes past the tabs instead of scrolling. */}
+        <TabSlot style={{ flexGrow: 1, flexShrink: 1, flexBasis: 0 }} />
+        <MiniBar />
       </View>
       <TabList asChild>
         <View

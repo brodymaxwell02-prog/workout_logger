@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const names = process.argv[2] ? process.argv.slice(2) : ['settings', 'data', 'screens', 'offline', 'close'];
+const names = process.argv[2] ? process.argv.slice(2) : ['settings', 'data', 'screens', 'offline', 'close', 'library', 'routines', 'workout', 'gym'];
 const codes = await Promise.all(
   names.map((n) => new Promise((done) => {
     const child = spawn(process.execPath, [fileURLToPath(new URL(`${n}.mjs`, import.meta.url))]);

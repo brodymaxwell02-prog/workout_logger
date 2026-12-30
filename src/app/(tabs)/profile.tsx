@@ -2,7 +2,8 @@ import Constants from 'expo-constants';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Button } from '@/components/Button';
-import { Confirm } from '@/components/Confirm';
+import { Confirm } from '@/components/Sheet';
+import { Stepper } from '@/components/Field';
 import { Card, List, Row, RowButton } from '@/components/List';
 import { Screen } from '@/components/Screen';
 import { Segmented } from '@/components/Segmented';
@@ -10,15 +11,23 @@ import { Text } from '@/components/Text';
 import { PAGES } from '@/content/legal';
 import { pickFile, saveFile } from '@/data/files';
 import { useUpdate } from '@/data/web-app';
+import { REST } from '@/domain/settings';
+import { clock } from '@/domain/units';
 import { useApp } from '@/state/app';
 
 const Settings = () => {
-  const { look, weekStart } = useApp((s) => s.settings);
+  const { look, weekStart, units, restSeconds } = useApp((s) => s.settings);
   const set = useApp((s) => s.set);
   return (
     <View style={{ gap: 12 }}>
       <Text kind="heading" heading>Settings</Text>
       <List>
+        <Row title="Units">
+          <Segmented label="Units" value={units} options={[['lb', 'lb'], ['kg', 'kg']]} onChange={(v) => set({ units: v })} />
+        </Row>
+        <Row title="Rest timer" note="Starts when you check a set">
+          <Stepper label="Rest timer" value={restSeconds} shown={clock(restSeconds)} {...REST} onChange={(v) => set({ restSeconds: v })} />
+        </Row>
         <Row title="Look">
           <Segmented label="Look" value={look} options={[['dark', 'Dark'], ['light', 'Light']]} onChange={(v) => set({ look: v })} />
         </Row>

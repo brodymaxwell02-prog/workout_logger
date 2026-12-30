@@ -1,7 +1,20 @@
 import { mkdirSync } from 'node:fs';
-import { run, title } from './lib.mjs';
+import { past, run, seed, title } from './lib.mjs';
 
-const PAGES = ['', 'workouts', 'routines', 'meals', 'progress', 'profile', 'legal/privacy', 'legal/terms', 'legal/health', 'legal/credits', 'nope'];
+const PAGES = ['', 'workouts', 'routines', 'meals', 'progress', 'profile', 'legal/privacy', 'legal/terms', 'legal/health', 'legal/credits', 'nope', 'workout', 'exercises', 'exercise?id=benchpress', 'exercise?id=nope', 'own-exercise', 'routine', 'routine?id=ppl-1', 'history?id=w0', 'history?id=nope'];
+const name = (p) => p.replace(/[/?=]/g, '-') || 'home';
+const NOW = Date.now();
+const set = (id, weight, done, more = {}) => ({ id, type: 'normal', weight, unit: 'lb', kg: null, reps: 12, done, doneAt: done ? NOW : null, touched: done, ...more });
+const going = {
+  id: 'going', name: 'Push Day with a rather long name', routine: 'ppl-1', start: NOW - 9e5, end: null, note: '', rest: { end: NOW + 5e6, length: 6000 },
+  exercises: [
+    { id: 'a', exercise: 'inclinedumbbellpress', name: 'Incline Dumbbell Press', hold: false, note: 'Slow on the way down', group: 'g', goal: { sets: 3, reps: 10 }, sets: [set('a1', 222.5, true, { type: 'warmup' }), set('a2', 222.5, true), set('a3', 222.5, false)] },
+    { id: 'b', exercise: 'plank', name: 'Plank', hold: true, note: null, group: 'g', goal: null, sets: [set('b1', null, false)] },
+  ],
+};
+// Two years of training, so long lists and big numbers are on screen.
+const HISTORY = Array.from({ length: 200 }, (_, i) => past(`w${i}`, i * 3, [['inclinedumbbellpress', 'Incline Dumbbell Press', [[45, 12, 'warmup'], [1222.5, 100], [225, 8, 'drop']]], ['pullup', 'Pull-up', [[null, 12]]]], { note: 'Felt strong today' }));
+const FULL = [...HISTORY, { kind: 'active', id: 'now', updatedAt: NOW, data: going }];
 const shots = process.env.SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
 
@@ -12,22 +25,41 @@ await run('screens', async ({ server, phone, ok, checkAxe }) => {
     await page.goto(`${server.app}/profile`);
     await title(page, 'Profile');
     if (look === 'light') await page.getByRole('button', { name: 'Light' }).click();
-    for (const p of PAGES) {
+    // Everything is checked empty first. Then the screens that change are checked again with a lot in them.
+    const again = ['', 'workouts', 'routines', 'workout', 'exercise?id=inclinedumbbellpress', 'history?id=w0'];
+    for (const [p, full] of [...PAGES.map((q) => [q, false]), ...again.map((q) => [q, true])]) {
+      if (full && p === again[0]) await seed(page, server.app, FULL);
       await page.goto(`${server.app}/${p}`);
       await page.getByRole('heading', { level: 1 }).waitFor();
       const issues = await checkAxe(page);
-      ok(`${look} /${p} is accessible`, !issues, issues);
+      ok(`${look} /${p}${full ? ' in use' : ''} is accessible`, !issues, issues);
       for (const width of [320, 390, 1200]) {
         await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
         const r = await page.evaluate(() => {
           const seen = [...document.querySelectorAll('button,[role=button],[role=link],a')].filter((e) => e.checkVisibility());
           return {
-            wide: document.documentElement.scrollWidth > innerWidth || [...document.querySelectorAll('main *,[role=main] *')].some((e) => e.checkVisibility() && e.getBoundingClientRect().right > innerWidth + 1),
+            wide: document.documentElement.scrollWidth > innerWidth || [...document.querySelectorAll('main *,[role=main] *')].some((e) => {
+              if (!e.checkVisibility() || e.getBoundingClientRect().right <= innerWidth + 1) return false;
+              // A row of choices that scrolls sideways may reach past the edge.
+              for (let up = e.parentElement; up; up = up.parentElement) if (getComputedStyle(up).overflowX === 'auto' && up.scrollWidth > up.clientWidth) return false;
+              return true;
+            }),
+            // Scrolled to the end, the last line must be above the bar at the bottom.
+            hidden: (() => {
+              const area = [...document.querySelectorAll('main [tabindex="0"],[role=main] [tabindex="0"],[role=main][tabindex="0"]')].find((e) => getComputedStyle(e).overflowY === 'auto');
+              if (!area) return 'nothing scrolls';
+              area.scrollTop = 1e6;
+              const floor = document.querySelector('[role=navigation],nav')?.getBoundingClientRect().top ?? innerHeight;
+              const box = area.getBoundingClientRect();
+              const over = Math.max(box.bottom - floor, area.lastElementChild.getBoundingClientRect().bottom - box.bottom);
+              area.scrollTop = 0;
+              return over > 1 ? over : 0;
+            })(),
             small: seen.filter((e) => { const b = e.getBoundingClientRect(); return b.width < 44 || b.height < 44; }).map((e) => e.innerText),
           };
         });
-        ok(`${look} /${p} fits at ${width}`, !r.wide && !r.small.length, JSON.stringify(r));
-        if (shots && (width === 390 || p === '' || p === 'profile')) await page.screenshot({ path: `${shots}/${look}-${p.replace('/', '-') || 'home'}-${width}.png` });
+        ok(`${look} /${p}${full ? ' in use' : ''} fits at ${width}`, !r.wide && !r.small.length && !r.hidden, JSON.stringify(r));
+        if (shots && (width === 390 || p === '' || p === 'profile' || full)) await page.screenshot({ path: `${shots}/${look}-${name(p)}${full ? '-full' : ''}-${width}.png` });
       }
       await page.setViewportSize({ width: 390, height: 844 });
     }
@@ -38,6 +70,15 @@ await run('screens', async ({ server, phone, ok, checkAxe }) => {
       const issues = await checkAxe(page);
       ok('the delete question is accessible', !issues, issues);
       if (shots) await page.screenshot({ path: `${shots}/dark-delete-390.png` });
+    }
+    // Panels on top of the workout.
+    for (const [what, open] of [['the exercise menu', 'Options for Plank'], ['the set menu', 'Incline Dumbbell Press, set 1, options'], ['the library on top', 'Add exercises'], ['the finish panel', 'Finish']]) {
+      await page.goto(`${server.app}/workout`);
+      await page.getByRole('button', { name: open, exact: true }).click();
+      await page.getByRole('dialog').waitFor();
+      const issues = await checkAxe(page);
+      ok(`${look} ${what} is accessible`, !issues, issues);
+      if (shots) await page.screenshot({ path: `${shots}/${look}-${open.replace(/\W+/g, '-')}-390.png` });
     }
     await ctx.close();
   };

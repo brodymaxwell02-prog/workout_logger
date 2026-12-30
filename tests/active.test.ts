@@ -68,6 +68,14 @@ describe('logging a set', () => {
     for (const v of [1, 10, 100]) typed = A.editSet(typed, 0, 0, { weight: v }, 'lb');
     expect(nums(typed).map((s) => s[0])).toEqual([100, 100, 100]);
   });
+  it('is not done any more once its numbers are cleared', () => {
+    const done = ok(A.toggleSet(fresh('bench'), 0, 1, { now: NOON, rest: 60, free: false }));
+    const first = (w: typeof done) => w.exercises[0]!.sets[1]!;
+    expect(first(A.editSet(done, 0, 1, { reps: 9 }, 'lb')).done).toBe(true);
+    expect(first(A.editSet(done, 0, 1, { reps: null }, 'lb'))).toMatchObject({ done: false, doneAt: null });
+    expect(first(A.editSet(done, 0, 1, { reps: 0 }, 'lb')).done).toBe(false);
+    expect(first(A.editSet(done, 0, 1, { weight: null }, 'lb')).done).toBe(false);
+  });
   it('does not rest in the middle of a superset, or when nothing is left', () => {
     const at = { now: NOON, rest: 60, free: false };
     let w = A.toggleSuperset(A.addExercise(fresh('bench'), entry('row'), { sets: 1, reps: 5, weight: 50, unit: 'lb' }, ctx), 0);
@@ -125,5 +133,39 @@ describe('finishing', () => {
   });
   it('refuses when nothing is checked', () => {
     expect(A.finish(fresh('bench'), NOON)).toBeNull();
+  });
+});
+
+describe('taking something back', () => {
+  it('puts a removed set where it was, even if others changed since', () => {
+    const w = fresh('bench', 'row');
+    const { id, sets } = w.exercises[0]!;
+    const without = A.removeSet(w, 0, 1);
+    expect(A.putBackSet(without, id, 1, sets[1]!)).toEqual(w);
+    expect(A.putBackSet(w, id, 1, sets[1]!)).toBe(w);
+    const moved = A.moveExercise(without, 0, 1);
+    expect(A.putBackSet(moved, id, 1, sets[1]!).exercises[1]!.sets).toEqual(sets);
+    expect(A.putBackSet(A.removeExercise(without, 0), id, 1, sets[1]!).exercises).toHaveLength(1);
+  });
+  it('puts a removed exercise back into its superset, but never into another workout', () => {
+    const w = A.toggleSuperset(fresh('a', 'b', 'c'), 0);
+    const x = w.exercises[1]!;
+    const back = A.putBackExercise(A.removeExercise(w, 1), w, 1);
+    expect(back.exercises.map((y) => y.name)).toEqual(['a', 'b', 'c']);
+    expect(back.exercises[0]!.group).toBe(back.exercises[1]!.group);
+    expect(back.exercises[1]!.id).toBe(x.id);
+    const other = fresh('z');
+    expect(A.putBackExercise(other, w, 1)).toBe(other);
+    expect(A.putBackExercise(w, w, 1)).toBe(w);
+  });
+});
+
+describe('the rest timer', () => {
+  it('can be made longer or shorter, and ends when nothing is left of it', () => {
+    const w = { ...fresh('a'), rest: { end: NOON + 60_000, length: 60 } };
+    expect(A.addRest(w, 15, NOON).rest).toEqual({ end: NOON + 75_000, length: 75 });
+    expect(A.addRest(w, -15, NOON).rest).toEqual({ end: NOON + 45_000, length: 60 });
+    expect(A.addRest(w, -15, NOON + 50_000).rest).toBeNull();
+    expect(A.addRest(fresh('a'), 15, NOON).rest).toBeNull();
   });
 });

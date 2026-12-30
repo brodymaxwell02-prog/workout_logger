@@ -53,3 +53,6 @@ export const previousFor = (last: WSet[], sets: WSet[], i: number): WSet | undef
   const same = (s: WSet) => (s.type === 'warmup') === warm;
   return last.filter(same)[sets.slice(0, i).filter(same).length];
 };
+
+export const thisWeek = (workouts: Workout[], now: number, start: Settings['weekStart']): Workout[] =>
+  workouts.filter((w) => weekKey(w.start, start) === weekKey(now, start));

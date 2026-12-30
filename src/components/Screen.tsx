@@ -1,25 +1,69 @@
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import { useCallback, type ReactNode } from 'react';
-import { Platform, ScrollView } from 'react-native';
+import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useColors } from '@/theme/colors';
+import { Icon } from './Icon';
 import { Text } from './Text';
 
-export const Screen = ({ title, before, children }: { title: string; before?: ReactNode; children: ReactNode }) => {
-  const { top } = useSafeAreaInsets();
+export const useTitle = (title: string) =>
   useFocusEffect(
     useCallback(() => {
       if (Platform.OS === 'web') document.title = `${title} | Workout Logger`;
     }, [title]),
   );
-  return (
+
+/** Goes back, or to `home` when this screen was opened by its own address. */
+export const useBack = (home: Href) => {
+  const router = useRouter();
+  return () => (router.canGoBack() ? router.back() : router.replace(home));
+};
+
+type Props = {
+  title: string;
+  before?: ReactNode;
+  children: ReactNode;
+  /** For screens on top of the tabs: where Back leads when there is nothing to go back to. */
+  back?: Href;
+  /** Runs instead of going back, for screens that ask first. */
+  onBack?(): void;
+  /** Stays at the bottom while the rest scrolls. */
+  footer?: ReactNode;
+};
+
+export const Screen = ({ title, before, children, back, onBack, footer }: Props) => {
+  const c = useColors();
+  const { top, bottom } = useSafeAreaInsets();
+  const goBack = useBack(back ?? '/');
+  useTitle(title);
+  const body = (
     <ScrollView
       style={{ flex: 1 }}
+      keyboardShouldPersistTaps="handled"
       // Lets people scroll with the arrow keys even when nothing on the screen can be tapped.
       tabIndex={0}
-      contentContainerStyle={{ paddingTop: top + 22, paddingHorizontal: 16, paddingBottom: 28, gap: 22 }}>
+      contentContainerStyle={{ paddingTop: top + (back ? 8 : 22), paddingHorizontal: 16, paddingBottom: 28, gap: 22 }}>
+      {back ? (
+        <Pressable
+          role="button"
+          onPress={onBack ?? goBack}
+          style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 4, minHeight: 44, paddingRight: 12, marginBottom: -10 }}>
+          <Icon name="left" color={c.accentText} />
+          <Text kind="strong" color="accentText">Back</Text>
+        </Pressable>
+      ) : null}
       {before}
       <Text kind="title" heading>{title}</Text>
       {children}
     </ScrollView>
+  );
+  if (!back) return body;
+  return (
+    <View role="main" style={{ flex: 1 }}>
+      {body}
+      {footer ? (
+        <View style={{ padding: 12, paddingBottom: Math.max(12, bottom), backgroundColor: c.card, borderTopWidth: 1, borderColor: c.line, gap: 8 }}>{footer}</View>
+      ) : null}
+    </View>
   );
 };

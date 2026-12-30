@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countedSets, endOf, lastSets, minutes, previousFor, streak, volumeKg } from '@/domain/stats';
+import { countedSets, endOf, lastSets, minutes, previousFor, streak, thisWeek, volumeKg } from '@/domain/stats';
 import { clock, inUnit, parseNumber, toKg } from '@/domain/units';
 import { DAY, ex, NOON, set, workout } from './make';
 
@@ -64,6 +64,14 @@ describe('streak', () => {
   it('survives the clocks changing', () => {
     const sunday = new Date(2026, 2, 15, 12).getTime();
     expect(streak([0, 7, 14, 21].map((d) => workout([], { start: new Date(2026, 2, 15 - d, 12).getTime() })), sunday, 'sunday')).toBe(4);
+  });
+});
+
+describe('this week', () => {
+  it('has only workouts from this week', () => {
+    const list = [workout([], { start: NOON }), workout([], { start: NOON - DAY }), workout([], { start: NOON - 2 * DAY })];
+    expect(thisWeek(list, NOON, 'monday')).toHaveLength(2);
+    expect(thisWeek(list, NOON, 'sunday')).toHaveLength(3);
   });
 });
 

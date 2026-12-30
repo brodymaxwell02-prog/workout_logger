@@ -53,6 +53,8 @@ export const editSet = (w: Workout, i: number, j: number, patch: { weight?: numb
       const next = { ...s, touched: s.touched || mine };
       if (patch.weight !== undefined && (mine || (s.weight === old.weight && s.unit === old.unit) || (s.weight === null && old.weight === null))) Object.assign(next, weigh(patch.weight, unit));
       if (patch.reps !== undefined && (mine || s.reps === old.reps)) next.reps = patch.reps;
+      // A set without its numbers was not really done, so it needs checking again.
+      if (mine && (patch.weight === null || (patch.reps !== undefined && !patch.reps))) Object.assign(next, { done: false, doneAt: null });
       return next;
     });
   });
@@ -135,4 +137,27 @@ export const unchecked = (w: Workout): { name: string; sets: number }[] =>
 export const finish = (w: Workout, now: number): Workout | null => {
   const exercises = tidyGroups(w.exercises.map((x) => ({ ...x, sets: x.sets.filter((s) => s.done) })).filter((x) => x.sets.length));
   return exercises.length ? { ...w, exercises, rest: null, end: endOf(w, now) } : null;
+};
+
+/** Undoes removing a set. */
+export const putBackSet = (w: Workout, exerciseId: string, j: number, s: WSet): Workout => {
+  const i = w.exercises.findIndex((x) => x.id === exerciseId);
+  if (i < 0 || w.exercises[i]!.sets.some((q) => q.id === s.id)) return w;
+  return onSets(w, i, (sets) => [...sets.slice(0, j), s, ...sets.slice(j)]);
+};
+
+/** Undoes removing the exercise at `i`, using the workout from before. */
+export const putBackExercise = (w: Workout, before: Workout, i: number): Workout => {
+  const x = before.exercises[i];
+  if (!x || w.id !== before.id || w.exercises.some((y) => y.id === x.id)) return w;
+  // Its old superset partners get their group back too, since a group of one is dropped.
+  const partner = new Set(x.group === null ? [] : before.exercises.filter((y) => y.group === x.group).map((y) => y.id));
+  const list = [...w.exercises.slice(0, i), x, ...w.exercises.slice(i)];
+  return { ...w, exercises: tidyGroups(list.map((y) => (partner.has(y.id) ? { ...y, group: x.group } : y))) };
+};
+
+export const addRest = (w: Workout, seconds: number, now: number): Workout => {
+  if (!w.rest) return w;
+  const end = w.rest.end + seconds * 1000;
+  return { ...w, rest: end <= now ? null : { end, length: Math.max(w.rest.length, Math.round((end - now) / 1000)) } };
 };

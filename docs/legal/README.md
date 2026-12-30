@@ -15,6 +15,8 @@ United States only and free. What applies to it:
 - Checked by tests on every change: no requests to other companies, delete leaves
   nothing in the database, a refused backup changes nothing, and every screen passes
   the accessibility checks in dark and light.
+- Photos on exercises are shrunk and saved again on the phone. A test checks that the location and camera details are
+  gone, and that removing an exercise erases its photo.
 - Before the App Store: a contact email, the seller name, a lawyer's read, and a
   check with VoiceOver on a real iPhone.
 - Anything marked "phase 4" below waits for accounts. Add the matching policy text
