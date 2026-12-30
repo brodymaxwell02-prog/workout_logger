@@ -18,10 +18,10 @@ accurate progress, analytics, customization, social.
 - Statistics stay correct after a past workout is edited or deleted.
 - Usable at the gym by the end of phase 2.
 
-## Not in the first four phases
+## Not in the first release
 
 - Following, feeds, likes and comments. The data model leaves room for them.
-- App Store submission.
+- Accounts, sync and photo estimates.
 - Cardio and distance exercises. Sets are weight and reps, except that holds such
   as planks log seconds in place of reps.
 - Exercise videos. Exercises have written instructions and a placeholder image.
@@ -112,7 +112,7 @@ The real app cannot do that, so it works like this:
   data, then sends it to a Supabase function. The function calls the Claude API.
 - The API key lives only in Supabase. It is never in the app or this repository.
 - Only signed-in users can call it, with a daily limit per user, because every
-  photo costs money. That is why it waits for accounts in phase 4.
+  photo costs money. That is why it waits for accounts.
 - The reply must match a fixed JSON format, and the app checks every number.
 - The app does not store the photo. The app says where the photo goes before the
   first one is sent, and the AI provider's retention period goes in the privacy
@@ -140,7 +140,7 @@ The full checklist and draft documents are in `docs/legal/`. The build rules are
   and people under 13 cannot make one.
 - Every screen passes automatic accessibility checks (WCAG 2.2 AA), and every
   screen works with no data in it.
-- Accounts do not launch until the items marked phase 4 in `docs/legal/README.md`
+- Accounts do not launch until the items marked "with accounts" in `docs/legal/README.md`
   are done.
 
 ## Rules for the numbers
@@ -243,17 +243,24 @@ phone's reduced motion setting.
 2. **Core:** exercise library, routines, logger, rest timer, history basics.
    Usable at the gym from here.
 3. **Progress and meals:** the Meals tab, full history editing, records, charts, analytics, calendar.
-4. **Accounts and polish:** login, sync, photo estimates, profile photo, accessibility, speed,
-   screen sizes.
-5. **Advanced:** shareable summaries, then social, then App Store preparation.
+4. **Safety and polish (changed 2026-12-30):** backup reminder, name and profile photo, and the leftovers of phase 3.
+   No accounts. See "Phase 4" below.
+5. **App Store:** a release without accounts, in the United States only and free.
 
-**First release (decided 2026-12-29):** phases 1 to 3, then the App Store, in the
-United States only and free. It has no accounts, no online storage and no photo
-estimates, so everything stays on the phone. Phases 4 and 5 follow as updates. The
-online database and its security rules move from phase 1 to phase 4, because nothing
-uses them before then. Until sync exists, deleting a record removes it completely.
+**Later, after the App Store:** accounts, sync and photo estimates together, open to anyone who installs the app, then
+shareable summaries and social. The owner decided on 2026-12-30 to launch without accounts, so everything stays on the
+phone until then, and deleting a record removes it completely.
 
-Login moves from phase 1 to phase 4 so logging, the top priority, comes first.
+### Phase 4
+
+- **Backup reminder.** A phone holds the only copy of the log, so Home asks for a backup when something was logged since
+  the last one and two weeks have passed. "Not now" waits a week. Profile can make it monthly or turn it off. It never
+  shows during a workout. Rejected: a pop-up, which would be in the way, and saving files automatically, which an iPhone
+  does not allow.
+- **Name and profile photo**, both optional, kept on the phone and in backups. The photo loses its location like any other.
+- **Leftovers:** no dark flash when the light look opens, removed ready-made routines can come back, copying a meal from
+  the day before can be undone, dragging a set with a mouse taps nothing, and open tabs follow each other at once.
+
 Each phase gets its own plan. A screen shows no control for an unbuilt feature.
 
 ## Testing
@@ -268,7 +275,7 @@ Each phase gets its own plan. A screen shows no control for an unbuilt feature.
 ## Needed from the owner
 
 - Turning on GitHub Pages in the repository settings, at the end of phase 1.
-- A Supabase account, at phase 4. No secret key goes in the repository, which is
+- A Supabase account, when accounts are built. No secret key goes in the repository, which is
   public.
 - An Apple developer account, only for the App Store.
 

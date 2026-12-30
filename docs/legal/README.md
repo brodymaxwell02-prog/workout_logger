@@ -21,7 +21,7 @@ United States only and free. What applies to it:
   under 1,200 calories shows a warning. The health notice covers estimates, allergens and anxiety about food tracking.
 - Before the App Store: a contact email, the seller name, a lawyer's read, and a
   check with VoiceOver on a real iPhone.
-- Anything marked "phase 4" below waits for accounts. Add the matching policy text
+- Anything marked "with accounts" below waits for the update that adds them. Add the matching policy text
   before that code goes live.
 
 ## The full checklist
@@ -32,12 +32,12 @@ United States only and free. What applies to it:
 
 | # | Item | Status | Notes |
 |---|---|---|---|
-| 1 | Privacy policy | Done for the preview. Release, phase 4 | In Profile. Draft for the real app: `privacy-policy.md` |
-| 2 | Terms of service | Done for the preview. Release, phase 4 | In Profile. Draft: `terms.md` |
+| 1 | Privacy policy | Done for the preview. Release, with accounts | In Profile. Draft for the real app: `privacy-policy.md` |
+| 2 | Terms of service | Done for the preview. Release, with accounts | In Profile. Draft: `terms.md` |
 | 3 | Refund policy | Not needed | Nothing is sold. Write one before selling anything. Apple handles refunds for App Store purchases |
 | 4 | Cookie policy | Not needed | The app sets no cookies. The privacy policy says so |
 | 5 | Cookie consent banner | Not needed | Same reason. Adding analytics or ads would change this |
-| 6 | Form consents | Done for the preview. Release, phase 4 | Nothing is sent to the AI until the person agrees, and the choice can be undone. No boxes ticked in advance |
+| 6 | Form consents | Done for the preview. Release, with accounts | Nothing is sent to the AI until the person agrees, and the choice can be undone. No boxes ticked in advance |
 | 7 | Collect only needed data | Done for the preview | No name, email, location or contacts. Location is removed from photos |
 | 8 | Third-party code | Done for the preview. Release, every phase | The page loads nothing from other companies. List every package and service before release |
 | 9 | No dark patterns | Done for the preview | "Not now" and delete are as easy to reach as the yes buttons |
@@ -48,23 +48,23 @@ United States only and free. What applies to it:
 | 14 | Color contrast | Done for the preview. Release, every phase | WCAG 2.2 AA checks in dark and light, with axe-core |
 | 15 | Keyboard navigation | Done for the preview. Release, every phase | Focus stays in place after each action. Test VoiceOver on a real iPhone |
 | 16 | Business details | **Needs the owner** | A contact email made for the app, and the seller name |
-| 17 | Age and children | Release, phase 4 | 13 and up. Ask for birth month and year before sign-up, with no hint about the right answer, and keep nothing if too young |
+| 17 | Age and children | Release, with accounts | 13 and up. Ask for birth month and year before sign-up, with no hint about the right answer, and keep nothing if too young |
 | 18 | Unsubscribe link | Not needed | No marketing email. Any later one needs a working unsubscribe link and a postal address |
 | 19 | Image and font licenses | Done | Own 3D pictures. Sources are listed in Profile under Credits and licenses |
-| 20 | Data deletion | Done for the preview. Release, phase 4 | Clears everything in the page. The real app must also delete the account and the online copy |
+| 20 | Data deletion | Done for the preview. Release, with accounts | Clears everything in the page. The real app must also delete the account and the online copy |
 
 ## A second checklist: eight ways small apps get sued
 
 | Risk | This app | What keeps it that way |
 |---|---|---|
 | No privacy policy | Done for the preview | See item 1 above |
-| Policy leaves out data that is collected | Done for the preview. Release, phase 4 | Before each release, compare the policy with what the app really sends and stores |
-| Uploads kept after a promise to delete | Fixed in the preview. Release, phase 4 | Deleting removes the file itself, not just the entry. A test checks that the file is gone |
-| Storage open to the public | Nothing is stored online yet. Release, phase 4 | Private storage only, links that expire, and a test where a second account and a signed-out visitor both fail to open a photo |
+| Policy leaves out data that is collected | Done for the preview. Release, with accounts | Before each release, compare the policy with what the app really sends and stores |
+| Uploads kept after a promise to delete | Fixed in the preview. Release, with accounts | Deleting removes the file itself, not just the entry. A test checks that the file is gone |
+| Storage open to the public | Nothing is stored online yet. Release, with accounts | Private storage only, links that expire, and a test where a second account and a signed-out visitor both fail to open a photo |
 | Fake testimonials | Done | There are none. Only real, unpaid reviews may be quoted, with permission |
 | Hard to cancel | Not needed | Nothing is sold. See "If the app ever charges" |
 | Free trial with no reminder | Not needed | Same |
-| AI with no response to self-harm | Done for the preview. Release, phase 4 | The app has no chatbot, but people can type to the AI with a food photo. Worrying words bring up 988 and are not sent |
+| AI with no response to self-harm | Done for the preview. Release, with accounts | The app has no chatbot, but people can type to the AI with a food photo. Worrying words bring up 988 and are not sent |
 
 The dollar amounts quoted in videos are mostly the highest possible penalties, and
 some do not apply to an app this small:
@@ -106,7 +106,7 @@ some do not apply to an app this small:
   [Guidelines](https://developer.apple.com/app-store/review/guidelines/)
 - **Age laws for app stores.** Texas has one in force and other states follow in
   2027. Check Apple's current steps for developers just before release.
-- **Social features, phase 5.** Apple requires a filter, a report button, a way to
+- **Social features, later.** Apple requires a filter, a report button, a way to
   block people and public contact details before users can post to each other.
 - **Outside the United States.** Europe and the United Kingdom treat health data
   as sensitive and need more. Release in the United States first, or get advice.
