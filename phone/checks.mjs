@@ -13,13 +13,16 @@ const of = (list, kind) => list.filter((r) => r.kind === kind);
 const sorted = (list) => JSON.stringify(list.map(({ kind, id, data }) => [kind, id, data]).sort(([a, b], [c, d]) => (a + b < c + d ? -1 : 1)));
 
 export const CHECKS = {
-  close: (list) => [['the checked set is saved', of(list, 'active')[0]?.data.exercises[0].sets[0].done === true]],
+  close: (list) => {
+    const set = of(list, 'active')[0]?.data.exercises[0].sets[0];
+    return [['the checked set is saved', set?.done === true], ['with the weight that was typed', set?.weight === 135, set?.weight]];
+  },
   workout: (list) => {
     const [w] = of(list, 'workout');
     const sets = w?.data.exercises.flatMap((x) => x.sets) ?? [];
     return [
       ['the workout is saved with only its checked sets', !!w && !of(list, 'active').length && sets.length === 2 && sets.every((s) => s.done)],
-      ['the numbers are the ones typed', sets.map((s) => s.weight).join() === '135,50'],
+      ['the numbers are the ones typed', sets.map((s) => s.weight).join() === '135,50', sets.map((s) => s.weight).join()],
     ];
   },
   photo: (list) => {

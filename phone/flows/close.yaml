@@ -8,6 +8,8 @@ appId: com.mainlift.workouttracker
     timeout: 30000
 - tapOn: Start Push Day
 - tapOn: Bench Press, set 1, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
 - inputText: "135"
 - tapOn: Bench Press, set 1, done
 - stopApp

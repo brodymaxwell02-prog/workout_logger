@@ -14,6 +14,8 @@ appId: com.mainlift.workouttracker
     direction: DOWN
     centerElement: true
 - tapOn: Triceps Pushdown, set 3, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
 - inputText: "50"
 - waitForAnimationToEnd:
     timeout: 3000
@@ -39,6 +41,8 @@ appId: com.mainlift.workouttracker
     waitToSettleTimeoutMs: 500
 - assertVisible: Enter weight and reps first. Use 0 for no weight.
 - tapOn: Bench Press, set 1, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
 - inputText: "135"
 - tapOn: Done
 - tapOn: Bench Press, set 1, done
