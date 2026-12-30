@@ -10,7 +10,7 @@ import { Screen } from '@/components/Screen';
 import { Confirm, Menu } from '@/components/Sheet';
 import { Text } from '@/components/Text';
 import { plural } from '@/domain/format';
-import { OWN_SPLIT, SPLITS, splitsOf, type Routine } from '@/domain/routines';
+import { missingPresets, OWN_SPLIT, SPLITS, splitsOf, type Routine } from '@/domain/routines';
 import { newId } from '@/domain/workout';
 import { useApp } from '@/state/app';
 
@@ -25,13 +25,14 @@ export default function Routines() {
   const router = useRouter();
   const start = useStart();
   const { routines, settings, library } = useApp();
-  const { set, say, saveRoutine, removeRoutine } = useApp.getState();
+  const { set, say, saveRoutine, removeRoutine, bringBack } = useApp.getState();
   const splits = splitsOf(routines);
   const [picked, setPicked] = useState<string | null>(null);
   const split = [picked, settings.split].find((s) => s && splits.includes(s)) ?? splits[0]!;
   const [menu, setMenu] = useState<Routine | null>(null);
   const [removing, setRemoving] = useState<Routine | null>(null);
   const list = routines.filter((r) => r.split === split);
+  const gone = missingPresets(routines, split);
   const note = SPLITS.find((s) => s.name === split)?.note;
   const follows = settings.split === split;
 
@@ -60,6 +61,13 @@ export default function Routines() {
         ))}
         {list.length ? null : <Text>{split === OWN_SPLIT ? 'Routines you make will be here.' : 'No routines here.'}</Text>}
         <Button title="New routine" onPress={() => router.push({ pathname: '/routine', params: { split } })} />
+        {gone.length ? (
+          <Button
+            title={gone.length === 1 ? `Bring back ${gone[0]!.name}` : `Bring back ${gone.length} ready-made routines`}
+            look="quiet"
+            onPress={async () => { if (await bringBack(gone.map((r) => r.id))) say(gone.length === 1 ? `${gone[0]!.name} is back.` : 'Your routines are back.'); }}
+          />
+        ) : null}
       </View>
       <Menu
         open={!!menu}

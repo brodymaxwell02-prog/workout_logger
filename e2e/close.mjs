@@ -17,7 +17,7 @@ await run('close', async ({ server, phone, ok }) => {
       const again = await ctx.newPage();
       await again.goto(`${server.app}/profile`);
       await title(again, 'Profile');
-      const got = (await again.locator('[aria-pressed=true]').allInnerTexts()).filter((t) => t !== 'lb');
+      const got = (await again.locator('[aria-pressed=true]').allInnerTexts()).filter((t) => !['lb', '2 weeks'].includes(t));
       if (got.join() !== want.join()) lost.push(`${n}.${i} wanted ${want} got ${got}`);
       const notes = await again.evaluate(() => Object.keys(localStorage).filter((k) => k.includes('pending')));
       if (notes.length) lost.push(`${n}.${i} left ${notes.length} notes`);

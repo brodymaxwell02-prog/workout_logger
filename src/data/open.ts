@@ -1,6 +1,7 @@
 import { idbStore } from './idb';
 import { withPending, type Notes, type WhenClosed } from './pending';
 import type { Store } from './store';
+import { tellTabs } from './tabs';
 
 const notes: Notes = {
   keys: () => Object.keys(localStorage),
@@ -27,7 +28,8 @@ const whenClosed: WhenClosed = (id, job) =>
   navigator.locks ? navigator.locks.request(tab(id), { signal: AbortSignal.timeout(1000) }, job) : job();
 
 export const openStore = async (): Promise<Store> => {
-  const store = await idbStore();
+  const saved = await idbStore();
+  const store: Store = { ...saved, write: async (ops) => { await saved.write(ops); tellTabs(); } };
   // Asks the browser not to clear this app's data when the phone runs low on space.
   navigator.storage?.persist?.().catch(() => {});
   try {

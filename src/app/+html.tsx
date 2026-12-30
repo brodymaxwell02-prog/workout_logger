@@ -7,7 +7,7 @@ export default function Html({ children }: PropsWithChildren) {
   // Expo hands over its scripts and styles here. Without them the app never starts.
   const { htmlAttributes, headNodes, bodyAttributes, bodyNodes } = useServerDocumentContext();
   return (
-    <html lang="en" {...htmlAttributes}>
+    <html lang="en" {...htmlAttributes} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -24,7 +24,14 @@ export default function Html({ children }: PropsWithChildren) {
         <style
           dangerouslySetInnerHTML={{
             __html:
-              'html,body{background:#0b0c0d}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}:focus-visible{outline:2px solid #ff6b66!important;outline-offset:2px}',
+              'html,body{background:#0b0c0d}html[data-look=light],html[data-look=light] body{background:#f2f3f0}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}:focus-visible{outline:2px solid #ff6b66!important;outline-offset:2px}',
+          }}
+        />
+        {/* Runs before anything is drawn. The rest of the app loads after it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('workout-logger-look')==='light'){document.documentElement.dataset.look='light';document.documentElement.style.colorScheme='light';document.querySelector('meta[name=theme-color]').content='#f2f3f0'}}catch(e){}",
           }}
         />
         {headNodes}

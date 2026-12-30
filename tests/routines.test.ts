@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LIBRARY, makeLibrary, nameProblem, search } from '@/domain/library';
-import { mergeRoutines, nextRoutine, PRESETS, SPLITS, splitsOf } from '@/domain/routines';
+import { mergeRoutines, missingPresets, nextRoutine, PRESETS, SPLITS, splitsOf } from '@/domain/routines';
 import { DAY, ex, NOON, set, workout } from './make';
 
 describe('routines', () => {
@@ -21,6 +21,11 @@ describe('routines', () => {
     expect(all.some((r) => r.id === pull!.id)).toBe(false);
     expect(all.at(-1)).toBe(mine);
     expect(splitsOf(all)).toEqual([...SPLITS.map((s) => s.name), 'Arnold']);
+  });
+  it('know which ready-made ones were removed', () => {
+    const all = mergeRoutines([{ id: 'ppl-2', removed: true }, { id: 'ul-1', removed: true }, { ...PRESETS[0]!, split: 'Mine' }]);
+    expect(missingPresets(all, 'Push / Pull / Legs').map((r) => r.name)).toEqual(['Pull Day']);
+    expect(missingPresets(all, 'Mine')).toEqual([]);
   });
   it('take turns within the split being followed', () => {
     const did = (i: number, d: number) => workout([], { routine: PRESETS[i]!.id, start: NOON - d * DAY });

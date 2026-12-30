@@ -1,22 +1,51 @@
 import Constants from 'expo-constants';
+import { Link } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
 import { Confirm } from '@/components/Sheet';
 import { Stepper } from '@/components/Field';
+import { useBackup, useNow } from '@/components/hooks';
+import { Icon } from '@/components/Icon';
 import { Card, List, Row, RowButton } from '@/components/List';
 import { Screen } from '@/components/Screen';
 import { Segmented } from '@/components/Segmented';
 import { Stats } from '@/components/Stats';
 import { Text } from '@/components/Text';
 import { PAGES } from '@/content/legal';
-import { pickFile, saveFile } from '@/data/files';
+import { pickFile } from '@/data/files';
 import { useUpdate } from '@/data/web-app';
-import { lifted } from '@/domain/format';
+import { lifted, onDay } from '@/domain/format';
+import { ME } from '@/domain/records';
 import { REST } from '@/domain/settings';
 import { streak, volumeKg } from '@/domain/stats';
 import { clock } from '@/domain/units';
 import { useApp } from '@/state/app';
+import { useColors } from '@/theme/colors';
+
+/** The person's name and photo, which open the screen to change them. */
+const Me = () => {
+  const c = useColors();
+  const name = useApp((s) => s.settings.name);
+  const photo = useApp((s) => s.photos[ME]);
+  return (
+    <Link href="/edit-profile" asChild>
+      <Pressable role="link">
+        {({ pressed }) => (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 64, opacity: pressed ? 0.7 : 1 }}>
+            <Avatar name={name} photo={photo} size={64} />
+            <View style={{ flex: 1 }}>
+              <Text kind="label">{name || (photo ? 'Add your name' : 'Add your name and photo')}</Text>
+              <Text kind="small" color="mute">{name ? 'Change your name or photo' : 'Only you see them'}</Text>
+            </View>
+            <Icon name="right" color={c.mute} />
+          </View>
+        )}
+      </Pressable>
+    </Link>
+  );
+};
 
 const Settings = () => {
   const { look, weekStart, units, restSeconds } = useApp((s) => s.settings);
@@ -43,18 +72,13 @@ const Settings = () => {
 };
 
 const YourData = () => {
-  const { backup, restore, wipe, say } = useApp.getState();
+  const { restore, wipe, say, set } = useApp.getState();
+  const { remind, backedUp } = useApp((s) => s.settings);
+  const save = useBackup();
+  const now = useNow(60_000);
   const [file, setFile] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
 
-  const save = async () => {
-    try {
-      const day = new Date().toLocaleDateString('en-CA');
-      if (await saveFile(`workout-logger-${day}.json`, await backup())) say('Backup file ready.');
-    } catch {
-      say('The backup file could not be made. Try again.');
-    }
-  };
   const replace = async () => {
     const text = file ?? '';
     setFile(null);
@@ -69,7 +93,10 @@ const YourData = () => {
     <View style={{ gap: 12 }}>
       <Text kind="heading" heading>Your data</Text>
       <List>
-        <RowButton title="Save a backup file" note="Everything in the app, in one file" onPress={save} />
+        <RowButton title="Save a backup file" note={backedUp ? `Last saved ${onDay(backedUp, now)}` : 'Everything in the app, in one file'} onPress={save} />
+        <Row title="Remind me">
+          <Segmented label="Remind me to save a backup" value={remind} options={[['14', '2 weeks'], ['30', 'Monthly'], ['off', 'Off']]} onChange={(v) => set({ remind: v })} />
+        </Row>
         <RowButton title="Restore from a backup file" note="Replaces what is in the app now" onPress={() => pickFile().then(setFile, () => say('That file could not be opened.'))} />
       </List>
       <Button title="Delete all my data" look="quiet" onPress={() => setAsking(true)} />
@@ -109,6 +136,7 @@ export default function Profile() {
           <Button title="Update now" look="main" onPress={update.apply} />
         </Card>
       ) : null}
+      <Me />
       {workouts.length ? (
         <Stats
           items={[

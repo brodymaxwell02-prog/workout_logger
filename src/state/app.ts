@@ -6,7 +6,7 @@ import { makeBackup, readBackup } from '@/domain/backup';
 import type { Food, OwnFood } from '@/domain/foods';
 import { makeLibrary, type Library, type OwnExercise } from '@/domain/library';
 import { foodsAt, mealId, type Meals, type SavedMeal, type Slot } from '@/domain/meals';
-import { readData, type Kind } from '@/domain/records';
+import { ME, readData, type Kind } from '@/domain/records';
 import { mergeRoutines, PRESETS, type Routine, type SavedRoutine } from '@/domain/routines';
 import { DEFAULTS, readSettings, type Settings } from '@/domain/settings';
 import type { Workout } from '@/domain/workout';
@@ -23,7 +23,7 @@ type Saved = {
   /** Ready-made routines with the person's changes, plus their own. */
   routines: Routine[];
   own: OwnExercise[];
-  /** The person's own pictures, by exercise. */
+  /** The person's own pictures, by exercise, and the one of the person. */
   photos: Record<string, string>;
   library: Library;
   /** Meals by their id, which is the day and the meal. */
@@ -41,6 +41,8 @@ type App = Saved & {
   /** Reads everything again, in case another tab changed it. */
   refresh(): Promise<void>;
   set(patch: Partial<Settings>): Promise<void>;
+  /** Saves the person's name and photo together. */
+  saveProfile(name: string, photo: string | null): Promise<boolean>;
   say(text: string, action?: Toast['action']): void;
   clearToast(): void;
 
@@ -56,6 +58,8 @@ type App = Saved & {
 
   saveRoutine(routine: Routine): Promise<boolean>;
   removeRoutine(id: string): Promise<boolean>;
+  /** Puts removed ready-made routines back the way they came. */
+  bringBack(ids: string[]): Promise<boolean>;
   saveOwn(exercise: OwnExercise, photo: string | null): Promise<boolean>;
   /** Removes an exercise with its photo and notes. Past workouts keep its name. */
   removeOwn(id: string): Promise<boolean>;
@@ -118,16 +122,40 @@ export const makeApp = () =>
     let pending = 0;
     let failed = false;
     let edits = 0;
+    /** Something may have been saved that is not shown yet. */
+    let stale = false;
+    let reading: Promise<void> | undefined;
     const opened = (): Store => {
       if (!store) throw new Error('Storage is not open');
       return store;
     };
 
-    /** Shows what is saved, unless something changed while it was being read. */
+    /** Shows what is saved, unless something changed while it was being read. Gives back whether it did. */
     const load = async () => {
       const before = edits;
       const saved = await read(opened());
-      if (edits === before && pending === 0) set(saved);
+      const good = edits === before && pending === 0;
+      if (good) set(saved);
+      return good;
+    };
+
+    /** Reads until everything saved is shown. While changes are being saved it waits, and the last one calls it again. */
+    const catchUp = async () => {
+      if (!stale || pending) return;
+      reading ??= (async () => {
+        try {
+          while (stale && !pending) {
+            stale = false;
+            if (!(await load())) stale = true;
+          }
+        } catch {
+          // What is shown stays, and the next change or opening tries again.
+          stale = true;
+        } finally {
+          reading = undefined;
+        }
+      })();
+      await reading;
     };
 
     /** Shows a change and saves it in the same moment, so closing the app right after a tap does not lose it. */
@@ -144,19 +172,21 @@ export const makeApp = () =>
         get().say('That did not save. Try again.');
       }
       // Only once every quick change has finished is it clear what was really saved.
-      if (--pending === 0 && failed) {
+      if (--pending === 0) {
+        if (failed) stale = true;
         failed = false;
-        await load().catch(() => {});
+        await catchUp();
       }
       return ok;
     };
 
-    const showRoutine = (r: SavedRoutine) => {
+    const showRoutines = (changed: SavedRoutine[]) => {
+      const ids = new Set(changed.map((x) => x.id));
       // Ready-made routines that were removed stay removed, because only the ones still shown are passed on.
-      const rest: SavedRoutine[] = get().routines.filter((x) => x.id !== r.id);
+      const rest: SavedRoutine[] = get().routines.filter((x) => !ids.has(x.id));
       const shown = new Set(rest.map((x) => x.id));
-      const gone = PRESETS.filter((x) => !shown.has(x.id) && x.id !== r.id).map((x) => ({ id: x.id, removed: true as const }));
-      return { routines: mergeRoutines([...rest, ...gone, r]) };
+      const gone = PRESETS.filter((x) => !shown.has(x.id) && !ids.has(x.id)).map((x) => ({ id: x.id, removed: true as const }));
+      return { routines: mergeRoutines([...rest, ...gone, ...changed]) };
     };
     const showOwn = (own: OwnExercise[]) => ({ own, library: makeLibrary(own) });
     const without = (photos: Record<string, string>, id: string) => Object.fromEntries(Object.entries(photos).filter(([k]) => k !== id));
@@ -184,11 +214,21 @@ export const makeApp = () =>
         }
       },
       async refresh() {
-        if (get().status === 'ready' && pending === 0) await load().catch(() => {});
+        if (get().status !== 'ready') return;
+        stale = true;
+        await catchUp();
       },
       async set(patch) {
         const settings = readSettings({ ...get().settings, ...patch });
         await commit([put('settings', 'main', settings)], { settings });
+      },
+      saveProfile(name, photo) {
+        const settings = readSettings({ ...get().settings, name });
+        const photos = without(get().photos, ME);
+        return commit([put('settings', 'main', settings), photo ? put('photo', ME, photo) : remove('photo', ME)], {
+          settings,
+          photos: photo ? { ...photos, [ME]: photo } : photos,
+        });
       },
       say: (text, action) => set({ toast: { text, action } }),
       clearToast: () => set({ toast: null }),
@@ -238,12 +278,18 @@ export const makeApp = () =>
       },
       deleteWorkout: (id) => commit([remove('workout', id)], { workouts: get().workouts.filter((w) => w.id !== id) }),
 
-      saveRoutine: (routine) => commit([put('routine', routine.id, routine)], showRoutine(routine)),
+      saveRoutine: (routine) => commit([put('routine', routine.id, routine)], showRoutines([routine])),
       removeRoutine(id) {
         const gone = { id, removed: true as const };
         // A ready-made routine needs a note that it was removed. Any other is simply deleted.
         const preset = PRESETS.some((r) => r.id === id);
-        return commit([preset ? put('routine', id, gone) : remove('routine', id)], showRoutine(gone));
+        return commit([preset ? put('routine', id, gone) : remove('routine', id)], showRoutines([gone]));
+      },
+      async bringBack(ids) {
+        const shown = new Set(get().routines.map((r) => r.id));
+        // Only ones that are gone, so a second tap never undoes a change made in between.
+        const back = PRESETS.filter((r) => ids.includes(r.id) && !shown.has(r.id));
+        return back.length ? commit(back.map((r) => remove('routine', r.id)), showRoutines(back)) : true;
       },
       saveOwn(exercise, photo) {
         const { id } = exercise;
@@ -284,8 +330,11 @@ export const makeApp = () =>
       async restore(text) {
         const file = readBackup(text);
         if (!file.ok) return file.why;
+        // The file is a backup of all this, so there is no need to ask for another one yet.
+        const settings = readSettings({ ...readSettings(file.recs.find((r) => r.kind === 'settings')?.data), backedUp: Date.now(), remindAfter: null });
+        const recs = file.recs.filter((r) => r.kind !== 'settings').map((rec) => ({ put: rec }));
         try {
-          await opened().write([{ clear: true }, ...file.recs.map((rec) => ({ put: rec }))]);
+          await opened().write([{ clear: true }, put('settings', 'main', settings), ...recs]);
         } catch {
           return 'That did not save, so nothing was changed.';
         }

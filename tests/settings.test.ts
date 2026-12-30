@@ -23,6 +23,11 @@ describe('readSettings', () => {
     expect(readSettings({ goals: { protein: 180, carbs: 260, fat: 75 } }).goals).toEqual({ protein: 180, carbs: 260, fat: 75 });
     for (const goals of [{}, 5, { protein: -1, carbs: 1, fat: 1 }, { protein: 1, carbs: 'x', fat: 1 }, { protein: 0, carbs: 0, fat: 0 }, { protein: 1e9, carbs: 1, fat: 1 }]) expect(readSettings({ goals }).goals).toBeNull();
   });
+  it('keeps a name and when a backup was made, if they make sense', () => {
+    expect(readSettings({ name: '  Sam ', backedUp: 5, remindAfter: 6, remind: '30' })).toMatchObject({ name: 'Sam', backedUp: 5, remindAfter: 6, remind: '30' });
+    expect(readSettings({ name: 7, backedUp: 'x', remindAfter: -1, remind: 14 })).toEqual(DEFAULTS);
+    expect(readSettings({ name: 'x'.repeat(99) }).name).toHaveLength(30);
+  });
   it('drops anything it does not know', () => {
     expect(readSettings({ admin: true })).toEqual(DEFAULTS);
   });

@@ -1,6 +1,8 @@
 import { useRouter, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
+import { saveFile } from '@/data/files';
+import { dayKey } from '@/domain/days';
 import { useApp } from '@/state/app';
 
 /** The time, kept up to date while `on`, and right again as soon as the app comes back to the front. */
@@ -28,6 +30,20 @@ export const useStart = () => {
     if (startWorkout(from)) router.push('/workout');
     else say('You already have a workout going.', { title: 'Open it', run: () => router.push('/workout') });
   };
+};
+
+/** Hands the person a backup file, and remembers when. Closing the share sheet does not count as one. */
+export const useBackup = () => async () => {
+  const { backup, say, set } = useApp.getState();
+  try {
+    // Taken first, so anything logged while the file is being saved still counts as new.
+    const now = Date.now();
+    if (!(await saveFile(`workout-logger-${dayKey(now)}.json`, await backup()))) return;
+    await set({ backedUp: now, remindAfter: null });
+    say('Backup file ready.');
+  } catch {
+    say('The backup file could not be made. Try again.');
+  }
 };
 
 const kept = new Map<string, unknown>();

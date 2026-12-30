@@ -54,12 +54,18 @@ export default function MealsTab() {
     void changeMeal(day, slot, () => []);
     say(`${plural(old.length, 'food')} removed from ${slot}.`, { title: 'Undo', run: () => void changeMeal(day, slot, (l) => [...old, ...l]) });
   };
+  const copy = (slot: Slot, before: Food[]) => {
+    const added = again(before);
+    const ids = new Set(added.map((f) => f.id));
+    void changeMeal(day, slot, (l) => [...l, ...added]);
+    say(`${plural(added.length, 'food')} copied to ${slot}.`, { title: 'Undo', run: () => void changeMeal(day, slot, (l) => l.filter((f) => !ids.has(f.id))) });
+  };
   const menuFor = (slot: Slot) => {
     const some = foodsAt(meals, day, slot).length > 0;
     const before = foodsAt(meals, addDays(day, -1), slot);
     return [
       ...(some ? [{ title: 'Save as a meal', onPress: () => setSaving(slot) }] : []),
-      ...(before.length ? [{ title: 'Copy from the day before', onPress: () => void changeMeal(day, slot, (l) => [...l, ...again(before)]) }] : []),
+      ...(before.length ? [{ title: 'Copy from the day before', onPress: () => copy(slot, before) }] : []),
       { title: 'Add a saved meal', onPress: () => add(slot, 'meals') },
       ...(some ? [{ title: 'Remove all foods', quiet: true, onPress: () => clear(slot) }] : []),
     ];

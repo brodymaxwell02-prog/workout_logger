@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { AppState, Image, Pressable, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import { BackupCard } from '@/components/BackupCard';
 import { Button } from '@/components/Button';
 import { useStart } from '@/components/hooks';
 import { InstallCard } from '@/components/InstallCard';
@@ -108,12 +109,15 @@ export default function Home() {
     return () => sub.remove();
   }, []);
   const workouts = useApp((s) => s.workouts);
+  const whole = useApp((s) => s.settings.name);
+  // A long name would push everything down, so only its first word is used.
+  const name = whole.length > 14 ? whole.split(/\s+/)[0]!.slice(0, 14) : whole;
   const { hits } = insights(workouts);
   const record = hits.get(workouts.find((w) => hits.has(w.id))?.id ?? '')?.[0];
   const h = now.getHours();
   return (
     <Screen
-      title={`Good ${h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'}`}
+      title={`Good ${h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'}${name ? `, ${name}` : ''}`}
       before={
         <Text color="mute" style={{ marginBottom: -20 }}>
           {now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
@@ -121,6 +125,7 @@ export default function Home() {
       }>
       <InstallCard />
       <Hero />
+      <BackupCard now={now.getTime()} />
       <Week today={now} />
       {record ? (
         <View style={{ gap: 12 }}>

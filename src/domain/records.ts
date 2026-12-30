@@ -10,6 +10,9 @@ import { LIMITS, SET_TYPES, type Workout, type WExercise, type WSet } from './wo
 export const KINDS = ['settings', 'workout', 'active', 'routine', 'exercise', 'photo', 'meal', 'food', 'savedmeal'] as const;
 export type Kind = (typeof KINDS)[number];
 
+/** The id of the person's own photo. The other photos have the id of their exercise. */
+export const ME = 'me';
+
 /** One saved record. `data` must be plain JSON. */
 export type Rec = { kind: Kind; id: string; updatedAt: number; data: unknown };
 

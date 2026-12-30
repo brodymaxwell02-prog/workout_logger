@@ -9,7 +9,8 @@ import { Button } from '@/components/Button';
 import { RestWatch } from '@/components/Rest';
 import { Text } from '@/components/Text';
 import { Toast } from '@/components/Toast';
-import { startOffline } from '@/data/web-app';
+import { onOtherTab } from '@/data/tabs';
+import { rememberLook, startOffline } from '@/data/web-app';
 import { useApp } from '@/state/app';
 import { useColors } from '@/theme/colors';
 import { FONTS } from '@/theme/fonts';
@@ -49,25 +50,31 @@ export default function RootLayout() {
     void start();
     startOffline();
   }, [start]);
-  // Another tab may have changed something while this one was in the background.
+  // Another tab may change something at any time, also while this one is in the background.
   useEffect(() => {
-    const sub = AppState.addEventListener('change', (state) => state === 'active' && void useApp.getState().refresh());
-    return () => sub.remove();
+    const refresh = () => void useApp.getState().refresh();
+    const sub = AppState.addEventListener('change', (state) => state === 'active' && refresh());
+    const stop = onOtherTab(refresh);
+    return () => {
+      sub.remove();
+      stop();
+    };
   }, []);
   useEffect(() => {
     if (shown) SplashScreen.hideAsync().catch(() => {});
   }, [shown]);
   useEffect(() => {
-    if (Platform.OS !== 'web') return;
-    document.documentElement.style.background = document.body.style.background = c.bg;
+    // Until the settings are read, the page itself already shows the right look.
+    if (Platform.OS !== 'web' || status === 'loading') return;
+    rememberLook(look);
     document.documentElement.style.colorScheme = look;
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', c.bg);
-  }, [c.bg, look]);
+  }, [c.bg, look, status]);
 
   return (
     <SafeAreaProvider>
       <StatusBar style={look === 'dark' ? 'light' : 'dark'} />
-      <View style={{ flex: 1, backgroundColor: c.bg, alignItems: 'center' }}>
+      <View style={{ flex: 1, backgroundColor: shown ? c.bg : 'transparent', alignItems: 'center' }}>
         <View style={{ flex: 1, width: '100%', maxWidth: 560 }}>
           {!shown ? null : status === 'blocked' ? (
             <Blocked />

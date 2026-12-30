@@ -9,11 +9,20 @@ export type Settings = {
   split: string;
   /** Grams a day. Null until the person sets them. */
   goals: Goals | null;
+  /** What Home calls the person. Empty until they set it. */
+  name: string;
+  /** Days between reminders to save a backup. */
+  remind: '14' | '30' | 'off';
+  /** When the last backup was made. */
+  backedUp: number | null;
+  /** The reminder stays away until then. */
+  remindAfter: number | null;
 };
 
+export const NAME_MAX = 30;
 export const REST = { min: 15, max: 600, step: 15 };
 
-export const DEFAULTS: Settings = { units: 'lb', look: 'dark', restSeconds: 90, weekStart: 'monday', split: 'Push / Pull / Legs', goals: null };
+export const DEFAULTS: Settings = { units: 'lb', look: 'dark', restSeconds: 90, weekStart: 'monday', split: 'Push / Pull / Legs', goals: null, name: '', remind: '14', backedUp: null, remindAfter: null };
 
 export const GOAL_MAX = 2000;
 
@@ -25,6 +34,10 @@ const readGoals = (raw: unknown): Goals | null => {
   const good = (v: unknown): v is number => typeof v === 'number' && v >= 0 && v <= GOAL_MAX;
   return good(protein) && good(carbs) && good(fat) && protein + carbs + fat > 0 ? { protein, carbs, fat } : null;
 };
+
+const readTime = (v: unknown): number | null => (typeof v === 'number' && v > 0 && Number.isFinite(v) ? v : null);
+// Counted in whole characters, so an emoji is never cut in half.
+const readName = (v: unknown): string => (typeof v === 'string' ? [...v.trim()].slice(0, NAME_MAX).join('').trim() : '');
 
 /** Turns whatever was saved into usable settings, replacing only the values that are missing or wrong. */
 export const readSettings = (raw: unknown): Settings => {
@@ -40,5 +53,9 @@ export const readSettings = (raw: unknown): Settings => {
     weekStart: oneOf(r.weekStart, ['monday', 'sunday'], DEFAULTS.weekStart),
     split: typeof r.split === 'string' && r.split.trim() && r.split.length <= 60 ? r.split : DEFAULTS.split,
     goals: readGoals(r.goals),
+    name: readName(r.name),
+    remind: oneOf(r.remind, ['14', '30', 'off'], DEFAULTS.remind),
+    backedUp: readTime(r.backedUp),
+    remindAfter: readTime(r.remindAfter),
   };
 };

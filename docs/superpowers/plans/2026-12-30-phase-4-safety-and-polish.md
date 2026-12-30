@@ -31,7 +31,7 @@ stays in `src/data`, with a native twin.
 
 **Produces:** `Settings` gains `remind: '14' | '30' | 'off'`, `backedUp: number | null`, `remindAfter: number | null`; `backupDue(settings, workouts, meals, now): boolean`; `useBackup(): () => Promise<void>` saves the file and notes when.
 
-- [ ] Due only when something was logged since the last backup and the time has passed; `Not now` waits a week; restoring counts as backed up; Profile shows the last date.
+- [x] Due only when something was logged since the last backup and the time has passed; `Not now` waits a week; restoring counts as backed up; Profile shows the last date.
 
 ### Task 2: Name and photo
 
@@ -39,7 +39,7 @@ stays in `src/data`, with a native twin.
 
 **Produces:** `Settings` gains `name: string` (30 characters at most); the photo is the `photo` record `ME`.
 
-- [ ] Shown on Profile, name in the greeting on Home, both can be removed, both travel in a backup.
+- [x] Shown on Profile, name in the greeting on Home, both can be removed, both travel in a backup.
 
 ### Task 3: Leftovers
 
@@ -47,7 +47,7 @@ stays in `src/data`, with a native twin.
 
 **Produces:** `missingPresets(routines, split): Routine[]`; `bringBack(ids: string[]): Promise<boolean>`; `onOtherTab(run): () => void`; `rememberLook(look)`.
 
-- [ ] Each leftover has a browser test that fails first.
+- [x] Each leftover has a browser test that fails first.
 
 ### Task 4: Finish
 

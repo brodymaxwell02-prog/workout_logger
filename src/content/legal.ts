@@ -11,8 +11,8 @@ export const PAGES: Page[] = [
     intro:
       'Everything you enter stays on your phone. There are no accounts, ads, tracking or cookies, and the maker of this app never receives your data. Last updated December 30, 2026.',
     parts: [
-      ['What the app keeps', 'Your workouts, routines, exercises, meals, foods, goals, notes, photos and settings are saved on this device only. If you clear your browser data or remove the app, they are gone unless you saved a backup file.'],
-      ['Photos', 'You can add photos to exercises. The app sees only the ones you choose, shrinks them, and saves them again without the location your phone may have stored in them. They are never sent anywhere.'],
+      ['What the app keeps', 'Your name if you add it, workouts, routines, exercises, meals, foods, goals, notes, photos and settings are saved on this device only. If you clear your browser data or remove the app, they are gone unless you saved a backup file.'],
+      ['Photos', 'You can add photos to exercises and to your profile. The app sees only the ones you choose, shrinks them, and saves them again without the location your phone may have stored in them. They are never sent anywhere.'],
       ['Backup files', 'A backup file is made only when you ask for one. It holds everything you entered, photos included, and is not locked with a password, so keep it somewhere private.'],
       ['The website itself', 'The app comes from GitHub, which may record visits, such as your IP address, under its own privacy policy. It does not see what you enter.'],
       ['Your choices', 'You can save a copy of everything, or delete everything, in Profile. Nobody else has a copy to delete, apart from backup files you saved or shared.'],

@@ -69,6 +69,10 @@ export const mergeRoutines = (saved: SavedRoutine[]): Routine[] => {
   return [...all.values()].filter((r): r is Routine => !('removed' in r)).sort((a, b) => a.order - b.order);
 };
 
+/** The ready-made routines of a split that the person removed. */
+export const missingPresets = (routines: Routine[], split: string): Routine[] =>
+  PRESETS.filter((p) => p.split === split && !routines.some((r) => r.id === p.id));
+
 export const splitsOf = (routines: Routine[]): string[] => [...new Set([...SPLITS.map((s) => s.name), ...routines.map((r) => r.split)])];
 
 /** The routine after the last one done in this split, going round in order. */

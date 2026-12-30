@@ -318,3 +318,55 @@ describe('meals', () => {
     expect(s.now()).toHaveLength(1);
   });
 });
+
+describe('looking after the log', () => {
+  it('brings removed ready-made routines back as they came', async () => {
+    const s = fake();
+    const app = await started(s);
+    await app.getState().saveRoutine({ ...PRESETS[1]!, name: 'Changed' });
+    await app.getState().removeRoutine(PRESETS[1]!.id);
+    expect(app.getState().routines).toHaveLength(14);
+    expect(await app.getState().bringBack([PRESETS[1]!.id])).toBe(true);
+    expect(app.getState().routines[1]).toEqual(PRESETS[1]);
+    expect(s.now()).toHaveLength(0);
+  });
+  it('counts restoring a backup as having one', async () => {
+    const app = await started(fake());
+    const before = Date.now();
+    expect(await app.getState().restore(makeBackup([saved({ look: 'light', backedUp: 5 })], new Date()))).toBeNull();
+    expect(app.getState().settings.look).toBe('light');
+    expect(app.getState().settings.backedUp).toBeGreaterThanOrEqual(before);
+  });
+  it('shows what another tab changed, even when asked in the middle of saving', async () => {
+    const s = fake();
+    const app = await started(s);
+    const mine = app.getState().set({ units: 'kg' });
+    await s.write([{ put: { kind: 'savedmeal', id: 'm', updatedAt: 1, data: { id: 'm', name: 'Theirs', foods: [] } } }]);
+    await Promise.all([app.getState().refresh(), mine]);
+    await app.getState().refresh();
+    expect(app.getState().settings.units).toBe('kg');
+    expect(app.getState().savedMeals.map((m) => m.name)).toEqual(['Theirs']);
+  });
+  it('catches up by itself once saving ends', async () => {
+    const s = fake();
+    const app = await started(s);
+    const theirs = s.write([{ put: { kind: 'savedmeal', id: 'm', updatedAt: 1, data: { id: 'm', name: 'Theirs', foods: [] } } }]);
+    const mine = app.getState().set({ units: 'kg' });
+    // Asked while the change above is still being saved, and never asked again.
+    await app.getState().refresh();
+    await Promise.all([theirs, mine]);
+    expect(app.getState().savedMeals.map((m) => m.name)).toEqual(['Theirs']);
+  });
+  it('tries again after saved things could not be read', async () => {
+    const s = fake();
+    const app = await started(s);
+    await s.write([{ put: { kind: 'savedmeal', id: 'm', updatedAt: 1, data: { id: 'm', name: 'Theirs', foods: [] } } }]);
+    const all = s.all;
+    s.all = async () => Promise.reject(new Error('busy'));
+    await app.getState().refresh();
+    expect(app.getState().savedMeals).toEqual([]);
+    s.all = all;
+    await app.getState().set({ units: 'kg' });
+    expect(app.getState().savedMeals.map((m) => m.name)).toEqual(['Theirs']);
+  });
+});

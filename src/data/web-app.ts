@@ -12,6 +12,18 @@ export const howToInstall = (): string | null => {
     : 'Open your browser menu, then choose Install or Add to Home screen. Open the app from there.';
 };
 
+/** Notes the look where the page can read it before the app has loaded, so it never flashes the wrong one. */
+export const rememberLook = (look: 'dark' | 'light') => {
+  document.documentElement.dataset.look = look;
+  try {
+    // Dark is what an empty phone shows, so there is nothing to keep for it.
+    if (look === 'light') localStorage.setItem('workout-logger-look', look);
+    else localStorage.removeItem('workout-logger-look');
+  } catch {
+    // Without it the page only opens dark for a moment.
+  }
+};
+
 let waiting: ServiceWorker | null = null;
 const listeners = new Set<() => void>();
 const found = (worker: ServiceWorker | null) => {

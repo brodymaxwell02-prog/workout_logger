@@ -41,18 +41,27 @@ export const SetRow = ({ set, mark, name, hold, unit, previous, onEdit, onCheck,
   const x = useRef(new Animated.Value(0)).current;
   const remove = useRef(onRemove);
   remove.current = onRemove;
+  // A mouse also sends a click when it lets go after dragging. That one is not meant as a tap.
+  const dragged = useRef(false);
+  const dropped = () => void setTimeout(() => (dragged.current = false), 50);
+  const tap = (run: () => void) => () => void (dragged.current || run());
   const pan = useMemo(
     () =>
       PanResponder.create({
         // Only a clearly sideways move to the left, so scrolling and tapping still work.
         onMoveShouldSetPanResponderCapture: (_, g) => g.dx < -12 && Math.abs(g.dx) > Math.abs(g.dy) * 1.8,
         onPanResponderTerminationRequest: () => false,
+        onPanResponderGrant: () => void (dragged.current = true),
         onPanResponderMove: (_, g) => x.setValue(Math.min(0, g.dx)),
         onPanResponderRelease: (_, g) => {
+          dropped();
           if (g.dx < -FAR) remove.current();
           else Animated.timing(x, { toValue: 0, duration: 140, useNativeDriver: false }).start();
         },
-        onPanResponderTerminate: () => x.setValue(0),
+        onPanResponderTerminate: () => {
+          dropped();
+          x.setValue(0);
+        },
       }),
     [x],
   );
@@ -68,7 +77,7 @@ export const SetRow = ({ set, mark, name, hold, unit, previous, onEdit, onCheck,
         {...pan.panHandlers}
         // `pan-y` leaves scrolling to the browser and sideways moves to this row.
         style={[{ transform: [{ translateX: x }], flexDirection: 'row', alignItems: 'center', gap: COL.gap, paddingVertical: 3, backgroundColor: done ? c.done : c.card, borderRadius: 10 }, { touchAction: 'pan-y' } as object]}>
-        <Pressable role="button" aria-label={`${label}, options`} onPress={onMenu} style={{ width: COL.set, height: 46, alignItems: 'center', justifyContent: 'center' }}>
+        <Pressable role="button" aria-label={`${label}, options`} onPress={tap(onMenu)} style={{ width: COL.set, height: 46, alignItems: 'center', justifyContent: 'center' }}>
           <Text kind="strong" color={set.type === 'normal' ? 'ink' : 'accentText'}>{mark}</Text>
         </Pressable>
         <Text kind="small" color="mute" style={{ flex: 1, fontSize: 13, lineHeight: 17 }}>{previous ? setText(previous, unit, hold) : '-'}</Text>
@@ -83,7 +92,9 @@ export const SetRow = ({ set, mark, name, hold, unit, previous, onEdit, onCheck,
             role="checkbox"
             aria-label={`${label}, done`}
             aria-checked={set.done}
-            onPress={onCheck}
+            onPress={tap(onCheck)}
+            // Browsers only press buttons with the space bar, and this is a checkbox.
+            {...({ onKeyDown: (e: KeyboardEvent) => { if (e.key === ' ') { e.preventDefault(); onCheck(); } } } as object)}
             style={{ width: COL.check, height: 46, alignItems: 'center', justifyContent: 'center' }}>
             <View style={{ width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: set.done ? c.accent : c.raised }}>
               <Icon name="check" color={set.done ? c.onAccent : c.mute} size={21} />
