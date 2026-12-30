@@ -30,8 +30,9 @@ const Blocked = () => {
     <View role="main" style={{ flex: 1, justifyContent: 'center', padding: 24, gap: 16 }}>
       <Text kind="title" heading>The app cannot save on this device</Text>
       <Text>
-        Private browsing or a full phone can cause this. Open the app in a normal tab or from your home screen, or free
-        up some space.
+        {Platform.OS === 'web'
+          ? 'Private browsing or a full phone can cause this. Open the app in a normal tab or from your home screen, or free up some space.'
+          : 'This can happen when the phone is full. Free up some space, then try again.'}
       </Text>
       <Button title="Try again" look="main" onPress={() => start()} />
     </View>

@@ -1,0 +1,78 @@
+appId: com.mainlift.workouttracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+- tapOn: Start Push Day
+- assertVisible: Finish
+
+# The box near the bottom stays in view above the number keys, and its row can still be tapped.
+- scrollUntilVisible:
+    element: Triceps Pushdown, set 3, done
+    direction: DOWN
+- tapOn: Triceps Pushdown, set 3, weight in lb
+- inputText: "50"
+- waitForAnimationToEnd
+- takeScreenshot: typing
+- tapOn: Triceps Pushdown, set 3, done
+- assertVisible: Skip rest
+- assertVisible: Done
+- tapOn: Done
+- waitForAnimationToEnd
+- assertNotVisible: Done
+- takeScreenshot: resting
+- tapOn: Skip rest
+- assertNotVisible: Skip rest
+
+# A set without a weight cannot be checked.
+- scrollUntilVisible:
+    element: Bench Press, set 1, done
+    direction: UP
+- tapOn: Bench Press, set 1, done
+- assertVisible: Enter weight and reps first. Use 0 for no weight.
+- tapOn: Bench Press, set 1, weight in lb
+- inputText: "135"
+- tapOn: Done
+- tapOn: Bench Press, set 1, done
+- assertVisible: Skip rest
+
+# Set type, then a set swiped away.
+- tapOn: Bench Press, set 2, options
+- waitForAnimationToEnd
+- takeScreenshot: options
+- tapOn: Drop set
+- assertVisible: Bench Press, set D, options
+- swipe:
+    from: Bench Press, set D, options
+    direction: LEFT
+- assertVisible: Set removed.
+- takeScreenshot: swiped
+
+# Adding an exercise from the library.
+- scrollUntilVisible:
+    element: Add exercises
+    direction: DOWN
+- tapOn: Add exercises
+- tapOn: Search exercises
+- inputText: plank
+- waitForAnimationToEnd
+- takeScreenshot: library
+- tapOn:
+    text: Plank.*
+    index: 0
+- tapOn: Add 1 exercise
+- waitForAnimationToEnd
+- takeScreenshot: added
+
+- tapOn: Finish
+- waitForAnimationToEnd
+- takeScreenshot: finish
+- tapOn: Finish workout
+- assertVisible: Workout saved.
+- waitForAnimationToEnd
+- takeScreenshot: summary
+- scrollUntilVisible:
+    element: Repeat this workout
+    direction: DOWN

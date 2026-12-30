@@ -49,11 +49,16 @@
         "expo-image-picker",
         {
           "photosPermission": "Lets you add your own photos to exercises and your profile. They stay on this phone.",
-          "cameraPermission": false,
+          "cameraPermission": "Lets you take photos of machines and exercises. They stay on this phone.",
           "microphonePermission": false
         }
       ],
-      "expo-sharing"
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ]
     ]
   }
 }

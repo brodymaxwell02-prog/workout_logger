@@ -1,0 +1,19 @@
+appId: com.mainlift.workouttracker
+---
+# Menus that open another panel. iPhones can refuse to open one while the last is still closing.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+- tapOn: Routines
+- tapOn: Options for Push Day
+- tapOn: Remove routine
+- waitForAnimationToEnd
+- takeScreenshot: remove
+- assertVisible: Keep it
+- tapOn: Remove routine and keep past workouts
+- assertVisible: Routine removed.
+- assertVisible: Bring back Push Day
+- tapOn: Bring back Push Day
+- assertVisible: Start Push Day

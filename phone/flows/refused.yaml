@@ -1,0 +1,23 @@
+appId: com.mainlift.workouttracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+- tapOn: Start Push Day
+- tapOn: Bench Press, set 1, weight in lb
+- inputText: "100"
+- tapOn: Bench Press, set 1, done
+- tapOn: Don.t Allow
+- assertVisible: Skip rest
+- tapOn: Bench Press, set 2, done
+- assertVisible: Skip rest
+- assertNotVisible: Allow
+- tapOn: Keep it going and look around
+- tapOn: Profile
+- scrollUntilVisible:
+    element: Rest alerts.*
+    direction: DOWN
+- assertVisible: .*Off. Turn on Notifications in iPhone Settings.*
+- takeScreenshot: refused

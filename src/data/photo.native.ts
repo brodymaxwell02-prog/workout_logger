@@ -1,10 +1,24 @@
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
-import { launchImageLibraryAsync } from 'expo-image-picker';
+import { launchCameraAsync, launchImageLibraryAsync, requestCameraPermissionsAsync } from 'expo-image-picker';
+import { PhotoProblem } from './photo-problem';
 
 const MAX = 720;
 
-export const pickPhoto = async (): Promise<string | null> => {
-  const picked = await launchImageLibraryAsync({ mediaTypes: ['images'], exif: false });
+/** The app has to offer the camera itself. In a browser, the browser does. */
+export const OFFERS_CAMERA = true;
+
+const take = async () => {
+  if (!(await requestCameraPermissionsAsync()).granted) throw new PhotoProblem('To take photos, allow the camera for MainLift in iPhone Settings.');
+  try {
+    return await launchCameraAsync({ mediaTypes: ['images'], exif: false });
+  } catch {
+    throw new PhotoProblem('The camera could not be opened. You can choose a photo instead.');
+  }
+};
+
+/** Takes or chooses a photo, and shrinks it. Saving it again leaves out what the phone hid in it, such as the location. */
+export const pickPhoto = async (from: 'camera' | 'library'): Promise<string | null> => {
+  const picked = from === 'camera' ? await take() : await launchImageLibraryAsync({ mediaTypes: ['images'], exif: false });
   const asset = picked.assets?.[0];
   if (!asset) return null;
   const scale = Math.min(1, MAX / Math.max(asset.width, asset.height));

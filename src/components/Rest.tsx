@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
-import { Pressable, Vibration, View } from 'react-native';
+import { AppState, Pressable, Vibration, View } from 'react-native';
+import { clearRestAlert, setRestAlert } from '@/data/alerts';
 import { addRest } from '@/domain/active';
 import { clock } from '@/domain/units';
 import { useApp } from '@/state/app';
@@ -12,15 +13,27 @@ import { Text } from './Text';
 /** Says when the rest is over, on whatever screen is open. */
 export const RestWatch = () => {
   const end = useApp((s) => s.active?.rest?.end);
+  const ready = useApp((s) => s.status === 'ready');
+  useEffect(() => {
+    // Until everything is read, it is not known whether a rest is going.
+    if (ready) void setRestAlert(end ?? null);
+  }, [end, ready]);
+  useEffect(() => {
+    clearRestAlert();
+    const sub = AppState.addEventListener('change', (state) => state === 'active' && clearRestAlert());
+    return () => sub.remove();
+  }, []);
   useEffect(() => {
     if (!end) return;
     const timer = setTimeout(() => {
       const { change, say } = useApp.getState();
       void change((w) => (w.rest?.end === end ? { ...w, rest: null } : w));
       // Coming back much later, there is nothing to announce.
-      if (Date.now() - end > 60_000) return;
+      const late = Date.now() - end;
+      if (late > 60_000) return;
       say('Rest is over. Next set.');
-      Vibration.vibrate(400);
+      // The alert already did, when the app was closed at the time.
+      if (late < 1500) Vibration.vibrate(400);
     }, Math.max(0, end - Date.now()));
     return () => clearTimeout(timer);
   }, [end]);

@@ -1,0 +1,67 @@
+appId: com.mainlift.workouttracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+# The shortest rest, 15 seconds: five taps on "less".
+- tapOn: Profile
+- scrollUntilVisible:
+    element: Rest timer, less
+    direction: DOWN
+- repeat:
+    times: 5
+    commands:
+      - tapOn: Rest timer, less
+- assertVisible: "0:15"
+- assertVisible: Rest alerts.*
+- takeScreenshot: before
+- tapOn: Home
+- tapOn: Start Push Day
+- tapOn: Bench Press, set 1, weight in lb
+- inputText: "100"
+- tapOn: Bench Press, set 1, done
+- assertVisible: Allow
+- takeScreenshot: question
+- tapOn: Allow
+- pressKey: Home
+# The alert comes with the app out of sight.
+- extendedWaitUntil:
+    visible: .*Rest is over.*
+    timeout: 25000
+- takeScreenshot: alert
+- launchApp:
+    stopApp: false
+- waitForAnimationToEnd
+- assertNotVisible: Skip rest
+
+# With the app open it says so itself.
+- tapOn: Bench Press, set 2, done
+- extendedWaitUntil:
+    visible: Rest is over. Next set.
+    timeout: 25000
+- takeScreenshot: open
+
+# A skipped rest stays quiet.
+- tapOn: Bench Press, set 3, done
+- tapOn: Skip rest
+- pressKey: Home
+- runFlow:
+    when:
+      true: true
+    commands:
+      - extendedWaitUntil:
+          visible: Never shown
+          timeout: 20000
+          optional: true
+- assertNotVisible: .*Rest is over.*
+- takeScreenshot: quiet
+- launchApp:
+    stopApp: false
+- tapOn: Keep it going and look around
+- tapOn: Profile
+- scrollUntilVisible:
+    element: Rest alerts.*
+    direction: DOWN
+- takeScreenshot: after

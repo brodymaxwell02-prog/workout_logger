@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Image, View } from 'react-native';
-import { pickPhoto } from '@/data/photo';
 import { EQUIPMENT, MUSCLES, nameProblem, type OwnExercise } from '@/domain/library';
 import { LIMITS, newId } from '@/domain/workout';
 import { useApp } from '@/state/app';
@@ -8,6 +7,7 @@ import { Button } from './Button';
 import { Chips, Field } from './Field';
 import { useDraft } from './hooks';
 import { Text } from './Text';
+import { usePhoto } from './usePhoto';
 
 /** Makes or changes one of the person's own exercises. */
 export const OwnForm = ({ id, inside, onDone }: { id: string | null; inside?: boolean; onDone(id: string): void }) => {
@@ -26,14 +26,10 @@ export const OwnForm = ({ id, inside, onDone }: { id: string | null; inside?: bo
   const [saving, setSaving] = useState(false);
   const set = (patch: Partial<OwnExercise>) => setDraft((d) => ({ ...d, x: { ...d.x, ...patch } }));
 
-  const choose = async () => {
-    try {
-      const picked = await pickPhoto();
-      if (picked) setDraft((d) => ({ ...d, photo: picked }));
-    } catch {
-      setProblem('That photo could not be opened. Try another one.');
-    }
-  };
+  const { pick, menu } = usePhoto((picked) => {
+    setDraft((d) => ({ ...d, photo: picked }));
+    setProblem(null);
+  }, setProblem);
   const save = async () => {
     const wrong = nameProblem(library, x.name, id);
     if (wrong) return setProblem(wrong);
@@ -62,7 +58,8 @@ export const OwnForm = ({ id, inside, onDone }: { id: string | null; inside?: bo
       <View style={{ gap: 8 }}>
         <Text kind="small" color="mute">Photo of the machine</Text>
         {photo ? <Image source={{ uri: photo }} aria-label="Your photo" resizeMode="cover" style={{ width: '100%', height: 200, borderRadius: 18 }} /> : null}
-        <Button title={photo ? 'Change photo' : 'Add a photo'} onPress={choose} />
+        <Button title={photo ? 'Change photo' : 'Add a photo'} onPress={pick} />
+        {menu}
         {photo ? <Button title="Remove photo" look="quiet" onPress={() => setDraft((d) => ({ ...d, photo: null }))} /> : null}
         <Text kind="small" color="mute">Photos stay on this phone. Keep other people at the gym out of them.</Text>
       </View>

@@ -8,7 +8,7 @@ import { Card, List, RowButton } from '@/components/List';
 import { Screen, useBack } from '@/components/Screen';
 import { Confirm } from '@/components/Sheet';
 import { Text } from '@/components/Text';
-import { pickPhoto } from '@/data/photo';
+import { usePhoto } from '@/components/usePhoto';
 import { insights } from '@/domain/bests';
 import { BEST, bestText, dayText, onDay, setText } from '@/domain/format';
 import { useApp } from '@/state/app';
@@ -44,6 +44,7 @@ export default function ExerciseInfo() {
       here = false;
     };
   }, [id]);
+  const { pick, menu } = usePhoto((photo) => void setPhoto(id, photo).then((ok) => ok && say('Photo saved.')), say);
 
   if (!x.name)
     return (
@@ -52,15 +53,6 @@ export default function ExerciseInfo() {
         <Button title="Open the library" onPress={() => router.replace('/exercises')} />
       </Screen>
     );
-
-  const choose = async () => {
-    try {
-      const photo = await pickPhoto();
-      if (photo && (await setPhoto(id, photo))) say('Photo saved.');
-    } catch {
-      say('That photo could not be opened. Try another one.');
-    }
-  };
 
   return (
     <Screen title={x.name} back="/exercises">
@@ -73,7 +65,8 @@ export default function ExerciseInfo() {
       {known ? (
         <View style={{ gap: 8 }}>
           {mine ? <Button title="Edit exercise" onPress={() => router.push({ pathname: '/own-exercise', params: { id } })} /> : null}
-          {mine ? null : <Button title={photos[id] ? 'Change your photo' : 'Use your own photo'} onPress={choose} />}
+          {mine ? null : <Button title={photos[id] ? 'Change your photo' : 'Use your own photo'} onPress={pick} />}
+          {menu}
           {photos[id] && !mine ? <Button title="Remove your photo" look="quiet" onPress={() => void setPhoto(id, null)} /> : null}
         </View>
       ) : (

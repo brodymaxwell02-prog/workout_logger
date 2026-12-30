@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { Link } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { AppState, Platform, Pressable, View } from 'react-native';
 import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
 import { Confirm } from '@/components/Sheet';
@@ -13,8 +13,10 @@ import { Screen } from '@/components/Screen';
 import { Segmented } from '@/components/Segmented';
 import { Stats } from '@/components/Stats';
 import { Text } from '@/components/Text';
-import { PAGES } from '@/content/legal';
+import { pages } from '@/content/legal';
+import { alertState, askForAlerts, openAlertSettings } from '@/data/alerts';
 import { pickFile } from '@/data/files';
+import type { AlertState } from '@/data/rest-alerts';
 import { useUpdate } from '@/data/web-app';
 import { lifted, onDay } from '@/domain/format';
 import { ME } from '@/domain/records';
@@ -47,9 +49,23 @@ const Me = () => {
   );
 };
 
+/** Whether the phone may say that rest is over. Checked again on coming back, because it can be changed in the phone's settings. */
+const useAlerts = () => {
+  const [state, setState] = useState<AlertState>('none');
+  useEffect(() => {
+    const look = () => void alertState().then(setState, () => {});
+    look();
+    const sub = AppState.addEventListener('change', (s) => s === 'active' && look());
+    return () => sub.remove();
+  }, []);
+  const ask = () => void askForAlerts().then(alertState).then(setState, () => {});
+  return { state, ask };
+};
+
 const Settings = () => {
   const { look, weekStart, units, restSeconds } = useApp((s) => s.settings);
   const set = useApp((s) => s.set);
+  const alerts = useAlerts();
   return (
     <View style={{ gap: 12 }}>
       <Text kind="heading" heading>Settings</Text>
@@ -60,6 +76,9 @@ const Settings = () => {
         <Row title="Rest timer" note="Starts when you check a set">
           <Stepper label="Rest timer" value={restSeconds} shown={clock(restSeconds)} {...REST} onChange={(v) => set({ restSeconds: v })} />
         </Row>
+        {alerts.state === 'on' ? <RowButton title="Rest alerts" note="On, also when the phone is locked" onPress={openAlertSettings} /> : null}
+        {alerts.state === 'off' ? <RowButton title="Rest alerts" note="Off. Turn on Notifications in iPhone Settings" onPress={openAlertSettings} /> : null}
+        {alerts.state === 'ask' ? <RowButton title="Rest alerts" note="Turn on to hear when rest is over" onPress={alerts.ask} /> : null}
         <Row title="Look">
           <Segmented label="Look" value={look} options={[['dark', 'Dark'], ['light', 'Light']]} onChange={(v) => set({ look: v })} />
         </Row>
@@ -151,7 +170,7 @@ export default function Profile() {
       <View style={{ gap: 12 }}>
         <Text kind="heading" heading>Privacy and legal</Text>
         <List>
-          {PAGES.map((p) => (
+          {pages(Platform.OS !== 'web').map((p) => (
             <RowButton key={p.slug} title={p.title} href={{ pathname: '/legal/[page]', params: { page: p.slug } }} />
           ))}
         </List>

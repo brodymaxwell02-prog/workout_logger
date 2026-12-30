@@ -1,0 +1,23 @@
+appId: com.mainlift.workouttracker
+---
+# The phone closes the app right after a set is checked.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+- tapOn: Start Push Day
+- tapOn: Bench Press, set 1, weight in lb
+- inputText: "135"
+- tapOn: Bench Press, set 1, done
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: Push Day.*Rest 1:.*
+    timeout: 30000
+- takeScreenshot: back
+- tapOn: Push Day.*Rest 1:.*
+- assertVisible: Skip rest
+- waitForAnimationToEnd
+- takeScreenshot: kept

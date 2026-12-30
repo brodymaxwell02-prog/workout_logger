@@ -1,5 +1,8 @@
 const MAX = 720;
 
+/** The browser itself offers the camera and the library. */
+export const OFFERS_CAMERA = false;
+
 /** Shrinks a picture and saves it again. Saving it again leaves out everything the phone hid in it, such as the location. */
 const shrink = async (file: File): Promise<string> => {
   const url = URL.createObjectURL(file);
@@ -21,7 +24,7 @@ const shrink = async (file: File): Promise<string> => {
 };
 
 /** Takes or chooses a photo. Gives back null if none was chosen, and fails if it cannot be read. */
-export const pickPhoto = (): Promise<string | null> =>
+export const pickPhoto = (_from: 'camera' | 'library'): Promise<string | null> =>
   new Promise((resolve, reject) => {
     const input = document.createElement('input');
     input.type = 'file';

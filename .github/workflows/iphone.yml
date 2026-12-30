@@ -55,6 +55,15 @@ jobs:
           rm -rf build/MainLift.app/main.jsbundle build/MainLift.app/assets
           npx expo export:embed --platform ios --dev false --minify true --bytecode --entry-file "$entry" \
             --bundle-output build/MainLift.app/main.jsbundle --assets-dest build/MainLift.app
+      - name: Look inside the app
+        run: |
+          plist=build/MainLift.app/Info.plist
+          /usr/libexec/PlistBuddy -c Print "$plist" | grep -E "Usage|BackgroundModes|MinimumOS|BundleIdentifier" || true
+          ! /usr/libexec/PlistBuddy -c "Print :NSMicrophoneUsageDescription" "$plist" 2>/dev/null
+          ! /usr/libexec/PlistBuddy -c "Print :UIBackgroundModes" "$plist" 2>/dev/null
+      - name: No push notifications
+        if: steps.kept.outputs.cache-hit != 'true'
+        run: '! grep -r aps-environment ios/MainLift'
       - run: ls build/MainLift.app && du -sh build/MainLift.app && tar -czf app.tgz -C build MainLift.app
       - uses: actions/upload-artifact@v4
         with:
@@ -69,7 +78,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { device: iPhone 17, flows: start }
+          - { device: iPhone 17, flows: start workout close menus rest refused }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

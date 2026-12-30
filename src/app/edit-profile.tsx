@@ -7,7 +7,7 @@ import { useDraft } from '@/components/hooks';
 import { Screen, useBack } from '@/components/Screen';
 import { Confirm } from '@/components/Sheet';
 import { Text } from '@/components/Text';
-import { pickPhoto } from '@/data/photo';
+import { usePhoto } from '@/components/usePhoto';
 import { ME } from '@/domain/records';
 import { NAME_MAX } from '@/domain/settings';
 import { useApp } from '@/state/app';
@@ -19,16 +19,10 @@ export default function EditProfile() {
   const [problem, setProblem] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
 
-  const choose = async () => {
-    try {
-      const photo = await pickPhoto();
-      if (!photo) return;
-      setDraft((d) => ({ ...d, photo }));
-      setProblem(null);
-    } catch {
-      setProblem('That photo could not be opened. Try another one.');
-    }
-  };
+  const { pick, menu } = usePhoto((photo) => {
+    setDraft((d) => ({ ...d, photo }));
+    setProblem(null);
+  }, setProblem);
   const save = async () => {
     if (!(await saveProfile(draft.name, draft.photo))) return setProblem('That did not save. Try again.');
     close();
@@ -49,7 +43,8 @@ export default function EditProfile() {
         <Avatar name={draft.name} photo={draft.photo} size={128} />
       </View>
       <View style={{ gap: 4 }}>
-        <Button title={draft.photo ? 'Change photo' : 'Add a photo'} onPress={choose} />
+        <Button title={draft.photo ? 'Change photo' : 'Add a photo'} onPress={pick} />
+        {menu}
         {draft.photo ? <Button title="Remove photo" look="quiet" onPress={() => setDraft((d) => ({ ...d, photo: null }))} /> : null}
       </View>
       <Field label="Name" value={draft.name} maxLength={NAME_MAX} autoComplete="given-name" onChangeText={(name) => setDraft((d) => ({ ...d, name }))} />

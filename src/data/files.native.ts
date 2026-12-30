@@ -1,18 +1,18 @@
 import { getDocumentAsync } from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
-import { shareAsync } from 'expo-sharing';
+import { Share } from 'react-native';
 
 export const saveFile = async (name: string, text: string): Promise<boolean> => {
   const file = new File(Paths.cache, name);
   file.create({ overwrite: true });
   file.write(text);
   try {
-    await shareAsync(file.uri, { mimeType: 'application/json', UTI: 'public.json' });
+    const { action } = await Share.share({ url: file.uri });
+    return action !== Share.dismissedAction;
   } finally {
     // The copy holds everything the person logged, so it does not stay behind.
     file.delete();
   }
-  return true;
 };
 
 export const pickFile = async (): Promise<string | null> => {
