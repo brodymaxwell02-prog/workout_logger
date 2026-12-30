@@ -6,12 +6,15 @@ on:
     branches: [claude/eloquent-hopper-dwzlg6]
     paths: [src/**, modules/**, assets/**, phone/**, app.json, package*.json, .github/workflows/iphone.yml]
   workflow_dispatch:
+    inputs:
+      flows:
+        description: Only these tests, on an iPhone 17
 
 permissions:
   contents: read
 
 concurrency:
-  group: iphone-${{ github.ref }}
+  group: iphone-${{ github.ref }}${{ inputs.flows && '-some' }}
   # Free Macs can take a while to get, so a build that waits for one keeps its place.
   cancel-in-progress: false
 
@@ -80,11 +83,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { device: iPhone 17, flows: start typing typing:again workout close menus meals settings }
-          - { device: iPhone 17, flows: rest refused photo routines backup progress erase }
-          - { device: iPhone SE (3rd generation), flows: 'backup screens screens:dark screens:large' }
-          - { device: iPhone 17 Pro Max, flows: 'done backup screens screens:dark' }
+        include: >-
+          ${{ inputs.flows && fromJSON(format('[{{"device":"iPhone 17","flows":{0}}}]', toJSON(inputs.flows))) || fromJSON('[
+          {"device":"iPhone 17","flows":"start typing typing:again workout close menus meals settings"},
+          {"device":"iPhone 17","flows":"quick rest refused photo routines backup progress erase"},
+          {"device":"iPhone SE (3rd generation)","flows":"backup screens screens:dark screens:large"},
+          {"device":"iPhone 17 Pro Max","flows":"done backup screens screens:dark"}
+          ]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -101,8 +106,9 @@ jobs:
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
           "$HOME/.maestro/bin/maestro" --version
-      - run: node phone/run.mjs ${{ matrix.flows }}
+      - run: node phone/run.mjs $FLOWS
         env:
+          FLOWS: ${{ matrix.flows }}
           DEVICE: ${{ matrix.device }}
           MAESTRO_CLI_NO_ANALYTICS: 1
           # Free Macs can be slow, and the tool gives up after two minutes otherwise.

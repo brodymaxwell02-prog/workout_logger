@@ -11,6 +11,8 @@ export const records = (data) => {
 };
 const of = (list, kind) => list.filter((r) => r.kind === kind);
 const sorted = (list) => JSON.stringify(list.map(({ kind, id, data }) => [kind, id, data]).sort(([a, b], [c, d]) => (a + b < c + d ? -1 : 1)));
+/** The numbers in the first two exercises of the workout that is going on. */
+const firstTwo = (list) => of(list, 'active')[0]?.data.exercises.slice(0, 2).flatMap((x) => x.sets.map((s) => `${s.weight}x${s.reps}`)).join();
 
 export const CHECKS = {
   close: (list) => {
@@ -21,8 +23,12 @@ export const CHECKS = {
     const set = of(list, 'active')[0]?.data.exercises[0].sets[0];
     return [['the set is saved with the weight that was typed', set?.done === true && set.weight === 100, set?.weight]];
   },
+  quick: (list) => {
+    const typed = firstTwo(list);
+    return [['every digit typed fast is saved', typed === '111x22,333x44,555x66,777x88,999x11,222x33', typed]];
+  },
   typing: (list) => {
-    const typed = of(list, 'active')[0]?.data.exercises.slice(0, 2).flatMap((x) => x.sets.map((s) => `${s.weight}x${s.reps}`)).join();
+    const typed = firstTwo(list);
     return [['every digit is saved, and a new number replaces the old one', typed === '79x8,234.5x25,345.5x36,456.5x47,567.5x58,678.5x69', typed]];
   },
   workout: (list) => {

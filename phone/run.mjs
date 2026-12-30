@@ -109,7 +109,7 @@ const setLook = (look) => {
 /** When the app was started and ended, and by whom, according to the phone. */
 const lives = (from) => {
   const text = spawnSync('xcrun', ['simctl', 'spawn', id, 'log', 'show', '--style', 'compact', '--start', from.toISOString().slice(0, 19).replace('T', ' ') + '+0000', '--predicate', `(process == "runningboardd" OR process == "SpringBoard") AND eventMessage CONTAINS "${APP_ID}" AND (eventMessage CONTAINS[c] "terminat" OR eventMessage CONTAINS[c] "exited" OR eventMessage CONTAINS[c] "launch request")`], { encoding: 'utf8', timeout: 120_000, maxBuffer: 1e8 }).stdout ?? '';
-  return [...new Set(text.split('\n').slice(1).map((l) => l.slice(0, 330)))].slice(0, 40).join('\n');
+  return [...new Set(text.split('\n').slice(1).map((l) => l.slice(0, 330)))].slice(-40).join('\n');
 };
 
 /** A question of the phone that nobody answered stays on the screen, even when the app is gone. */
@@ -177,6 +177,8 @@ const attempt = async (name, last) => {
     // The tool takes a picture when a step fails. That can differ from what is there a moment later.
     for (const f of files(shots, '.png').filter((f) => basename(f).startsWith('screenshot-')).slice(-1)) await show(f, `${name.replace(':', '-')}-then`);
     for (const f of files(shots, '.json').filter((f) => basename(f).startsWith('commands'))) await say(`Times: ${times(readFileSync(f, 'utf8'))}`);
+    // Where it tapped, to tell a tap that missed from one the app did not answer.
+    for (const f of files(shots, 'maestro.log')) await say(`Taps:\n${readFileSync(f, 'utf8').split('\n').filter((x) => /tapp?(ing|ed)? .*\d+\s*,\s*\d+/i.test(x)).slice(-10).map((x) => x.slice(0, 250)).join('\n')}`);
     await say(`Busiest programs:\n${spawnSync('ps', ['-Aro', '%cpu,comm'], { encoding: 'utf8' }).stdout.split('\n').slice(0, 9).join('\n')}`);
   }
   if (!ok || flow === 'rest') await say(`Starts and ends of the app:\n${lives(new Date(start))}`);

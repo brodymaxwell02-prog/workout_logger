@@ -32,10 +32,12 @@ appId: com.mainlift.workouttracker
 - tapOn: Bench Press, set 1, weight in lb
 - waitForAnimationToEnd:
     timeout: 3000
-# The first digit is a tap on its key, because iPhones can drop the first one the tool sends.
+# Taps on the keys, because iPhones can drop digits that the tool sends.
 - tapOn:
     point: 17%,70%
-- inputText: "00"
+- tapOn:
+    point: 50%,88%
+    repeat: 2
 - tapOn: Done
 - tapOn: Bench Press, set 1, done
 - extendedWaitUntil:
@@ -66,17 +68,17 @@ appId: com.mainlift.workouttracker
 - takeScreenshot: list
 - assertVisible: .*Rest is over.*
 # Tapping the alert goes back to the workout, the way a person would.
-- tapOn: .*Rest is over.*
-- waitForAnimationToEnd:
-    timeout: 5000
-# With other notifications under it, the first tap only spreads them out.
-- runFlow:
-    when:
-      visible: .*Rest is over.*
+# With other notifications under it, the first tap only spreads them out, and one that comes while they still move does nothing.
+- repeat:
+    times: 5
+    while:
+      notVisible: Bench Press, set 2, done
     commands:
       - tapOn:
-          text: .*Rest is over.*
+          text: Rest is over
           optional: true
+      - waitForAnimationToEnd:
+          timeout: 5000
 - extendedWaitUntil:
     visible: Bench Press, set 2, done
     timeout: 90000

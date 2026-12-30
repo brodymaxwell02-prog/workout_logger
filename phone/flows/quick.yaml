@@ -1,0 +1,100 @@
+appId: com.mainlift.workouttracker
+---
+# Numbers typed fast on the real keys, about as fast as a person can. Not one digit may be lost.
+# One key at a time is the only thing the tool can tap that fast.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 90000
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn: Start Push Day
+- tapOn: Bench Press, set 1, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 17%,70%
+    repeat: 3
+    delay: 100
+- tapOn: Bench Press, set 1, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 50%,70%
+    repeat: 2
+    delay: 100
+- tapOn: Bench Press, set 2, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 83%,70%
+    repeat: 3
+    delay: 100
+- tapOn: Bench Press, set 2, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 17%,76%
+    repeat: 2
+    delay: 100
+- tapOn: Bench Press, set 3, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 50%,76%
+    repeat: 3
+    delay: 100
+- tapOn: Bench Press, set 3, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 83%,76%
+    repeat: 2
+    delay: 100
+- tapOn: Done
+- tapOn: Incline Dumbbell Press, set 1, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 17%,82%
+    repeat: 3
+    delay: 100
+- tapOn: Incline Dumbbell Press, set 1, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 50%,82%
+    repeat: 2
+    delay: 100
+- tapOn: Done
+- tapOn: Incline Dumbbell Press, set 2, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 83%,82%
+    repeat: 3
+    delay: 100
+- tapOn: Incline Dumbbell Press, set 2, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 17%,70%
+    repeat: 2
+    delay: 100
+- tapOn: Done
+- tapOn: Incline Dumbbell Press, set 3, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 50%,70%
+    repeat: 3
+    delay: 100
+- tapOn: Incline Dumbbell Press, set 3, reps
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 83%,70%
+    repeat: 2
+    delay: 100
+- tapOn: Done
