@@ -1,0 +1,26 @@
+appId: com.mainlift.workouttracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+- tapOn: Routines
+- tapOn: Options for Push Day
+- tapOn: Edit
+- waitForAnimationToEnd
+- takeScreenshot: edit
+- tapOn: Options for Bench Press
+- tapOn: Move down
+- waitForAnimationToEnd
+- takeScreenshot: moved
+- tapOn: Save.*
+- waitForAnimationToEnd
+- takeScreenshot: saved
+- assertVisible: Incline Dumbbell Press, Bench Press.*
+# Making an exercise, with the keyboard up.
+- tapOn: Workouts
+- waitForAnimationToEnd
+- tapOn: .*(l|L)ibrary.*
+- waitForAnimationToEnd
+- takeScreenshot: exercises

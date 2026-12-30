@@ -1,0 +1,20 @@
+appId: com.mainlift.workouttracker
+---
+# Runs on what the backup test left behind.
+- launchApp
+- extendedWaitUntil:
+    visible: Profile
+    timeout: 30000
+- tapOn: Profile
+- scrollUntilVisible:
+    element: Delete all my data
+    direction: DOWN
+- tapOn: Delete all my data
+- tapOn: Delete everything for good
+- assertVisible: Everything is deleted.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+- takeScreenshot: empty

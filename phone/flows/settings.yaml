@@ -1,0 +1,48 @@
+appId: com.mainlift.workouttracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+- tapOn: Profile
+- tapOn: Add your name and photo.*
+- tapOn: Name
+- inputText: Sam
+- waitForAnimationToEnd
+- takeScreenshot: name
+- tapOn: Save
+- assertVisible: Sam.*
+- scrollUntilVisible:
+    element: Light
+    direction: DOWN
+- tapOn: kg
+- tapOn: Light
+- waitForAnimationToEnd
+- takeScreenshot: light
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: Profile
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: home
+- tapOn: Profile
+- scrollUntilVisible:
+    element: Privacy policy
+    direction: DOWN
+- tapOn: Privacy policy
+- waitForAnimationToEnd
+- takeScreenshot: privacy
+- tapOn: Back
+- scrollUntilVisible:
+    element: Credits and licenses
+    direction: DOWN
+- tapOn: Credits and licenses
+- scrollUntilVisible:
+    element: zustand
+    direction: DOWN
+    timeout: 90000
+    speed: 90
+- takeScreenshot: licenses

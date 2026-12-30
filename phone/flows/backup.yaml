@@ -1,0 +1,56 @@
+appId: com.mainlift.workouttracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+- tapOn: Profile
+- scrollUntilVisible:
+    element: Restore from a backup file.*
+    direction: DOWN
+- tapOn: Restore from a backup file.*
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: files
+- runFlow:
+    when:
+      notVisible: mainlift-from-web.*
+    commands:
+      - tapOn: Browse
+      - tapOn: On My iPhone
+- tapOn: mainlift-from-web.*
+- extendedWaitUntil:
+    visible: Replace with the backup
+    timeout: 15000
+- tapOn: Replace with the backup
+- assertVisible: Backup restored.
+- tapOn: Home
+- waitForAnimationToEnd
+- takeScreenshot: home
+- tapOn: Workouts
+- waitForAnimationToEnd
+- takeScreenshot: workouts
+- tapOn: Progress
+- waitForAnimationToEnd
+- takeScreenshot: progress
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: chart
+- tapOn: Meals
+- waitForAnimationToEnd
+- takeScreenshot: meals
+- tapOn: Profile
+- waitForAnimationToEnd
+- takeScreenshot: profile
+
+# Saving one opens the share sheet. Closing that is not a backup.
+- scrollUntilVisible:
+    element: Save a backup file.*
+    direction: DOWN
+- tapOn: Save a backup file.*
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: share
+- tapOn: Close
+- assertNotVisible: Backup file ready.

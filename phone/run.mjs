@@ -2,9 +2,10 @@
 //   DEVICE="iPhone 17" APP=MainLift.app node phone/run.mjs [flow …]
 // Screenshots are also printed as text, because the computer this app is written on can read logs but not download files.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
+import { CHECKS, records } from './checks.mjs';
 
 const here = import.meta.dirname;
 const out = resolve('phone-results');
@@ -38,6 +39,13 @@ const id = phone();
 spawnSync('xcrun', ['simctl', 'boot', id]);
 simctl('bootstatus', id, '-b');
 simctl('install', id, app);
+// A photo that knows where it was taken, and a backup from the website, waiting in Files.
+simctl('addmedia', id, join(here, '../e2e/fixtures/photo-with-location.jpg'));
+const shared = simctl('get_app_container', id, 'com.apple.DocumentsApp', 'groups').split('\n').map((l) => l.split('\t')).find(([group]) => group.includes('FileProvider.LocalStorage'))?.[1];
+if (shared) {
+  mkdirSync(join(shared, 'File Provider Storage'), { recursive: true });
+  copyFileSync(join(here, 'fixtures/backup.json'), join(shared, 'File Provider Storage/mainlift-from-web.json'));
+} else console.log('Files has no folder on this phone yet');
 const since = new Date();
 
 let bad = 0;
@@ -50,6 +58,18 @@ for (const flow of flows) {
   if (!ok) bad++;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${flow} on ${model}, ${Math.round((Date.now() - start) / 1000)} s`);
   if (!ok) console.log(`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-6000));
+  if (ok && CHECKS[flow]) {
+    try {
+      const data = simctl('get_app_container', id, 'com.mainlift.workouttracker', 'data');
+      for (const [what, good, extra = ''] of CHECKS[flow](records(data), data)) {
+        if (!good) bad++;
+        console.log(`${good ? 'ok  ' : 'FAIL'} ${flow}: ${what}${good ? '' : ` ${extra}`}`);
+      }
+    } catch (e) {
+      bad++;
+      console.log(`FAIL ${flow}: ${e.message}`);
+    }
+  }
   for (const f of files(shots, '.png')) show(f);
   if (!ok) for (const f of files(join(out, 'debug', flow), '.png').slice(-1)) show(f);
 }

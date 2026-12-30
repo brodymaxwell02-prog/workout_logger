@@ -1,0 +1,52 @@
+appId: com.mainlift.workouttracker
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Start Push Day
+    timeout: 30000
+- tapOn: Meals
+- tapOn: Set goals
+- tapOn: Protein, g
+- inputText: "150"
+- tapOn: Carbs, g
+- inputText: "250"
+- tapOn: Fat, g
+- inputText: "70"
+- waitForAnimationToEnd
+- takeScreenshot: goals
+- tapOn: Done
+- tapOn: Save goals
+- assertVisible: of 2,230 calories.*
+- scrollUntilVisible:
+    element: Add food to breakfast
+    direction: DOWN
+- tapOn: Add food to breakfast
+- tapOn: Search foods
+- inputText: chicken breast
+- waitForAnimationToEnd
+- takeScreenshot: search
+- hideKeyboard
+- tapOn:
+    text: .*Chicken.*
+    index: 0
+- tapOn: Add to breakfast
+- assertVisible: .*calories so far
+- waitForAnimationToEnd
+- takeScreenshot: added
+- tapOn: Done
+- waitForAnimationToEnd
+- takeScreenshot: day
+# A menu that opens a panel with a keyboard.
+- scrollUntilVisible:
+    element: Options for breakfast
+    direction: DOWN
+- tapOn: Options for breakfast
+- tapOn: Save as a meal
+- tapOn: Meal name
+- inputText: Usual
+- waitForAnimationToEnd
+- takeScreenshot: name
+- tapOn: Save meal
+- waitForAnimationToEnd
+- assertNotVisible: Save meal
