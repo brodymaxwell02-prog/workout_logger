@@ -21,8 +21,10 @@ await run('workout', async ({ server, phone, ok, engine }) => {
 
   await check('Bench Press, set W').tap();
   ok('a repeat set takes one tap, and starts the rest', await until(async () => (await sets(0))[0].done && (await active()).rest?.length === 90));
+  const { end } = (await active()).rest;
+  await page.waitForTimeout(1200);
   await button('+15 seconds of rest').tap();
-  ok('rest can be made longer', await until(async () => (await active()).rest.length === 105));
+  ok('rest can be made 15 seconds longer', await until(async () => (await active()).rest.end === end + 15_000), JSON.stringify([end, (await active()).rest]));
   await button('Skip rest').tap();
   await button('Skip rest').waitFor({ state: 'detached' });
 
