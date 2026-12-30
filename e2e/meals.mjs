@@ -9,7 +9,8 @@ await run('meals', async ({ server, phone, ok, checkAxe }) => {
   const page = await ctx.newPage();
   const button = (name) => page.getByRole('button', { name, exact: true });
   const shows = (locator) => until(() => locator.isVisible());
-  const sees = (text) => shows(page.getByText(text, { exact: true }).first());
+  // The screen behind this one is still there but hidden, so only what can be seen counts.
+  const sees = (text) => shows(page.getByText(text, { exact: true }).filter({ visible: true }).first());
   const go = (path) => page.goto(`${server.app}/${path}`);
   const at = async (slot, ago = 0) => (await saved(page, 'meal')).find((m) => m.slot === slot && m.day === key(ago))?.foods ?? [];
   const search = (text) => page.getByLabel('Search foods').fill(text);
@@ -135,6 +136,7 @@ await run('meals', async ({ server, phone, ok, checkAxe }) => {
   await button('Undo').tap();
   ok('and brought back', await until(async () => (await at('lunch')).length === 2));
   await button('Options for dinner').tap();
+  await button('Add a saved meal').waitFor();
   ok('nothing to copy is not offered', !(await button('Copy from the day before').count()) && !(await button('Remove all foods').count()));
   await button('Add a saved meal').tap();
   await title(page, 'Add to dinner');

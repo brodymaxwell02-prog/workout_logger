@@ -63,6 +63,7 @@ await run('history', async ({ server, phone, ok, checkAxe }) => {
   await page.getByRole('button', { name: /^Day/ }).tap();
   const target = at(6, 0, 5);
   const inside = page.getByRole('dialog');
+  await inside.getByRole('button', { name: 'Previous month' }).waitFor();
   if (!(await inside.getByRole('button', { name: new RegExp(`^${day(target)}`) }).count())) await inside.getByRole('button', { name: 'Previous month' }).tap();
   await inside.getByRole('button', { name: new RegExp(`^${day(target)}`) }).tap();
   await inside.waitFor({ state: 'hidden' });
