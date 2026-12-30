@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: iphone-${{ github.ref }}
-  cancel-in-progress: true
+  # Free Macs can take a while to get, so a build that waits for one keeps its place.
+  cancel-in-progress: false
 
 env:
   EXPO_NO_TELEMETRY: 1
