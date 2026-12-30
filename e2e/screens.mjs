@@ -1,5 +1,5 @@
 import { mkdirSync } from 'node:fs';
-import { past, run, seed, title } from './lib.mjs';
+import { past, run, seed, title, until } from './lib.mjs';
 
 const PAGES = ['', 'workouts', 'routines', 'meals', 'progress', 'profile', 'legal/privacy', 'legal/terms', 'legal/health', 'legal/credits', 'nope', 'workout', 'exercises', 'exercise?id=benchpress', 'exercise?id=nope', 'own-exercise', 'routine', 'routine?id=ppl-1', 'history?id=w0', 'history?id=nope', 'records', 'edit-workout?id=w0', 'add-food?slot=lunch', 'own-food', 'edit-profile'];
 const name = (p) => p.replace(/[/?=]/g, '-') || 'home';
@@ -39,9 +39,7 @@ await run('screens', async ({ server, phone, ok, checkAxe }) => {
       ok(`${look} /${p}${full ? ' in use' : ''} is accessible`, !issues, issues);
       for (const width of [320, 390, 1200]) {
         await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
-        // Charts measure themselves just after a change of size.
-        await page.waitForTimeout(120);
-        const r = await page.evaluate(() => {
+        const measure = () => page.evaluate(() => {
           const seen = [...document.querySelectorAll('button,[role=button],[role=link],a')].filter((e) => e.checkVisibility());
           return {
             wide: document.documentElement.scrollWidth > innerWidth || [...document.querySelectorAll('main *,[role=main] *')].some((e) => {
@@ -64,7 +62,10 @@ await run('screens', async ({ server, phone, ok, checkAxe }) => {
             small: seen.filter((e) => { const b = e.getBoundingClientRect(); return b.width < 44 || b.height < 44; }).map((e) => e.innerText),
           };
         });
-        ok(`${look} /${p}${full ? ' in use' : ''} fits at ${width}`, !r.wide && !r.small.length && !r.hidden, JSON.stringify(r));
+        // Charts measure themselves just after a change of size, which takes a slow computer a moment.
+        let r;
+        const fits = await until(async () => { await page.waitForTimeout(120); r = await measure(); return !r.wide && !r.small.length && !r.hidden; }, 14);
+        ok(`${look} /${p}${full ? ' in use' : ''} fits at ${width}`, fits, JSON.stringify(r));
         if (shots && (width === 390 || p === '' || p === 'profile' || full)) await page.screenshot({ path: `${shots}/${look}-${name(p)}${full ? '-full' : ''}-${width}.png` });
       }
       await page.setViewportSize({ width: 390, height: 844 });

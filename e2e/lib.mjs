@@ -109,8 +109,8 @@ export const past = (id, days, exercises, more = {}) => {
 /** The one saved record of a kind. */
 export const saved = async (page, kind) => (await records(page)).filter((r) => r.kind === kind).map((r) => r.data);
 /** Tries `check` until it is true, for up to five seconds. */
-export const until = async (check) => {
-  for (let i = 0; i < 50; i++) {
+export const until = async (check, tries = 50) => {
+  for (let i = 0; i < tries; i++) {
     if (await check()) return true;
     await new Promise((r) => setTimeout(r, 100));
   }
