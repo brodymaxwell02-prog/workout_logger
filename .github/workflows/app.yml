@@ -42,8 +42,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # webkit is the engine Safari uses on iPhones.
-        browser: [chromium, webkit]
+        # webkit is the engine Safari uses on iPhones. It is slower here, so two computers share its tests.
+        include:
+          - { browser: chromium, shard: 1/1 }
+          - { browser: webkit, shard: 1/2 }
+          - { browser: webkit, shard: 2/2 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,6 +62,7 @@ jobs:
       - run: npm run e2e
         env:
           BROWSER: ${{ matrix.browser }}
+          SHARD: ${{ matrix.shard }}
 
   # Puts the app online. Skipped until GitHub Pages is turned on:
   # Settings, Pages, Source: GitHub Actions.

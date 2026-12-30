@@ -3,7 +3,10 @@ import { spawn } from 'node:child_process';
 import { cpus } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
-const names = process.argv[2] ? process.argv.slice(2) : ['screens', 'offline', 'meals', 'workout', 'gym', 'close', 'polish', 'data', 'progress', 'history', 'library', 'routines', 'settings'];
+const all = process.argv[2] ? process.argv.slice(2) : ['screens', 'offline', 'meals', 'workout', 'gym', 'close', 'polish', 'data', 'progress', 'history', 'library', 'routines', 'settings'];
+// SHARD=1/2 runs every second test, so two computers can share the work.
+const [shard, shards] = (process.env.SHARD ?? '1/1').split('/').map(Number);
+const names = all.filter((_, i) => i % shards === shard - 1);
 const began = Date.now();
 const codes = [];
 const waiting = [...names];

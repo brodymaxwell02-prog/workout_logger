@@ -50,11 +50,14 @@ await run('gym', async ({ server, phone, ok }) => {
   await check('Bench Press, set 1').tap();
   await button('Skip rest').waitFor();
   await button('Keep it going and look around').tap();
-  await page.clock.runFor(80_000);
-  ok('the rest is still going before its time', (await page.getByText('Rest is over. Next set.').count()) === 0);
-  await page.clock.runFor(11_000);
-  await page.getByText('Rest is over. Next set.').waitFor();
-  ok('says when the rest is over, on any screen', (await active()).rest === null);
+  // Real time keeps passing as well, so this goes by what the app's clock says, in small steps near the end.
+  const { end } = (await active()).rest;
+  const left = async () => end - (await page.evaluate(() => Date.now()));
+  const over = page.getByText('Rest is over. Next set.');
+  await page.clock.runFor(Math.max(0, (await left()) - 8000));
+  ok('the rest is still going before its time', (await over.count()) === 0 && (await left()) > 0, String(await left()));
+  await until(async () => { if (await over.count()) return true; await page.clock.runFor(500); return (await over.count()) > 0; });
+  ok('says when the rest is over, on any screen', (await over.isVisible()) && (await left()) <= 0 && (await until(async () => (await active()).rest === null)), String(await left()));
   await page.clock.fastForward(9 * 3600_000);
   await button('Resume workout').tap();
   await button('Finish').tap();
