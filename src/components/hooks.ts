@@ -38,7 +38,7 @@ export const useBackup = () => async () => {
   try {
     // Taken first, so anything logged while the file is being saved still counts as new.
     const now = Date.now();
-    if (!(await saveFile(`main-fitness-${dayKey(now)}.json`, await backup()))) return;
+    if (!(await saveFile(`maine-fitness-${dayKey(now)}.json`, await backup()))) return;
     await set({ backedUp: now, remindAfter: null });
     say('Backup file ready.');
   } catch {

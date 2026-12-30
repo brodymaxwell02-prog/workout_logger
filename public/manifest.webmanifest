@@ -1,6 +1,6 @@
 {
-  "name": "The Main Fitness App",
-  "short_name": "Main Fitness",
+  "name": "The Maine Fitness App",
+  "short_name": "Maine Fitness",
   "description": "A fast, private workout logger.",
   "id": "/workout_logger/app/",
   "start_url": "/workout_logger/app/",
