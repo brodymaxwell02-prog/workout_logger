@@ -7,11 +7,17 @@ appId: com.mainlift.workouttracker
     timeout: 30000
 - tapOn: Meals
 - tapOn: Set goals
-- tapOn: Protein, g
+- tapOn:
+    text: Protein, g
+    index: 1
 - inputText: "150"
-- tapOn: Carbs, g
+- tapOn:
+    text: Carbs, g
+    index: 1
 - inputText: "250"
-- tapOn: Fat, g
+- tapOn:
+    text: Fat, g
+    index: 1
 - inputText: "70"
 - waitForAnimationToEnd
 - takeScreenshot: goals
@@ -21,6 +27,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Add food to breakfast
     direction: DOWN
+    centerElement: true
 - tapOn: Add food to breakfast
 - tapOn: Search foods
 - inputText: chicken breast
@@ -41,9 +48,12 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Options for breakfast
     direction: DOWN
+    centerElement: true
 - tapOn: Options for breakfast
 - tapOn: Save as a meal
-- tapOn: Meal name
+- tapOn:
+    text: Meal name
+    index: 1
 - inputText: Usual
 - waitForAnimationToEnd
 - takeScreenshot: name

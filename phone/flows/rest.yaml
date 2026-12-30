@@ -10,6 +10,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Rest timer, less
     direction: DOWN
+    centerElement: true
 - repeat:
     times: 5
     commands:
@@ -64,4 +65,5 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Rest alerts.*
     direction: DOWN
+    centerElement: true
 - takeScreenshot: after

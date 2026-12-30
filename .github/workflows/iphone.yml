@@ -37,7 +37,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: build/MainLift.app
-          key: iphone-xcode26.6-${{ steps.native.outputs.print }}
+          key: iphone-xcode26.6-${{ steps.native.outputs.print }}-${{ hashFiles('modules/**') }}
       - name: Build all of it
         if: steps.kept.outputs.cache-hit != 'true'
         run: |
@@ -59,6 +59,7 @@ jobs:
       - name: Look inside the app
         run: |
           plist=build/MainLift.app/Info.plist
+          grep -q CameraCheck build/MainLift.app/MainLift
           /usr/libexec/PlistBuddy -c Print "$plist" | grep -E "Usage|BackgroundModes|MinimumOS|BundleIdentifier" || true
           ! /usr/libexec/PlistBuddy -c "Print :NSMicrophoneUsageDescription" "$plist" 2>/dev/null
           ! /usr/libexec/PlistBuddy -c "Print :UIBackgroundModes" "$plist" 2>/dev/null

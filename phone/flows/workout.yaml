@@ -12,6 +12,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Triceps Pushdown, set 3, done
     direction: DOWN
+    centerElement: true
 - tapOn: Triceps Pushdown, set 3, weight in lb
 - inputText: "50"
 - waitForAnimationToEnd
@@ -30,6 +31,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Bench Press, set 1, done
     direction: UP
+    centerElement: true
 - tapOn: Bench Press, set 1, done
 - assertVisible: Enter weight and reps first. Use 0 for no weight.
 - tapOn: Bench Press, set 1, weight in lb
@@ -55,6 +57,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Add exercises
     direction: DOWN
+    centerElement: true
 - tapOn: Add exercises
 - tapOn: Search exercises
 - inputText: plank
@@ -77,3 +80,4 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Repeat this workout
     direction: DOWN
+    centerElement: true

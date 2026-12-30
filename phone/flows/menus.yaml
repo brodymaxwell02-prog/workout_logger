@@ -14,9 +14,13 @@ appId: com.mainlift.workouttracker
 - assertVisible: Keep it
 - tapOn: Remove routine and keep past workouts
 - assertVisible: Routine removed.
-- assertVisible: Bring back Push Day
+- scrollUntilVisible:
+    element: Bring back Push Day
+    direction: DOWN
+    centerElement: true
 - tapOn: Bring back Push Day
 - assertVisible: Push Day is back.
 - scrollUntilVisible:
     element: Start Push Day
     direction: UP
+    centerElement: true

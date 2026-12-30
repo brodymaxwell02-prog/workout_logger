@@ -11,6 +11,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Pick another exercise
     direction: DOWN
+    centerElement: true
 - waitForAnimationToEnd
 - takeScreenshot: exercise
 - tapOn: Pick another exercise
@@ -21,6 +22,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Exercises
     direction: DOWN
+    centerElement: true
 - tapOn: Exercises
 - waitForAnimationToEnd
 - takeScreenshot: breakdown

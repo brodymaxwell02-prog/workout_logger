@@ -9,6 +9,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Delete all my data
     direction: DOWN
+    centerElement: true
 - tapOn: Delete all my data
 - tapOn: Delete everything for good
 - assertVisible: Everything is deleted.

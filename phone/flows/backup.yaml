@@ -9,6 +9,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Restore from a backup file.*
     direction: DOWN
+    centerElement: true
 - tapOn: Restore from a backup file.*
 - waitForAnimationToEnd:
     timeout: 8000
@@ -20,6 +21,14 @@ appId: com.mainlift.workouttracker
       - tapOn: Browse
       - tapOn: On My iPhone
 - tapOn: mainlift-from-web.*
+- waitForAnimationToEnd
+# Tapping the name does not always open the file. Tapping its picture does.
+- runFlow:
+    when:
+      visible: mainlift-from-web.*
+    commands:
+      - tapOn:
+          point: 17%,29%
 - extendedWaitUntil:
     visible: Replace with the backup
     timeout: 15000
@@ -28,7 +37,9 @@ appId: com.mainlift.workouttracker
 - tapOn: Home
 - waitForAnimationToEnd
 - takeScreenshot: home
-- tapOn: Workouts
+- tapOn:
+    text: Workouts
+    index: 1
 - waitForAnimationToEnd
 - takeScreenshot: workouts
 - tapOn: Progress
@@ -48,6 +59,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Save a backup file.*
     direction: DOWN
+    centerElement: true
 - tapOn: Save a backup file.*
 - waitForAnimationToEnd:
     timeout: 8000

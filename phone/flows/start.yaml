@@ -6,7 +6,9 @@ appId: com.mainlift.workouttracker
     visible: Start Push Day
     timeout: 30000
 - takeScreenshot: home
-- tapOn: Workouts
+- tapOn:
+    text: Workouts
+    index: 1
 - waitForAnimationToEnd
 - takeScreenshot: workouts
 - tapOn: Routines

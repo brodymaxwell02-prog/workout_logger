@@ -18,9 +18,24 @@ appId: com.mainlift.workouttracker
 - waitForAnimationToEnd
 - takeScreenshot: saved
 - assertVisible: Incline Dumbbell Press, Bench Press.*
-# Making an exercise, with the keyboard up.
-- tapOn: Workouts
-- waitForAnimationToEnd
-- tapOn: .*(l|L)ibrary.*
+# The library, and making an exercise with the keyboard up.
+- scrollUntilVisible:
+    element: Exercise library.*
+    direction: UP
+    centerElement: true
+- tapOn: Exercise library.*
 - waitForAnimationToEnd
 - takeScreenshot: exercises
+- scrollUntilVisible:
+    element: Create your own exercise
+    direction: DOWN
+    centerElement: true
+    timeout: 60000
+    speed: 80
+- tapOn: Create your own exercise
+- tapOn:
+    text: Name
+    index: 1
+- inputText: Blue Leg Press
+- waitForAnimationToEnd
+- takeScreenshot: own

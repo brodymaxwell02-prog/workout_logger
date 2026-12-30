@@ -7,7 +7,9 @@ appId: com.mainlift.workouttracker
     timeout: 30000
 - waitForAnimationToEnd
 - takeScreenshot: home
-- tapOn: Workouts
+- tapOn:
+    text: Workouts
+    index: 1
 - waitForAnimationToEnd
 - takeScreenshot: workouts
 - tapOn: Routines

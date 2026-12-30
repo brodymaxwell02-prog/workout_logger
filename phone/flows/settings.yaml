@@ -7,7 +7,9 @@ appId: com.mainlift.workouttracker
     timeout: 30000
 - tapOn: Profile
 - tapOn: Add your name and photo.*
-- tapOn: Name
+- tapOn:
+    text: Name
+    index: 1
 - inputText: Sam
 - waitForAnimationToEnd
 - takeScreenshot: name
@@ -16,6 +18,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Light
     direction: DOWN
+    centerElement: true
 - tapOn: kg
 - tapOn: Light
 - waitForAnimationToEnd
@@ -32,6 +35,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Privacy policy
     direction: DOWN
+    centerElement: true
 - tapOn: Privacy policy
 - waitForAnimationToEnd
 - takeScreenshot: privacy
@@ -39,10 +43,12 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: Credits and licenses
     direction: DOWN
+    centerElement: true
 - tapOn: Credits and licenses
 - scrollUntilVisible:
     element: zustand
     direction: DOWN
     timeout: 90000
     speed: 90
+    centerElement: true
 - takeScreenshot: licenses
