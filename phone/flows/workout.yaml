@@ -44,8 +44,9 @@ appId: com.mainlift.workouttracker
 - takeScreenshot: options
 - tapOn: Drop set
 - assertVisible: Bench Press, set D, options
+# From the right side of the row, where a thumb would be.
 - swipe:
-    from: Bench Press, set D, options
+    from: Bench Press, set D, reps
     direction: LEFT
 - assertVisible: Set removed.
 - takeScreenshot: swiped

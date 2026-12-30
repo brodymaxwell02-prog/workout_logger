@@ -74,14 +74,13 @@ jobs:
   phones:
     needs: build
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { device: iPhone 17, flows: start workout close menus }
-          - { device: iPhone 17, flows: rest refused photo backup erase }
-          - { device: iPhone 17, flows: meals routines settings }
+          - { device: iPhone 17, flows: start workout close menus meals settings }
+          - { device: iPhone 17, flows: rest refused photo backup erase routines }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

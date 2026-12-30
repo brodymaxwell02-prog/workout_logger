@@ -68,9 +68,10 @@ simctl('terminate', id, APP_ID);
 let bad = 0;
 for (const flow of flows) {
   const start = Date.now();
-  const shots = join(out, flow);
+  // Maestro puts the pictures it takes with its own notes.
+  const shots = join(out, 'debug', flow);
   mkdirSync(shots, { recursive: true });
-  const go = () => spawnSync('maestro', ['--device', id, 'test', '--debug-output', join(out, 'debug', flow), '--flatten-debug-output', join(here, 'flows', `${flow}.yaml`)], { cwd: shots, encoding: 'utf8', timeout: 600_000, maxBuffer: 1e8 });
+  const go = () => spawnSync('maestro', ['--device', id, 'test', '--debug-output', shots, '--flatten-debug-output', join(here, 'flows', `${flow}.yaml`)], { cwd: shots, encoding: 'utf8', timeout: 600_000, maxBuffer: 1e8 });
   let run = go();
   // A step that fails says so. Without that, the tool itself stopped, which says nothing about the app.
   if (run.status !== 0 && !/FAILED/.test(run.stdout)) {
@@ -94,7 +95,7 @@ for (const flow of flows) {
       console.log(`FAIL ${flow}: ${e.message}`);
     }
   }
-  for (const f of files(shots, '.png')) show(f);
+  for (const f of files(shots, '.png').filter((f) => !/^(step|screenshot)-/.test(basename(f)))) show(f);
   if (!ok) snap(`${flow}-failed`);
   // The clock has to stand out from the page, whatever look the phone itself is set to.
   const home = join(shots, 'home.png');

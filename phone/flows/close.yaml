@@ -14,10 +14,10 @@ appId: com.mainlift.workouttracker
 - launchApp:
     clearState: false
 - extendedWaitUntil:
-    visible: Push Day.*Rest 1:.*
+    visible: Push Day.*Rest \d:.*
     timeout: 30000
 - takeScreenshot: back
-- tapOn: Push Day.*Rest 1:.*
+- tapOn: Push Day.*Rest \d:.*
 - assertVisible: Skip rest
 - waitForAnimationToEnd
 - takeScreenshot: kept

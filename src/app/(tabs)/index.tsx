@@ -34,15 +34,18 @@ const Hero = () => {
       : ['Ready when you are', 'Start a workout', 'Add exercises as you go.'];
   return (
     <View style={{ borderRadius: 24, overflow: 'hidden', padding: 20 }}>
-      <Svg style={{ position: 'absolute', top: 0, left: 0 }} width="100%" height="100%" preserveAspectRatio="none" aria-hidden>
-        <Defs>
-          <LinearGradient id="hero" x1="0" y1="0" x2="0.4" y2="1">
-            <Stop offset="0" stopColor="#4a1416" />
-            <Stop offset="0.65" stopColor="#1a0f10" />
-          </LinearGradient>
-        </Defs>
-        <Rect width="100%" height="100%" fill="url(#hero)" />
-      </Svg>
+      {/* Held by all four edges, because on iPhones 100% leaves out the padding. */}
+      <View aria-hidden style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}>
+        <Svg width="100%" height="100%" preserveAspectRatio="none">
+          <Defs>
+            <LinearGradient id="hero" x1="0" y1="0" x2="0.4" y2="1">
+              <Stop offset="0" stopColor="#4a1416" />
+              <Stop offset="0.65" stopColor="#1a0f10" />
+            </LinearGradient>
+          </Defs>
+          <Rect width="100%" height="100%" fill="url(#hero)" />
+        </Svg>
+      </View>
       <Text kind="small" style={{ color: '#dcbdbb' }}>{over}</Text>
       <Text kind="heading" heading style={{ color: '#f3f5f1', fontFamily: 'ArchivoTitle', fontSize: 28, lineHeight: 32, marginTop: 2 }}>{title}</Text>
       <Text style={{ color: '#dcbdbb', marginTop: 8 }}>{text}</Text>
