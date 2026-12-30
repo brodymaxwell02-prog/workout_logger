@@ -10,7 +10,10 @@ appId: com.mainlift.workouttracker
 - tapOn: Bench Press, set 1, weight in lb
 - waitForAnimationToEnd:
     timeout: 3000
-- inputText: "135"
+# The first digit is a tap on its key, because iPhones can drop the first one the tool sends.
+- tapOn:
+    point: 17%,70%
+- inputText: "35"
 - tapOn: Bench Press, set 1, done
 - stopApp
 - launchApp:

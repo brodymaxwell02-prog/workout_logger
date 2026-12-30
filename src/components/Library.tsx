@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
 import { useDeferredValue, useMemo, useState } from 'react';
-import { Keyboard, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
+import { Modal, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EQUIPMENT, MUSCLES, search, type Exercise } from '@/domain/library';
 import { plural } from '@/domain/format';
@@ -11,7 +11,7 @@ import { Chips, Field } from './Field';
 import { Gear } from './Gear';
 import { Icon } from './Icon';
 import { OwnForm } from './OwnForm';
-import { KEYBOARD } from './Screen';
+import { hideKeys, KEYBOARD } from './Screen';
 import { useReducedMotion } from './Sheet';
 import { Text } from './Text';
 
@@ -111,7 +111,7 @@ const Picker = ({ onAdd, onClose }: { onAdd(list: Exercise[]): void; onClose(): 
   const [making, setMaking] = useState(false);
   const toggle = (x: Exercise) => {
     // The button that adds them would be behind the keyboard.
-    if (Platform.OS !== 'web') Keyboard.dismiss();
+    hideKeys();
     setPicked((list) => (list.some((y) => y.id === x.id) ? list.filter((y) => y.id !== x.id) : [...list, x]));
   };
   return (

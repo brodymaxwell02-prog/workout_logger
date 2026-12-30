@@ -7,7 +7,7 @@ import { FoodRow } from '@/components/FoodRow';
 import { FoodSheet } from '@/components/FoodSheet';
 import { Row } from '@/components/List';
 import { gramsText, Macros, whole } from '@/components/Macros';
-import { Screen, useBack } from '@/components/Screen';
+import { hideKeys, Screen, useBack } from '@/components/Screen';
 import { Sheet } from '@/components/Sheet';
 import { Text } from '@/components/Text';
 import { loadFoods } from '@/data/foods';
@@ -76,6 +76,8 @@ export default function AddFood() {
   const sum = total(now);
 
   const add = (foods: Food[], name: string) => {
+    // The total and the Done button would be behind the keyboard.
+    hideKeys();
     const fresh = again(foods);
     const ids = new Set(fresh.map((f) => f.id));
     void changeMeal(day, slot, (l) => [...l, ...fresh]);
@@ -112,12 +114,12 @@ export default function AddFood() {
             {tab === 'meals'
               ? foundMeals.slice(0, shown).map((m) => {
                   const t = total(m.foods);
-                  return <FoodRow key={m.id} name={m.name} note={gramsText(t)} calories={whole(t[0])} onPress={() => setMeal(m)} onAdd={() => add(m.foods, m.name)} />;
+                  return <FoodRow key={m.id} name={m.name} note={gramsText(t)} calories={whole(t[0])} onPress={() => { hideKeys(); setMeal(m); }} onAdd={() => add(m.foods, m.name)} />;
                 })
               : found.slice(0, shown).map((x, i) => {
                   const f = asFood(x);
                   const m = macros(f);
-                  return <FoodRow key={`${f.id} ${i}`} name={f.name} note={`${amountText(f)}, ${whole(m[1])} g protein`} calories={whole(m[0])} onPress={() => setOpen(f)} onAdd={() => add([f], f.name)} />;
+                  return <FoodRow key={`${f.id} ${i}`} name={f.name} note={`${amountText(f)}, ${whole(m[1])} g protein`} calories={whole(m[0])} onPress={() => { hideKeys(); setOpen(f); }} onAdd={() => add([f], f.name)} />;
                 })}
           </View>
         ) : (

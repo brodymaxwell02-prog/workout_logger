@@ -1,6 +1,6 @@
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import { useCallback, type ReactNode } from 'react';
-import { Platform, Pressable, ScrollView, View } from 'react-native';
+import { Keyboard, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/theme/colors';
 import { Icon } from './Icon';
@@ -21,6 +21,11 @@ export const useBack = (home: Href) => {
 
 /** For every list with something to type in: makes room for the keyboard, and dragging puts it away. */
 export const KEYBOARD = { keyboardShouldPersistTaps: 'handled', keyboardDismissMode: Platform.OS === 'web' ? 'none' : 'interactive', automaticallyAdjustKeyboardInsets: true } as const;
+
+/** For a tap that shows something at the bottom, where the keyboard would cover it. In a browser, the place you were typing is kept. */
+export const hideKeys = () => {
+  if (Platform.OS !== 'web') Keyboard.dismiss();
+};
 
 type Props = {
   title: string;

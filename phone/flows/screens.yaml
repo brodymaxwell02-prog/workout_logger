@@ -30,3 +30,42 @@ appId: com.mainlift.workouttracker
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: profile
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: settings
+- tapOn: Progress
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: chart
+- tapOn: Home
+- scrollUntilVisible:
+    element: (Start|Resume) .*
+    direction: DOWN
+- tapOn:
+    text: (Start|Resume) .*
+    index: 0
+- assertVisible: Finish
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: workout
+- launchApp
+- extendedWaitUntil:
+    visible: Meals
+    timeout: 30000
+- tapOn: Meals
+- scrollUntilVisible:
+    element: Add food to breakfast
+    direction: DOWN
+    centerElement: true
+- tapOn: Add food to breakfast
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: foods
+- tapOn:
+    text: .*g protein.*
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: food

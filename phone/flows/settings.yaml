@@ -51,8 +51,8 @@ appId: com.mainlift.workouttracker
     centerElement: true
 - tapOn: Credits and licenses
 - scrollUntilVisible:
-    # Halfway. The browser test reads the whole list.
-    element: expo-linking
+    # Partway. The browser test reads the whole list.
+    element: nanoid
     direction: DOWN
     timeout: 120000
     speed: 90

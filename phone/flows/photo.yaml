@@ -26,8 +26,9 @@ appId: com.mainlift.workouttracker
 - waitForAnimationToEnd:
     timeout: 6000
 - takeScreenshot: library
+# The newest one, from this year. The whole grid is also called "Photo, …", with the years of the others.
 - tapOn:
-    text: Photo,.*
+    text: Photo, \w+ \d+, \d+:\d+.[AP]M
     index: 0
 - extendedWaitUntil:
     visible: Change your photo

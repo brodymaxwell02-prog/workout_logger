@@ -1,7 +1,8 @@
 // Taps through the iPhone app on a simulated iPhone, using the steps in phone/flows. Needs a Mac with Xcode and Maestro.
 //   DEVICE="iPhone 17" APP=MainLift.app node phone/run.mjs [flow …]
+// A flow can be followed by a way to look at it: screens:dark, or screens:large for the largest ordinary text size.
 // Screenshots are also printed as text, because the computer this app is written on can read logs but not download files.
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
@@ -28,10 +29,10 @@ const phone = () => {
 
 const files = (dir, end) => (existsSync(dir) ? readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(end)).map((f) => join(dir, f)).sort() : []);
 
-const show = async (file) => {
+const show = async (file, name = basename(file, '.png')) => {
   const small = `${file}.jpg`;
   execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '55', '-Z', '1000', file, '--out', small], { stdio: 'ignore' });
-  await say(`SHOT ${basename(file, '.png').replaceAll(' ', '_')}`);
+  await say(`SHOT ${name.replaceAll(' ', '_')}`);
   await say(readFileSync(small).toString('base64').replace(/.{4000}/g, '$&\n'));
   await say('END');
 };
@@ -58,7 +59,7 @@ if (shared) {
 // The tool counts as a keyboard with real keys, and phones then put the one on the screen away, at any moment.
 for (const domain of ['com.apple.Preferences', 'com.apple.keyboard.preferences']) simctl('spawn', id, 'defaults', 'write', domain, 'AutomaticMinimizationEnabled', '-bool', 'NO');
 // Without this, the first keys can go to a tip about sliding over the keys.
-simctl('spawn', id, 'defaults', 'write', 'com.apple.Preferences', 'DidShowContinuousPathIntroduction', '-bool', 'YES');
+for (const domain of ['com.apple.Preferences', 'com.apple.keyboard.preferences']) simctl('spawn', id, 'defaults', 'write', domain, 'DidShowContinuousPathIntroduction', '-bool', 'YES');
 const since = new Date();
 // The first start on a Mac that was just switched on is slow for every app, and the tool that taps can give up on it.
 simctl('launch', id, APP_ID);
@@ -81,15 +82,29 @@ const labels = () => {
   return [...new Set(found)].slice(0, 120).join(' | ') || `nothing. ${(stdout ?? '').slice(0, 500)}`;
 };
 
+// Which addresses the app is connected to, every two seconds. It should never need any.
+const calls = join(out, 'calls.txt');
+const watch = spawn('sh', ['-c', `while sleep 2; do lsof -nP -a -i -c MainLift; done >> "${calls}" 2>/dev/null`], { stdio: 'ignore' });
+
+/** The app is closed while its own settings are changed. */
+const setLook = (look) => {
+  spawnSync('xcrun', ['simctl', 'terminate', id, APP_ID]);
+  const file = join(simctl('get_app_container', id, APP_ID, 'data'), 'Documents/SQLite/workout-logger.db');
+  execFileSync('sqlite3', [file, `UPDATE records SET data = json_set(data, '$.look', '${look}') WHERE kind = 'settings'`]);
+};
+
 let bad = 0;
-for (const flow of flows) {
+for (const name of flows) {
+  const [flow, way] = name.split(':');
   const start = Date.now();
+  if (way === 'dark') setLook('dark');
+  if (way === 'large') simctl('ui', id, 'content_size', 'extra-extra-extra-large');
   if (ASKS.includes(flow)) {
     simctl('uninstall', id, APP_ID);
     simctl('install', id, app);
   }
   // Maestro puts the pictures it takes with its own notes.
-  const shots = join(out, 'debug', flow);
+  const shots = join(out, 'debug', name.replace(':', '-'));
   mkdirSync(shots, { recursive: true });
   const go = () => spawnSync('maestro', ['--device', id, 'test', '--debug-output', shots, '--flatten-debug-output', join(here, 'flows', `${flow}.yaml`)], { cwd: shots, encoding: 'utf8', timeout: 600_000, maxBuffer: 1e8 });
   let run = go();
@@ -101,7 +116,7 @@ for (const flow of flows) {
   }
   const ok = run.status === 0;
   if (!ok) bad++;
-  await say(`${ok ? 'ok  ' : 'FAIL'} ${flow} on ${model}, ${Math.round((Date.now() - start) / 1000)} s`);
+  await say(`${ok ? 'ok  ' : 'FAIL'} ${name} on ${model}, ${Math.round((Date.now() - start) / 1000)} s`);
   if (!ok) await say(`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-6000));
   if (ok && CHECKS[flow]) {
     try {
@@ -115,9 +130,9 @@ for (const flow of flows) {
       await say(`FAIL ${flow}: ${e.message}`);
     }
   }
-  for (const f of files(shots, '.png').filter((f) => !/^(step|screenshot)-/.test(basename(f)))) await show(f);
+  for (const f of files(shots, '.png').filter((f) => !/^(step|screenshot)-/.test(basename(f)))) await show(f, `${name.replace(':', '-')}-${basename(f, '.png')}`);
   if (!ok) {
-    await snap(`${flow}-failed`);
+    await snap(`${name.replace(':', '-')}-failed`);
     await say(`On the screen: ${labels()}`);
   }
   // The clock has to stand out from the page, whatever look the phone itself is set to.
@@ -127,7 +142,13 @@ for (const flow of flows) {
     if (!good) bad++;
     await say(`${good ? 'ok  ' : 'FAIL'} start: the clock can be read`);
   }
+  if (way === 'large') simctl('ui', id, 'content_size', 'large');
 }
+
+watch.kill();
+const used = existsSync(calls) ? [...new Set(readFileSync(calls, 'utf8').split('\n').filter((l) => l.startsWith('MainLift')))] : [];
+if (used.length) bad++;
+await say(used.length ? `FAIL the app used the network\n${used.slice(0, 20).join('\n')}` : 'ok   the app never used the network');
 
 const crashes = files(join(homedir(), 'Library/Logs/DiagnosticReports'), '.ips').filter((f) => basename(f).startsWith('MainLift'));
 if (crashes.length) {

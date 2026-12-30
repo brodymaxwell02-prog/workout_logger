@@ -11,8 +11,11 @@ appId: com.mainlift.workouttracker
     direction: DOWN
     centerElement: true
 - tapOn: Restore from a backup file.*
+- extendedWaitUntil:
+    visible: Browse|mainlift-from-web.*
+    timeout: 30000
 - waitForAnimationToEnd:
-    timeout: 8000
+    timeout: 3000
 - takeScreenshot: files
 - runFlow:
     when:

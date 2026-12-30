@@ -16,7 +16,10 @@ appId: com.mainlift.workouttracker
 - tapOn: Triceps Pushdown, set 3, weight in lb
 - waitForAnimationToEnd:
     timeout: 3000
-- inputText: "50"
+# The first digit is a tap on its key, because iPhones can drop the first one the tool sends.
+- tapOn:
+    point: 50%,76%
+- inputText: "0"
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: typing
@@ -43,7 +46,10 @@ appId: com.mainlift.workouttracker
 - tapOn: Bench Press, set 1, weight in lb
 - waitForAnimationToEnd:
     timeout: 3000
-- inputText: "135"
+# The first digit is a tap on its key, because iPhones can drop the first one the tool sends.
+- tapOn:
+    point: 17%,70%
+- inputText: "35"
 - tapOn: Done
 - tapOn: Bench Press, set 1, done
 - assertVisible: Skip rest
