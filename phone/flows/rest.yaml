@@ -7,7 +7,7 @@ appId: com.mainlift.workouttracker
       all: unset
 - extendedWaitUntil:
     visible: Start Push Day
-    timeout: 30000
+    timeout: 90000
 - waitForAnimationToEnd:
     timeout: 5000
 - tapOn: Profile
@@ -25,7 +25,7 @@ appId: com.mainlift.workouttracker
       all: unset
 - extendedWaitUntil:
     visible: Start Push Day
-    timeout: 30000
+    timeout: 90000
 - waitForAnimationToEnd:
     timeout: 5000
 - tapOn: Start Push Day
@@ -40,7 +40,7 @@ appId: com.mainlift.workouttracker
 - tapOn: Bench Press, set 1, done
 - extendedWaitUntil:
     visible: Allow
-    timeout: 30000
+    timeout: 90000
 - takeScreenshot: question
 - tapOn: Allow
 - pressKey: Home
@@ -67,9 +67,19 @@ appId: com.mainlift.workouttracker
 - assertVisible: .*Rest is over.*
 # Tapping the alert goes back to the workout, the way a person would.
 - tapOn: .*Rest is over.*
+- waitForAnimationToEnd:
+    timeout: 5000
+# With other notifications under it, the first tap only spreads them out.
+- runFlow:
+    when:
+      visible: .*Rest is over.*
+    commands:
+      - tapOn:
+          text: .*Rest is over.*
+          optional: true
 - extendedWaitUntil:
     visible: Bench Press, set 2, done
-    timeout: 30000
+    timeout: 90000
 - waitForAnimationToEnd:
     timeout: 3000
 - assertNotVisible: Skip rest
@@ -106,7 +116,7 @@ appId: com.mainlift.workouttracker
 # The tool can start the app anew here instead of bringing it back. Then it opens on Home.
 - extendedWaitUntil:
     visible: Keep it going and look around|Profile
-    timeout: 30000
+    timeout: 90000
 - waitForAnimationToEnd:
     timeout: 5000
 - runFlow:

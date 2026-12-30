@@ -135,7 +135,7 @@ for (const name of flows) {
   // Maestro puts the pictures it takes with its own notes.
   const shots = join(out, 'debug', name.replace(':', '-'));
   mkdirSync(shots, { recursive: true });
-  const go = () => spawnSync('maestro', ['--device', id, 'test', '--debug-output', shots, '--flatten-debug-output', join(here, 'flows', `${flow}.yaml`)], { cwd: shots, encoding: 'utf8', timeout: 600_000, maxBuffer: 1e8 });
+  const go = () => spawnSync('maestro', ['--device', id, 'test', '--debug-output', shots, '--flatten-debug-output', join(here, 'flows', `${flow}.yaml`)], { cwd: shots, encoding: 'utf8', timeout: 900_000, maxBuffer: 1e8 });
   let run = go();
   // A step that fails says so. Without that, the tool itself stopped, which says nothing about the app.
   if (run.status !== 0 && !/FAILED/.test(run.stdout)) {

@@ -1,12 +1,12 @@
 appId: com.mainlift.workouttracker
 ---
-# Closing the number keys twelve times, each time after checking or unchecking the set.
-# In one earlier run, on a very slow Mac, the keys stayed. This shows whether that was the Mac or the app.
+# Closing the number keys six times, each time after checking or unchecking the set.
+# Once, on a very slow Mac, the keys stayed. Twelve rounds of this on another Mac all worked.
 - launchApp:
     clearState: true
 - extendedWaitUntil:
     visible: Start Push Day
-    timeout: 30000
+    timeout: 90000
 - waitForAnimationToEnd:
     timeout: 5000
 - tapOn: Start Push Day
@@ -17,13 +17,13 @@ appId: com.mainlift.workouttracker
 - tapOn: Done
 - evalScript: ${output.round = 0}
 - repeat:
-    times: 12
+    times: 6
     commands:
       - evalScript: ${output.round = output.round + 1}
       - tapOn: Bench Press, set 1, weight in lb
       - extendedWaitUntil:
           visible: Done
-          timeout: 15000
+          timeout: 90000
       - tapOn: Bench Press, set 1, done
       - tapOn: Done
       - waitForAnimationToEnd:

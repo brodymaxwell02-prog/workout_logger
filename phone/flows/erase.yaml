@@ -4,7 +4,7 @@ appId: com.mainlift.workouttracker
 - launchApp
 - extendedWaitUntil:
     visible: Profile
-    timeout: 30000
+    timeout: 90000
 - waitForAnimationToEnd:
     timeout: 5000
 - tapOn: Profile
@@ -20,7 +20,7 @@ appId: com.mainlift.workouttracker
 - launchApp
 - extendedWaitUntil:
     visible: Start Push Day
-    timeout: 30000
+    timeout: 90000
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: empty

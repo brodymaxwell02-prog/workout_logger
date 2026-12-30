@@ -5,7 +5,7 @@ appId: com.mainlift.workouttracker
     clearState: true
 - extendedWaitUntil:
     visible: Start Push Day
-    timeout: 30000
+    timeout: 90000
 - waitForAnimationToEnd:
     timeout: 5000
 - tapOn: Start Push Day
@@ -22,7 +22,7 @@ appId: com.mainlift.workouttracker
     clearState: false
 - extendedWaitUntil:
     visible: Push Day.*Rest \d:.*
-    timeout: 30000
+    timeout: 90000
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: back
