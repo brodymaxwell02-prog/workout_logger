@@ -4,7 +4,7 @@ name: iPhone
 on:
   push:
     branches: [claude/eloquent-hopper-dwzlg6]
-    paths: [src/**, assets/**, phone/**, app.json, package*.json, .github/workflows/iphone.yml]
+    paths: [src/**, modules/**, assets/**, phone/**, app.json, package*.json, .github/workflows/iphone.yml]
   workflow_dispatch:
 
 permissions:
@@ -94,7 +94,10 @@ jobs:
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+          "$HOME/.maestro/bin/maestro" --version
       - run: node phone/run.mjs ${{ matrix.flows }}
         env:
           DEVICE: ${{ matrix.device }}
           MAESTRO_CLI_NO_ANALYTICS: 1
+          # Free Macs can be slow, and the tool gives up after two minutes otherwise.
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: 300000

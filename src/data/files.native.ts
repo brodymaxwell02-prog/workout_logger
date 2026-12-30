@@ -15,16 +15,21 @@ export const saveFile = async (name: string, text: string): Promise<boolean> => 
   }
 };
 
+/** How long the Files window takes to slide away, with some to spare. iPhones open no other panel until it is gone. */
+const FILES_CLOSES = 1000;
+
 export const pickFile = async (): Promise<string | null> => {
   const picked = await getDocumentAsync({ type: 'application/json' });
   const asset = picked.assets?.[0];
   if (!asset) return null;
   const file = new File(asset.uri);
+  const closed = new Promise((r) => setTimeout(r, FILES_CLOSES));
   try {
     return await file.text();
   } catch {
     return '';
   } finally {
     file.delete();
+    await closed;
   }
 };

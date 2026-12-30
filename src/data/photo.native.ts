@@ -1,3 +1,4 @@
+import { requireNativeModule } from 'expo';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { launchCameraAsync, launchImageLibraryAsync, requestCameraPermissionsAsync } from 'expo-image-picker';
 import { PhotoProblem } from './photo-problem';
@@ -7,12 +8,16 @@ const MAX = 720;
 /** The app has to offer the camera itself. In a browser, the browser does. */
 export const OFFERS_CAMERA = true;
 
+const camera = requireNativeModule<{ isThere(): Promise<boolean> }>('CameraCheck');
+const NO_CAMERA = 'The camera could not be opened. You can choose a photo instead.';
+
 const take = async () => {
+  if (!(await camera.isThere())) throw new PhotoProblem(NO_CAMERA);
   if (!(await requestCameraPermissionsAsync()).granted) throw new PhotoProblem('To take photos, allow the camera for MainLift in iPhone Settings.');
   try {
     return await launchCameraAsync({ mediaTypes: ['images'], exif: false });
   } catch {
-    throw new PhotoProblem('The camera could not be opened. You can choose a photo instead.');
+    throw new PhotoProblem(NO_CAMERA);
   }
 };
 
