@@ -51,4 +51,4 @@ stays in `src/data`, with a native twin.
 
 ### Task 4: Finish
 
-- [ ] New screen in `e2e/screens.mjs`, README, iPhone compile, self-review, push, both engines on GitHub, live check.
+- [x] New screen in `e2e/screens.mjs`, README, iPhone compile, self-review, push, both engines on GitHub, live check.
