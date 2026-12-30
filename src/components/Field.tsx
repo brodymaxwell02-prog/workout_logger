@@ -47,6 +47,8 @@ export const NumberBox = ({ label, value, onChange, max, decimals = 0, faint, pl
     <TextInput
       aria-label={label}
       inputMode={decimals ? 'decimal' : 'numeric'}
+      // Number keys have no way to close themselves. This puts a Done button above them on iPhones.
+      returnKeyType="done"
       selectTextOnFocus
       autoComplete="off"
       value={typing ?? (value === null ? '' : String(value).padStart(digits, '0'))}

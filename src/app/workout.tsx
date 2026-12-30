@@ -8,7 +8,7 @@ import { Field } from '@/components/Field';
 import { IconButton } from '@/components/Icon';
 import { LibraryPicker } from '@/components/Library';
 import { Elapsed, RestBar } from '@/components/Rest';
-import { Screen, useBack, useTitle } from '@/components/Screen';
+import { KEYBOARD, Screen, useBack, useTitle } from '@/components/Screen';
 import { Confirm, Sheet } from '@/components/Sheet';
 import { Stats } from '@/components/Stats';
 import { Text } from '@/components/Text';
@@ -97,7 +97,7 @@ export default function Logger() {
         </View>
         <Button title="Finish" look="main" onPress={() => setFinishing(true)} />
       </View>
-      <ScrollView style={{ flex: 1 }} tabIndex={0} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 12, paddingBottom: 28, gap: 12 }}>
+      <ScrollView style={{ flex: 1 }} tabIndex={0} {...KEYBOARD} contentContainerStyle={{ padding: 12, paddingBottom: 28, gap: 12 }}>
         {w.exercises.length ? null : <Text color="mute" style={{ textAlign: 'center', paddingVertical: 20 }}>Add your first exercise.</Text>}
         {w.exercises.map((x, i) => (
           <ExerciseCard key={x.id} x={x} i={i} start={w.start} last={i === w.exercises.length - 1} joined={!!x.group && x.group === w.exercises[i + 1]?.group} change={change} check={check} />

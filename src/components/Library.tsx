@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
 import { useDeferredValue, useMemo, useState } from 'react';
-import { Modal, Pressable, ScrollView, View } from 'react-native';
+import { Keyboard, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EQUIPMENT, MUSCLES, search, type Exercise } from '@/domain/library';
 import { plural } from '@/domain/format';
@@ -11,6 +11,7 @@ import { Chips, Field } from './Field';
 import { Gear } from './Gear';
 import { Icon } from './Icon';
 import { OwnForm } from './OwnForm';
+import { KEYBOARD } from './Screen';
 import { useReducedMotion } from './Sheet';
 import { Text } from './Text';
 
@@ -108,14 +109,18 @@ const Picker = ({ onAdd, onClose }: { onAdd(list: Exercise[]): void; onClose(): 
   const { top, bottom } = useSafeAreaInsets();
   const [picked, setPicked] = useState<Exercise[]>([]);
   const [making, setMaking] = useState(false);
-  const toggle = (x: Exercise) => setPicked((list) => (list.some((y) => y.id === x.id) ? list.filter((y) => y.id !== x.id) : [...list, x]));
+  const toggle = (x: Exercise) => {
+    // The button that adds them would be behind the keyboard.
+    if (Platform.OS !== 'web') Keyboard.dismiss();
+    setPicked((list) => (list.some((y) => y.id === x.id) ? list.filter((y) => y.id !== x.id) : [...list, x]));
+  };
   return (
     <View style={{ flex: 1, width: '100%', maxWidth: 560 }}>
       <View style={{ paddingTop: top + 8, paddingHorizontal: 16, paddingBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <Text kind="heading" heading style={{ flex: 1 }}>{making ? 'New exercise' : 'Add exercises'}</Text>
         <Button title={making ? 'Back' : 'Close'} onPress={making ? () => setMaking(false) : onClose} />
       </View>
-      <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, paddingTop: 8, paddingBottom: 28 }}>
+      <ScrollView style={{ flex: 1 }} {...KEYBOARD} contentContainerStyle={{ padding: 16, paddingTop: 8, paddingBottom: 28 }}>
         {making ? (
           <OwnForm
             id={null}

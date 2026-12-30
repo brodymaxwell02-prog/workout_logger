@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Modal, Pressable, ScrollView, View } from 'react-native';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { AccessibilityInfo, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/theme/colors';
 import { Button } from './Button';
@@ -14,7 +14,7 @@ export const useReducedMotion = (): boolean => {
 };
 
 /** A panel that comes up from the bottom. Tapping outside it, or Escape, closes it. */
-export const Sheet = ({ open, title, onClose, children }: { open: boolean; title: string; onClose(): void; children: ReactNode }) => {
+export const Sheet = ({ open, title, onClose, onClosed, children }: { open: boolean; title: string; onClose(): void; onClosed?(): void; children: ReactNode }) => {
   const c = useColors();
   const { bottom } = useSafeAreaInsets();
   const still = useReducedMotion();
@@ -22,8 +22,8 @@ export const Sheet = ({ open, title, onClose, children }: { open: boolean; title
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   return (
-    <Modal visible={open && ready} transparent animationType={still ? 'none' : 'fade'} onRequestClose={onClose} aria-label={title}>
-      <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
+    <Modal visible={open && ready} transparent animationType={still ? 'none' : 'fade'} onRequestClose={onClose} onDismiss={onClosed} aria-label={title}>
+      <KeyboardAvoidingView enabled={Platform.OS === 'ios'} behavior="padding" style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
         <Pressable
           onPress={onClose}
           aria-hidden
@@ -36,7 +36,7 @@ export const Sheet = ({ open, title, onClose, children }: { open: boolean; title
             {children}
           </ScrollView>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };
@@ -57,17 +57,27 @@ export type MenuItem = { title: string; onPress(): void; quiet?: boolean; curren
 /** A list of things to do. Picking one closes it. */
 export const Menu = ({ open, title, items, onClose }: { open: boolean; title: string; items: MenuItem[]; onClose(): void }) => {
   const c = useColors();
+  const next = useRef<(() => void) | null>(null);
+  const pick = (item: MenuItem) => {
+    onClose();
+    // iPhones do not open a panel, the camera or the photos while another panel is still closing. Browsers only open a
+    // file chooser during the tap itself.
+    if (Platform.OS === 'ios') next.current = item.onPress;
+    else item.onPress();
+  };
+  const closed = () => {
+    const run = next.current;
+    next.current = null;
+    run?.();
+  };
   return (
-    <Sheet open={open} title={title} onClose={onClose}>
+    <Sheet open={open} title={title} onClose={onClose} onClosed={closed}>
       <View>
         {items.map((item, i) => (
           <Pressable
             key={item.title}
             role="button"
-            onPress={() => {
-              onClose();
-              item.onPress();
-            }}
+            onPress={() => pick(item)}
             style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: i ? 1 : 0, borderColor: c.line }}>
             <Text color={item.quiet ? 'mute' : 'ink'} style={{ flex: 1 }}>{item.title}</Text>
             {item.current ? <Text kind="small" color="accentText">Current</Text> : null}

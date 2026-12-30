@@ -19,6 +19,9 @@ export const useBack = (home: Href) => {
   return () => (router.canGoBack() ? router.back() : router.replace(home));
 };
 
+/** For every list with something to type in: makes room for the keyboard, and dragging puts it away. */
+export const KEYBOARD = { keyboardShouldPersistTaps: 'handled', keyboardDismissMode: Platform.OS === 'web' ? 'none' : 'interactive', automaticallyAdjustKeyboardInsets: true } as const;
+
 type Props = {
   title: string;
   before?: ReactNode;
@@ -39,7 +42,7 @@ export const Screen = ({ title, before, children, back, onBack, footer }: Props)
   const body = (
     <ScrollView
       style={{ flex: 1 }}
-      keyboardShouldPersistTaps="handled"
+      {...KEYBOARD}
       // Lets people scroll with the arrow keys even when nothing on the screen can be tapped.
       tabIndex={0}
       contentContainerStyle={{ paddingTop: top + (back ? 8 : 22), paddingHorizontal: 16, paddingBottom: 28, gap: 22 }}>
