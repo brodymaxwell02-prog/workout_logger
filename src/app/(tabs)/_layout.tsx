@@ -29,7 +29,8 @@ const TabButton = ({ title, icon, isFocused, ref, href, children: _children, ...
       accessibilityState={{ selected: !!isFocused }}
       style={{ flex: 1, minHeight: 52, alignItems: 'center', justifyContent: 'center', gap: 3 }}>
       <Icon name={icon} color={isFocused ? c.accentText : c.mute} />
-      <Text kind="small" color={isFocused ? 'accentText' : 'mute'} numberOfLines={1} style={{ fontSize: 12, lineHeight: 15 }}>
+      {/* Six names only fit at one size. iPhones never make the names of tabs larger either. */}
+      <Text kind="small" color={isFocused ? 'accentText' : 'mute'} numberOfLines={1} allowFontScaling={false} style={{ fontSize: 12, lineHeight: 15 }}>
         {title}
       </Text>
     </Pressable>

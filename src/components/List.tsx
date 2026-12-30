@@ -42,7 +42,8 @@ const ROW = { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60
 
 export const Row = ({ title, note, children }: { title: string; note?: string; children?: ReactNode }) => (
   <View style={[ROW, { flexWrap: 'wrap' }]}>
-    <View style={{ flexGrow: 1, flexShrink: 1 }}>
+    {/* If this could shrink, iPhones would squeeze the title instead of putting the rest on the next line. */}
+    <View style={{ flexGrow: 1, flexShrink: 0, maxWidth: '100%' }}>
       <Text>{title}</Text>
       {note ? <Text kind="small" color="mute">{note}</Text> : null}
     </View>

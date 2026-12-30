@@ -77,5 +77,10 @@ appId: com.mainlift.workouttracker
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: share
-- tapOn: Close
+# This sheet has no button to close it. A tap above it does.
+- tapOn:
+    point: 50%,12%
+- extendedWaitUntil:
+    notVisible: Save to Files
+    timeout: 10000
 - assertNotVisible: Backup file ready.

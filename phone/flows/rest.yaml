@@ -43,11 +43,19 @@ appId: com.mainlift.workouttracker
     timeout: 75000
     optional: true
 - takeScreenshot: alert
-- swipe:
-    start: 20%,0%
-    end: 20%,90%
+# The first swipe can take hold of the alert itself, if that is still on the screen.
 - waitForAnimationToEnd:
-    timeout: 3000
+    timeout: 8000
+- repeat:
+    times: 3
+    while:
+      notVisible: .*Rest is over.*
+    commands:
+      - swipe:
+          start: 20%,0%
+          end: 20%,90%
+      - waitForAnimationToEnd:
+          timeout: 3000
 - takeScreenshot: list
 - assertVisible: .*Rest is over.*
 - launchApp:
@@ -73,11 +81,14 @@ appId: com.mainlift.workouttracker
     visible: .*Rest is over.*
     timeout: 65000
     optional: true
-- swipe:
-    start: 20%,0%
-    end: 20%,90%
-- waitForAnimationToEnd:
-    timeout: 3000
+- repeat:
+    times: 2
+    commands:
+      - swipe:
+          start: 20%,0%
+          end: 20%,90%
+      - waitForAnimationToEnd:
+          timeout: 3000
 - takeScreenshot: quiet
 - assertNotVisible: .*Rest is over.*
 - launchApp:

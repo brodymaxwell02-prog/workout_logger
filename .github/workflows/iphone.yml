@@ -60,6 +60,7 @@ jobs:
         run: |
           plist=build/MainLift.app/Info.plist
           grep -q CameraCheck build/MainLift.app/MainLift
+          grep -q SelectNumber build/MainLift.app/MainLift
           /usr/libexec/PlistBuddy -c Print "$plist" | grep -E "Usage|BackgroundModes|MinimumOS|BundleIdentifier" || true
           ! /usr/libexec/PlistBuddy -c "Print :NSMicrophoneUsageDescription" "$plist" 2>/dev/null
           ! /usr/libexec/PlistBuddy -c "Print :UIBackgroundModes" "$plist" 2>/dev/null
@@ -80,7 +81,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { device: iPhone 17, flows: start typing workout close menus meals settings }
+          - { device: iPhone 17, flows: start typing typing:again workout close menus meals settings }
           - { device: iPhone 17, flows: rest refused photo routines backup progress erase }
           - { device: iPhone SE (3rd generation), flows: 'backup screens screens:dark screens:large' }
           - { device: iPhone 17 Pro Max, flows: 'backup screens screens:dark' }

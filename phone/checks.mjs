@@ -19,7 +19,7 @@ export const CHECKS = {
   },
   typing: (list) => {
     const typed = of(list, 'active')[0]?.data.exercises.slice(0, 2).flatMap((x) => x.sets.map((s) => `${s.weight}x${s.reps}`)).join();
-    return [['every digit is saved', typed === '123.5x14,234.5x25,345.5x36,456.5x47,567.5x58,678.5x69', typed]];
+    return [['every digit is saved, and a new number replaces the old one', typed === '79x8,234.5x25,345.5x36,456.5x47,567.5x58,678.5x69', typed]];
   },
   workout: (list) => {
     const [w] = of(list, 'workout');

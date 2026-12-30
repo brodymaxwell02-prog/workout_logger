@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, TextInput, View, type TextInputProps } from 'react-native';
+import { Platform, Pressable, ScrollView, TextInput, View, type TextInputProps } from 'react-native';
 import { parseNumber } from '@/domain/units';
 import { useColors } from '@/theme/colors';
 import { Text } from './Text';
@@ -33,7 +33,7 @@ type NumberProps = {
   onChange(value: number | null): void;
   max: number;
   decimals?: number;
-  /** Shows the number in grey, because it is only a suggestion. */
+  /** Shows the number paler, because it is only a suggestion. */
   faint?: boolean;
   plain?: boolean;
   /** Shows at least this many digits when not typing, such as 05 for minutes. */
@@ -46,29 +46,34 @@ export const NumberBox = ({ label, value, onChange, max, decimals = 0, faint, pl
   // While typing, the text is kept as typed, so "62." can become "62.5".
   const [typing, setTyping] = useState<string | null>(null);
   return (
-    <TextInput
-      aria-label={label}
-      inputMode={decimals ? 'decimal' : 'numeric'}
-      // Number keys have no way to close themselves. This puts a Done button above them on iPhones.
-      returnKeyType="done"
-      selectTextOnFocus
-      // On iPhones, a box otherwise keeps a sideways swipe that starts on it, and the row it is in cannot be swiped away.
-      rejectResponderTermination={false}
-      autoComplete="off"
-      value={typing ?? (value === null ? '' : String(value).padStart(digits, '0'))}
-      onFocus={() => setTyping(value === null ? '' : String(value))}
-      onBlur={() => setTyping(null)}
-      onChangeText={(text) => {
-        const n = parseNumber(text, max, decimals);
-        if (n === undefined) return;
-        setTyping(text);
-        onChange(n);
-      }}
-      style={{
-        width: '100%', height: 46, borderRadius: 10, padding: 0, textAlign: 'center', fontSize: 18,
-        backgroundColor: plain ? 'transparent' : c.raised, color: faint ? c.mute : c.ink, fontFamily: faint ? 'ArchivoRegular' : 'ArchivoBold',
-      }}
-    />
+    <View style={{ width: '100%', borderRadius: 10, backgroundColor: plain ? 'transparent' : c.raised }}>
+      <TextInput
+        aria-label={label}
+        inputMode={decimals ? 'decimal' : 'numeric'}
+        // Number keys have no way to close themselves. This puts a Done button above them on iPhones.
+        returnKeyType="done"
+        // On iPhones, this happens so late that it can select a digit that was just typed, and the next one then replaces it.
+        // There, modules/camera-check does it instead, before any key can be tapped.
+        selectTextOnFocus={Platform.OS !== 'ios'}
+        // On iPhones, a box otherwise keeps a sideways swipe that starts on it, and the row it is in cannot be swiped away.
+        rejectResponderTermination={false}
+        autoComplete="off"
+        value={typing ?? (value === null ? '' : String(value).padStart(digits, '0'))}
+        onFocus={() => setTyping(value === null ? '' : String(value))}
+        onBlur={() => setTyping(null)}
+        onChangeText={(text) => {
+          const n = parseNumber(text, max, decimals);
+          if (n === undefined) return;
+          setTyping(text);
+          onChange(n);
+        }}
+        style={{
+          width: '100%', height: 46, borderRadius: 10, padding: 0, textAlign: 'center', fontSize: 18, color: c.ink, fontFamily: 'ArchivoBold',
+          // Not with a color or a font. On iPhones, changing those during typing writes the text again, which can swallow the next digit.
+          opacity: faint && typing === null ? 0.65 : 1,
+        }}
+      />
+    </View>
   );
 };
 

@@ -33,7 +33,11 @@ await run('workout', async ({ server, phone, ok, engine }) => {
   await weight.tap();
   // The box selects its number a moment after the tap.
   await page.waitForTimeout(100);
+  // On an iPhone, a new style during typing rewrites the text, and that can swallow the next digit.
+  const style = () => weight.evaluate((e) => (({ color, fontFamily, fontWeight, fontSize }) => [color, fontFamily, fontWeight, fontSize].join())(getComputedStyle(e)));
+  const plain = await style();
   await page.keyboard.type('140');
+  ok('the first digit does not change how the text is written', (await style()) === plain, `${plain} ${await style()}`);
   ok('typing replaces the number, and the sets below follow', (await row(1)) === '140x8' && (await row(2)) === '140x7', `${await row(1)} ${await row(2)}`);
   for (const [text, shown] of [['142,5', '142,5'], ['142.5', '142.5'], ['-5', '142.5'], ['9999', '142.5'], ['abc', '142.5'], ['', '']]) {
     await weight.fill(text);
