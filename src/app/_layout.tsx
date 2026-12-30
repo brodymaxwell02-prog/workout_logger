@@ -9,6 +9,7 @@ import { Button } from '@/components/Button';
 import { RestWatch } from '@/components/Rest';
 import { Text } from '@/components/Text';
 import { Toast } from '@/components/Toast';
+import { clearLeftovers } from '@/data/leftovers';
 import { onOtherTab } from '@/data/tabs';
 import { rememberLook, startOffline } from '@/data/web-app';
 import { useApp } from '@/state/app';
@@ -64,6 +65,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (shown) SplashScreen.hideAsync().catch(() => {});
   }, [shown]);
+  useEffect(clearLeftovers, []);
   useEffect(() => {
     // Without this, an iPhone goes by its own light or dark setting for the clock, the keyboard and its own panels.
     if (Platform.OS !== 'web') Appearance.setColorScheme(look);

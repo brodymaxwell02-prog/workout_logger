@@ -33,10 +33,15 @@ export const CHECKS = {
       ['the numbers are the ones typed', sets.map((s) => s.weight).join() === '135,50', sets.map((s) => s.weight).join()],
     ];
   },
-  photo: (list) => {
+  photo: (list, data) => {
     const [p] = of(list, 'photo');
     const bytes = p ? Buffer.from(p.data.split(',')[1], 'base64').toString('latin1') : '';
-    return [['the photo is saved small', bytes.length > 1000 && bytes.length < 400_000, bytes.length], ['the photo holds no location', !!p && !/GPS|SecretCam/.test(bytes)]];
+    const left = readdirSync(join(data, 'Library/Caches'), { recursive: true }).filter((f) => /\.(jpe?g|png|heic)$/i.test(f));
+    return [
+      ['the photo is saved small', bytes.length > 1000 && bytes.length < 400_000, bytes.length],
+      ['the photo holds no location', !!p && !/GPS|SecretCam/.test(bytes)],
+      ['no copy of the photo stays behind', !left.length, left.join()],
+    ];
   },
   backup: (list, data) => {
     const file = JSON.parse(readFileSync(new URL('fixtures/backup.json', import.meta.url), 'utf8')).records;
