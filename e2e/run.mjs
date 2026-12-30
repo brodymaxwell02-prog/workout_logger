@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const names = process.argv[2] ? process.argv.slice(2) : ['settings', 'data', 'screens', 'offline', 'close', 'library', 'routines', 'workout', 'gym', 'progress', 'history'];
+const names = process.argv[2] ? process.argv.slice(2) : ['settings', 'data', 'screens', 'offline', 'close', 'library', 'routines', 'workout', 'gym', 'progress', 'history', 'meals'];
 const began = Date.now();
 const codes = await Promise.all(
   names.map((n) => new Promise((done) => {

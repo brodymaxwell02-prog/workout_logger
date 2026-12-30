@@ -18,8 +18,11 @@ export const Sheet = ({ open, title, onClose, children }: { open: boolean; title
   const c = useColors();
   const { bottom } = useSafeAreaInsets();
   const still = useReducedMotion();
+  // On the web, a dialog that is open from its very first moment is never treated as one, so it opens just after.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   return (
-    <Modal visible={open} transparent animationType={still ? 'none' : 'fade'} onRequestClose={onClose} aria-label={title}>
+    <Modal visible={open && ready} transparent animationType={still ? 'none' : 'fade'} onRequestClose={onClose} aria-label={title}>
       <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
         <Pressable
           onPress={onClose}

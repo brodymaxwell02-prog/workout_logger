@@ -279,3 +279,42 @@ describe('routines, own exercises and photos', () => {
     expect(app.getState()).toMatchObject({ status: 'ready', workouts: [], settings: { units: 'kg' } });
   });
 });
+
+describe('meals', () => {
+  const oats = { id: 'f1', name: 'Oats', per: [380, 13, 68, 7] as [number, number, number, number], units: [['cup', 80]] as [string, number][], unit: 0, amount: 1 };
+  it('are saved by day and meal, and an empty one is not kept', async () => {
+    const s = fake();
+    const app = await started(s);
+    await app.getState().changeMeal('2026-12-30', 'lunch', (l) => [...l, oats]);
+    await app.getState().changeMeal('2026-12-30', 'lunch', (l) => [...l, { ...oats, id: 'f2' }]);
+    expect(s.now()).toHaveLength(1);
+    expect(s.now()[0]).toMatchObject({ kind: 'meal', id: '2026-12-30 lunch', data: { foods: [{ id: 'f1' }, { id: 'f2' }] } });
+    expect((await started(s)).getState().meals['2026-12-30 lunch']!.foods).toHaveLength(2);
+    await app.getState().changeMeal('2026-12-30', 'lunch', () => []);
+    expect(s.now()).toHaveLength(0);
+    expect(app.getState().meals).toEqual({});
+  });
+  it('keep two quick changes', async () => {
+    const s = fake();
+    const app = await started(s);
+    const add = (id: string) => app.getState().changeMeal('2026-12-30', 'lunch', (l) => [...l, { ...oats, id }]);
+    await Promise.all([add('a'), add('b'), add('c')]);
+    expect((s.now()[0]!.data as { foods: unknown[] }).foods).toHaveLength(3);
+  });
+  it('keep their own copy of a food that is changed or removed later', async () => {
+    const s = fake();
+    const app = await started(s);
+    const bar = { id: 'food-1', name: 'Bar', label: [210, 20, 22, 7] as [number, number, number, number], serving: 60 };
+    await app.getState().saveFood(bar);
+    await app.getState().changeMeal('2026-12-30', 'snacks', () => [{ ...oats, name: 'Bar' }]);
+    await app.getState().saveFood({ ...bar, label: [1, 1, 1, 1] });
+    expect(app.getState().foods).toHaveLength(1);
+    await app.getState().removeFood('food-1');
+    expect(app.getState().foods).toEqual([]);
+    expect(app.getState().meals['2026-12-30 snacks']!.foods[0]!.per).toEqual(oats.per);
+    await app.getState().saveMealAs({ id: 'm1', name: 'Usual', foods: [oats] });
+    expect((await started(s)).getState().savedMeals.map((m) => m.name)).toEqual(['Usual']);
+    await app.getState().removeSavedMeal('m1');
+    expect(s.now()).toHaveLength(1);
+  });
+});

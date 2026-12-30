@@ -19,6 +19,12 @@ await run('offline', async ({ server, phone, ok }) => {
   await page.getByText('This week').waitFor();
   ok('Home opens with no connection, picture included', await page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0)));
   ok('the font loads with no connection', await page.evaluate(() => document.fonts.ready.then((f) => [...f].filter((x) => x.status === 'loaded').length >= 3)));
+  await page.goto(`${server.app}/add-food?slot=lunch`);
+  await page.getByLabel('Search foods').fill('minestrone');
+  await page.getByRole('button', { name: /^Add .*minestrone/i }).first().click();
+  await page.getByText(/calories so far/).waitFor();
+  ok('the full food list can be searched and logged with no connection', true);
+  await page.goto(`${server.app}/`);
   await page.getByRole('link', { name: 'Profile', exact: true }).click();
   await page.getByRole('button', { name: 'Light' }).click();
   await page.close();

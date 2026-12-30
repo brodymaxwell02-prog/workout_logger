@@ -17,6 +17,8 @@ United States only and free. What applies to it:
   the accessibility checks in dark and light.
 - Photos on exercises are shrunk and saved again on the phone. A test checks that the location and camera details are
   gone, and that removing an exercise erases its photo.
+- Meals, foods and goals stay on the phone like everything else. Goals start off, the app suggests no numbers, and a goal
+  under 1,200 calories shows a warning. The health notice covers estimates, allergens and anxiety about food tracking.
 - Before the App Store: a contact email, the seller name, a lawyer's read, and a
   check with VoiceOver on a real iPhone.
 - Anything marked "phase 4" below waits for accounts. Add the matching policy text

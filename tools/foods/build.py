@@ -5,7 +5,7 @@ usage: python3 build.py SR28_FOLDER SURVEY.json OUTPUT_FOLDER
 Row: [name, calories, protein, carbs, fat, [[unit, grams], ...], amount, unit index, also search for]
 Nutrition is per 100 g. Unit index -1 is grams and -2 is ounces.
 """
-import json, os, re, sys
+import json, os, re, shutil, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
 sr_dir, survey_file, out = sys.argv[1:4]
@@ -114,4 +114,6 @@ os.makedirs(out, exist_ok=True)
 for name, rows in ('foods.json', common), ('foods-all.json', rest):
     with open(os.path.join(out, name), 'w') as f:
         json.dump(rows, f, separators=(',', ':'), ensure_ascii=False)
+    # The app keeps its own copy, so the mockup can stay as it is.
+    shutil.copy(os.path.join(out, name), os.path.join(here, '../../assets/data', name))
 print(len(common), 'common,', sr, 'reference,', len(rest) - sr, 'survey,', len(common) + len(rest), 'in total')

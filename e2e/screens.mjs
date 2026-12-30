@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import { past, run, seed, title } from './lib.mjs';
 
-const PAGES = ['', 'workouts', 'routines', 'meals', 'progress', 'profile', 'legal/privacy', 'legal/terms', 'legal/health', 'legal/credits', 'nope', 'workout', 'exercises', 'exercise?id=benchpress', 'exercise?id=nope', 'own-exercise', 'routine', 'routine?id=ppl-1', 'history?id=w0', 'history?id=nope', 'records', 'edit-workout?id=w0'];
+const PAGES = ['', 'workouts', 'routines', 'meals', 'progress', 'profile', 'legal/privacy', 'legal/terms', 'legal/health', 'legal/credits', 'nope', 'workout', 'exercises', 'exercise?id=benchpress', 'exercise?id=nope', 'own-exercise', 'routine', 'routine?id=ppl-1', 'history?id=w0', 'history?id=nope', 'records', 'edit-workout?id=w0', 'add-food?slot=lunch', 'own-food'];
 const name = (p) => p.replace(/[/?=]/g, '-') || 'home';
 const NOW = Date.now();
 const set = (id, weight, done, more = {}) => ({ id, type: 'normal', weight, unit: 'lb', kg: null, reps: 12, done, doneAt: done ? NOW : null, touched: done, ...more });
@@ -14,21 +14,25 @@ const going = {
 };
 // Two years of training, so long lists and big numbers are on screen.
 const HISTORY = Array.from({ length: 200 }, (_, i) => past(`w${i}`, i * 3, [['inclinedumbbellpress', 'Incline Dumbbell Press', [[45, 12, 'warmup'], [1222.5, 100], [225, 8, 'drop']]], ['pullup', 'Pull-up', [[null, 12]]]], { note: 'Felt strong today' }));
-const FULL = [...HISTORY, { kind: 'active', id: 'now', updatedAt: NOW, data: going }];
+// A full day of food with long names, a week behind it, and goals already passed.
+const day = (ago) => { const d = new Date(); d.setDate(d.getDate() - ago); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
+const food = (id, name, amount) => ({ id, name, per: [380.5, 13.25, 68, 7], units: [['cup, not packed', 80], ['g', 1], ['oz', 28.35]], unit: 0, amount });
+const MEALS = [0, 1, 2, 3].flatMap((ago) => ['breakfast', 'lunch', 'snacks'].map((slot) => ({ kind: 'meal', id: `${day(ago)} ${slot}`, updatedAt: NOW, data: { day: day(ago), slot, foods: [food('1', 'Chicken or turkey, noodles, vegetables excluding carrots, cream sauce', 12.5), food('2', 'Oatmeal', 1)] } })));
+const FULL = [...MEALS, { kind: 'food', id: 'food-1', updatedAt: NOW, data: { id: 'food-1', name: 'Protein bar with a rather long name on the label', label: [210, 20, 22, 7], serving: null } }, ...HISTORY, { kind: 'active', id: 'now', updatedAt: NOW, data: going }];
 const shots = process.env.SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
 
 await run('screens', async ({ server, phone, ok, checkAxe }) => {
-  const check = async (look) => {
+  const check = async (look, full) => {
     const ctx = await phone({ serviceWorkers: 'block' });
     const page = await ctx.newPage();
     await page.goto(`${server.app}/profile`);
     await title(page, 'Profile');
     if (look === 'light') await page.getByRole('button', { name: 'Light' }).click();
-    // Everything is checked empty first. Then the screens that change are checked again with a lot in them.
-    const again = ['', 'workouts', 'routines', 'workout', 'exercise?id=inclinedumbbellpress', 'history?id=w0', 'progress', 'records', 'edit-workout?id=w0', 'profile'];
-    for (const [p, full] of [...PAGES.map((q) => [q, false]), ...again.map((q) => [q, true])]) {
-      if (full && p === again[0]) await seed(page, server.app, FULL);
+    // Everything is checked empty, and the screens that change are also checked with a lot in them.
+    const again = ['', 'workouts', 'routines', 'workout', 'exercise?id=inclinedumbbellpress', 'history?id=w0', 'progress', 'records', 'edit-workout?id=w0', 'profile', 'meals', 'add-food?slot=lunch'];
+    if (full) await seed(page, server.app, [...FULL, { kind: 'settings', id: 'main', updatedAt: NOW, data: { look, goals: { protein: 180, carbs: 260, fat: 75 } } }]);
+    for (const p of full ? again : PAGES) {
       await page.goto(`${server.app}/${p}`);
       await page.getByRole('heading', { level: 1 }).waitFor();
       const issues = await checkAxe(page);
@@ -65,6 +69,7 @@ await run('screens', async ({ server, phone, ok, checkAxe }) => {
       }
       await page.setViewportSize({ width: 390, height: 844 });
     }
+    if (!full) return ctx.close();
     if (look === 'dark') {
       await page.goto(`${server.app}/profile`);
       await page.getByRole('button', { name: 'Delete all my data' }).click();
@@ -84,5 +89,5 @@ await run('screens', async ({ server, phone, ok, checkAxe }) => {
     }
     await ctx.close();
   };
-  await Promise.all([check('dark'), check('light')]);
+  await Promise.all([check('dark', false), check('light', false), check('dark', true), check('light', true)]);
 });

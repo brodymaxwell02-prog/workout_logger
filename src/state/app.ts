@@ -3,7 +3,9 @@ import { openStore } from '@/data/open';
 import type { Op, Store } from '@/data/store';
 import { addExercise, begin, finish, type Goal } from '@/domain/active';
 import { makeBackup, readBackup } from '@/domain/backup';
+import type { Food, OwnFood } from '@/domain/foods';
 import { makeLibrary, type Library, type OwnExercise } from '@/domain/library';
+import { foodsAt, mealId, type Meals, type SavedMeal, type Slot } from '@/domain/meals';
 import { readData, type Kind } from '@/domain/records';
 import { mergeRoutines, PRESETS, type Routine, type SavedRoutine } from '@/domain/routines';
 import { DEFAULTS, readSettings, type Settings } from '@/domain/settings';
@@ -24,6 +26,11 @@ type Saved = {
   /** The person's own pictures, by exercise. */
   photos: Record<string, string>;
   library: Library;
+  /** Meals by their id, which is the day and the meal. */
+  meals: Meals;
+  /** Foods the person made, by name. */
+  foods: OwnFood[];
+  savedMeals: SavedMeal[];
 };
 
 type App = Saved & {
@@ -54,6 +61,14 @@ type App = Saved & {
   removeOwn(id: string): Promise<boolean>;
   setPhoto(exercise: string, photo: string | null): Promise<boolean>;
 
+  /** Changes the foods of one meal. A meal left empty is not kept. */
+  changeMeal(day: string, slot: Slot, step: (foods: Food[]) => Food[]): Promise<boolean>;
+  saveFood(food: OwnFood): Promise<boolean>;
+  /** Meals keep their own copy, so removing a food changes nothing that was logged. */
+  removeFood(id: string): Promise<boolean>;
+  saveMealAs(meal: SavedMeal): Promise<boolean>;
+  removeSavedMeal(id: string): Promise<boolean>;
+
   backup(): Promise<string>;
   /** Replaces everything with a backup. Gives back the reason if it could not. */
   restore(text: string): Promise<string | null>;
@@ -64,6 +79,7 @@ type App = Saved & {
 const put = (kind: Kind, id: string, data: unknown): Op => ({ put: { kind, id, updatedAt: Date.now(), data } });
 const remove = (kind: Kind, id: string): Op => ({ remove: { kind, id } });
 
+const byName = <T extends { name: string }>(list: T[]) => [...list].sort((a, b) => a.name.localeCompare(b.name));
 const newestFirst = (workouts: Workout[]) => [...workouts].sort((a, b) => b.start - a.start);
 
 const read = async (store: Store): Promise<Saved> => {
@@ -73,6 +89,9 @@ const read = async (store: Store): Promise<Saved> => {
   const routines: SavedRoutine[] = [];
   const own: OwnExercise[] = [];
   const photos: Record<string, string> = {};
+  const meals: Meals = {};
+  const foods: OwnFood[] = [];
+  const savedMeals: SavedMeal[] = [];
   for (const { kind, id, data } of await store.all()) {
     // A damaged record is left where it is and skipped, so the rest still opens.
     if (kind === 'settings') settings = readSettings(data);
@@ -83,9 +102,14 @@ const read = async (store: Store): Promise<Saved> => {
     else if (kind === 'workout') workouts.push(...[readData(kind, data)].filter((x) => x !== null));
     else if (kind === 'routine') routines.push(...[readData(kind, data)].filter((x) => x !== null));
     else if (kind === 'exercise') own.push(...[readData(kind, data)].filter((x) => x !== null));
+    else if (kind === 'meal') {
+      const meal = readData(kind, data);
+      if (meal) meals[mealId(meal.day, meal.slot)] = meal;
+    } else if (kind === 'food') foods.push(...[readData(kind, data)].filter((x) => x !== null));
+    else if (kind === 'savedmeal') savedMeals.push(...[readData(kind, data)].filter((x) => x !== null));
   }
   if (workouts.some((w) => w.id === active?.id)) active = null;
-  return { settings, active, workouts: newestFirst(workouts), routines: mergeRoutines(routines), own, photos, library: makeLibrary(own) };
+  return { settings, active, workouts: newestFirst(workouts), routines: mergeRoutines(routines), own, photos, library: makeLibrary(own), meals, foods: byName(foods), savedMeals: byName(savedMeals) };
 };
 
 export const makeApp = () =>
@@ -147,6 +171,9 @@ export const makeApp = () =>
       own: [],
       photos: {},
       library: makeLibrary([]),
+      meals: {},
+      foods: [],
+      savedMeals: [],
 
       async start(open = openStore) {
         try {
@@ -241,6 +268,17 @@ export const makeApp = () =>
         const photos = without(get().photos, id);
         return commit([photo ? put('photo', id, photo) : remove('photo', id)], { photos: photo ? { ...photos, [id]: photo } : photos });
       },
+
+      changeMeal(day, slot, step) {
+        const { [mealId(day, slot)]: _old, ...others } = get().meals;
+        const id = mealId(day, slot);
+        const meal = { day, slot, foods: step(foodsAt(get().meals, day, slot)) };
+        return meal.foods.length ? commit([put('meal', id, meal)], { meals: { ...others, [id]: meal } }) : commit([remove('meal', id)], { meals: others });
+      },
+      saveFood: (food) => commit([put('food', food.id, food)], { foods: byName([...get().foods.filter((f) => f.id !== food.id), food]) }),
+      removeFood: (id) => commit([remove('food', id)], { foods: get().foods.filter((f) => f.id !== id) }),
+      saveMealAs: (meal) => commit([put('savedmeal', meal.id, meal)], { savedMeals: byName([...get().savedMeals.filter((m) => m.id !== meal.id), meal]) }),
+      removeSavedMeal: (id) => commit([remove('savedmeal', id)], { savedMeals: get().savedMeals.filter((m) => m.id !== id) }),
 
       backup: async () => makeBackup(await opened().all(), new Date()),
       async restore(text) {

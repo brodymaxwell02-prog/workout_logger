@@ -1,17 +1,19 @@
+import { FOOD_LIMITS, type Food, type Macros, type OwnFood } from './foods';
 import type { OwnExercise } from './library';
+import { SLOTS, type Meal, type SavedMeal } from './meals';
 import type { RoutineExercise, SavedRoutine } from './routines';
 import { readSettings, type Settings } from './settings';
 import { toKg } from './units';
 import { LIMITS, SET_TYPES, type Workout, type WExercise, type WSet } from './workout';
 
 /** Every kind of thing the app saves. Add new kinds here, and a reader for each below. */
-export const KINDS = ['settings', 'workout', 'active', 'routine', 'exercise', 'photo'] as const;
+export const KINDS = ['settings', 'workout', 'active', 'routine', 'exercise', 'photo', 'meal', 'food', 'savedmeal'] as const;
 export type Kind = (typeof KINDS)[number];
 
 /** One saved record. `data` must be plain JSON. */
 export type Rec = { kind: Kind; id: string; updatedAt: number; data: unknown };
 
-type Data = { settings: Settings; workout: Workout; active: Workout; routine: SavedRoutine; exercise: OwnExercise; photo: string };
+type Data = { settings: Settings; workout: Workout; active: Workout; routine: SavedRoutine; exercise: OwnExercise; photo: string; meal: Meal; food: OwnFood; savedmeal: SavedMeal };
 
 /** Stops reading as soon as anything is not what it should be. */
 class Bad extends Error {}
@@ -92,6 +94,39 @@ const readPhoto = (v: unknown): string => {
   return v as string;
 };
 
+const above = (v: unknown, max?: number): number => {
+  if (num(v, max) === 0) throw new Bad();
+  return v as number;
+};
+const readMacros = (v: unknown): Macros => {
+  const m = list(v, (x) => num(x, 1e6));
+  if (m.length !== 4) throw new Bad();
+  return m as Macros;
+};
+const readFood = (v: unknown): Food => {
+  const f = obj(v);
+  const units = list(f.units, (u): [string, number] => {
+    const [label, grams] = list(u, (x) => x);
+    return [id(label), above(grams, 1e5)];
+  });
+  const at = num(f.unit);
+  if (!units[at]) throw new Bad();
+  return { id: id(f.id), name: id(f.name), per: readMacros(f.per), units, unit: at, amount: above(f.amount, FOOD_LIMITS.amount) };
+};
+const readMeal = (v: unknown): Meal => {
+  const m = obj(v);
+  if (!/^\d{4}-\d\d-\d\d$/.test(str(m.day))) throw new Bad();
+  return { day: m.day as string, slot: one(m.slot, SLOTS), foods: list(m.foods, readFood) };
+};
+const readOwnFood = (v: unknown): OwnFood => {
+  const f = obj(v);
+  return { id: id(f.id), name: id(f.name), label: readMacros(f.label), serving: maybe(f.serving, (g) => above(g, 1e5)) };
+};
+const readSavedMeal = (v: unknown): SavedMeal => {
+  const m = obj(v);
+  return { id: id(m.id), name: id(m.name), foods: list(m.foods, readFood) };
+};
+
 const READERS: { [K in Kind]: (v: unknown) => Data[K] } = {
   settings: readSettings,
   workout: (v) => readWorkout(v, true),
@@ -99,6 +134,9 @@ const READERS: { [K in Kind]: (v: unknown) => Data[K] } = {
   routine: readRoutine,
   exercise: readOwn,
   photo: readPhoto,
+  meal: readMeal,
+  food: readOwnFood,
+  savedmeal: readSavedMeal,
 };
 
 /** Checks what was saved before the app uses it. Gives null when it is damaged. */

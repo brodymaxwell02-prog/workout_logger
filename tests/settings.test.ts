@@ -18,6 +18,11 @@ describe('readSettings', () => {
     expect(readSettings({ restSeconds: 105.4 }).restSeconds).toBe(105);
     expect(readSettings({ restSeconds: NaN }).restSeconds).toBe(90);
   });
+  it('has no food goals until they are set, and drops ones that make no sense', () => {
+    expect(DEFAULTS.goals).toBeNull();
+    expect(readSettings({ goals: { protein: 180, carbs: 260, fat: 75 } }).goals).toEqual({ protein: 180, carbs: 260, fat: 75 });
+    for (const goals of [{}, 5, { protein: -1, carbs: 1, fat: 1 }, { protein: 1, carbs: 'x', fat: 1 }, { protein: 0, carbs: 0, fat: 0 }, { protein: 1e9, carbs: 1, fat: 1 }]) expect(readSettings({ goals }).goals).toBeNull();
+  });
   it('drops anything it does not know', () => {
     expect(readSettings({ admin: true })).toEqual(DEFAULTS);
   });
