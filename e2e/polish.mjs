@@ -203,5 +203,10 @@ await run('polish', async ({ server, phone, ok, checkAxe }) => {
       await ctx.close();
     },
   };
-  await Promise.all(Object.entries(parts).map(([name, part]) => part().catch((e) => ok(`${name} ran to the end`, false, e.stack.slice(0, 900)))));
+  // Two at a time.
+  const list = Object.entries(parts);
+  const lane = async () => {
+    for (let next = list.shift(); next; next = list.shift()) await next[1]().catch((e) => ok(`${next[0]} ran to the end`, false, e.stack.slice(0, 900)));
+  };
+  await Promise.all([lane(), lane()]);
 });
