@@ -33,7 +33,9 @@ export const serve = async () => {
 export const run = async (name, body) => {
   const engine = process.env.BROWSER ?? 'chromium';
   const server = await serve();
-  const browser = await playwright[engine].launch();
+  // A panel starts to listen a few milliseconds after it is drawn. In Safari's engine a test can be faster than that and
+  // lose a tap, which no person can, so there it waits a moment between steps. Chromium still goes at full speed.
+  const browser = await playwright[engine].launch({ slowMo: engine === 'webkit' ? 50 : 0 });
   const problems = [];
   let bad = 0;
   const ok = (what, pass, extra = '') => {
