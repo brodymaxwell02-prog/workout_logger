@@ -184,6 +184,22 @@ describe('a workout', () => {
     expect(app.getState().active!.exercises[0]!.sets[0]!.done).toBe(true);
     expect(app.getState().workouts).toEqual([]);
   });
+  it('saves a changed past workout in one step and puts it where its new day belongs', async () => {
+    const s = fake();
+    const app = await started(s);
+    const make = (id: string, start: number): Workout => ({ id, name: id, routine: null, start, end: start + 6e4, note: '', rest: null, exercises: [] });
+    await s.write([['a', 100], ['b', 200], ['c', 300]].map(([id, t]) => ({ put: { kind: 'workout' as const, id: id as string, updatedAt: 1, data: make(id as string, t as number) } })));
+    await app.getState().refresh();
+    expect(app.getState().workouts.map((w) => w.id)).toEqual(['c', 'b', 'a']);
+    const writes = s.writes.length;
+    expect(await app.getState().saveWorkout(make('c', 50))).toBe(true);
+    expect(s.writes.length).toBe(writes + 1);
+    expect(app.getState().workouts.map((w) => w.id)).toEqual(['b', 'a', 'c']);
+    expect(s.now()).toHaveLength(3);
+    // One that was deleted in another tab does not come back.
+    expect(await app.getState().saveWorkout(make('gone', 50))).toBe(false);
+    expect(s.now()).toHaveLength(3);
+  });
   it('can be repeated, filled in with last time', async () => {
     const app = await started(fake());
     app.getState().startWorkout({ routine: PRESETS[0]! });

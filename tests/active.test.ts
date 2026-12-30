@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as A from '@/domain/active';
+import type { Workout } from '@/domain/workout';
 import { DAY, ex, NOON, set, workout } from './make';
 
 const ctx = { workouts: [workout([ex('bench', [set(45, 10, { type: 'warmup' }), set(135, 8), set(135, 7)])], { start: NOON - DAY })], unit: 'lb' as const, now: NOON };
@@ -167,5 +168,23 @@ describe('the rest timer', () => {
     expect(A.addRest(w, -15, NOON).rest).toEqual({ end: NOON + 45_000, length: 60 });
     expect(A.addRest(w, -15, NOON + 50_000).rest).toBeNull();
     expect(A.addRest(fresh('a'), 15, NOON).rest).toBeNull();
+  });
+});
+
+describe('correcting a past workout', () => {
+  const no = () => false;
+  it('counts every filled-in set as done, and keeps when it was done', () => {
+    const w = workout([ex('bench', [set(135, 8), set(140, 8, { done: false, doneAt: null, touched: false })])]);
+    const r = A.settle(w, no);
+    const sets = 'workout' in r ? r.workout.exercises[0]!.sets : [];
+    expect(sets.map((s) => [s.done, s.touched, s.doneAt])).toEqual([[true, true, NOON], [true, true, null]]);
+  });
+  it('points out what is missing and never drops it', () => {
+    const say = (w: Workout, free = no) => { const r = A.settle(w, free); return 'problem' in r ? r.problem : null; };
+    expect(say(workout([ex('bench', [set(135, 8), set(135, null)])]))).toBe('A set of bench is missing a number. Fill it in or remove it.');
+    expect(say(workout([ex('bench', [set(null, 8)])]))).toBe('A set of bench is missing a number. Fill it in or remove it.');
+    expect(say(workout([ex('pullup', [set(null, 8)])]), () => true)).toBeNull();
+    expect(say(workout([ex('bench', [])]))).toBe('Add a set to bench, or remove it.');
+    expect(say(workout([]))).toBe('Add an exercise first. To remove the workout, go back and delete it.');
   });
 });

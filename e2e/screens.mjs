@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import { past, run, seed, title } from './lib.mjs';
 
-const PAGES = ['', 'workouts', 'routines', 'meals', 'progress', 'profile', 'legal/privacy', 'legal/terms', 'legal/health', 'legal/credits', 'nope', 'workout', 'exercises', 'exercise?id=benchpress', 'exercise?id=nope', 'own-exercise', 'routine', 'routine?id=ppl-1', 'history?id=w0', 'history?id=nope'];
+const PAGES = ['', 'workouts', 'routines', 'meals', 'progress', 'profile', 'legal/privacy', 'legal/terms', 'legal/health', 'legal/credits', 'nope', 'workout', 'exercises', 'exercise?id=benchpress', 'exercise?id=nope', 'own-exercise', 'routine', 'routine?id=ppl-1', 'history?id=w0', 'history?id=nope', 'records', 'edit-workout?id=w0'];
 const name = (p) => p.replace(/[/?=]/g, '-') || 'home';
 const NOW = Date.now();
 const set = (id, weight, done, more = {}) => ({ id, type: 'normal', weight, unit: 'lb', kg: null, reps: 12, done, doneAt: done ? NOW : null, touched: done, ...more });
@@ -26,7 +26,7 @@ await run('screens', async ({ server, phone, ok, checkAxe }) => {
     await title(page, 'Profile');
     if (look === 'light') await page.getByRole('button', { name: 'Light' }).click();
     // Everything is checked empty first. Then the screens that change are checked again with a lot in them.
-    const again = ['', 'workouts', 'routines', 'workout', 'exercise?id=inclinedumbbellpress', 'history?id=w0'];
+    const again = ['', 'workouts', 'routines', 'workout', 'exercise?id=inclinedumbbellpress', 'history?id=w0', 'progress', 'records', 'edit-workout?id=w0', 'profile'];
     for (const [p, full] of [...PAGES.map((q) => [q, false]), ...again.map((q) => [q, true])]) {
       if (full && p === again[0]) await seed(page, server.app, FULL);
       await page.goto(`${server.app}/${p}`);
@@ -35,6 +35,8 @@ await run('screens', async ({ server, phone, ok, checkAxe }) => {
       ok(`${look} /${p}${full ? ' in use' : ''} is accessible`, !issues, issues);
       for (const width of [320, 390, 1200]) {
         await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
+        // Charts measure themselves just after a change of size.
+        await page.waitForTimeout(120);
         const r = await page.evaluate(() => {
           const seen = [...document.querySelectorAll('button,[role=button],[role=link],a')].filter((e) => e.checkVisibility());
           return {

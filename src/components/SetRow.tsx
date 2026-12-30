@@ -28,7 +28,8 @@ type Props = {
   unit: Unit;
   previous: WSet | undefined;
   onEdit(patch: { weight?: number | null; reps?: number | null }): void;
-  onCheck(): void;
+  /** Without it there is no check, for a workout that is already over. */
+  onCheck?(): void;
   onMenu(): void;
   onRemove(): void;
 };
@@ -56,7 +57,8 @@ export const SetRow = ({ set, mark, name, hold, unit, previous, onEdit, onCheck,
     [x],
   );
   const label = `${name}, set ${mark}`;
-  const faint = !set.touched && !set.done;
+  const done = set.done && !!onCheck;
+  const faint = !!onCheck && !set.touched && !set.done;
   return (
     <View style={{ overflow: 'hidden', borderRadius: 10 }}>
       <View aria-hidden style={{ position: 'absolute', top: 0, right: 0, bottom: 0, justifyContent: 'center', paddingRight: 14 }}>
@@ -65,27 +67,29 @@ export const SetRow = ({ set, mark, name, hold, unit, previous, onEdit, onCheck,
       <Animated.View
         {...pan.panHandlers}
         // `pan-y` leaves scrolling to the browser and sideways moves to this row.
-        style={[{ transform: [{ translateX: x }], flexDirection: 'row', alignItems: 'center', gap: COL.gap, paddingVertical: 3, backgroundColor: set.done ? c.done : c.card, borderRadius: 10 }, { touchAction: 'pan-y' } as object]}>
+        style={[{ transform: [{ translateX: x }], flexDirection: 'row', alignItems: 'center', gap: COL.gap, paddingVertical: 3, backgroundColor: done ? c.done : c.card, borderRadius: 10 }, { touchAction: 'pan-y' } as object]}>
         <Pressable role="button" aria-label={`${label}, options`} onPress={onMenu} style={{ width: COL.set, height: 46, alignItems: 'center', justifyContent: 'center' }}>
           <Text kind="strong" color={set.type === 'normal' ? 'ink' : 'accentText'}>{mark}</Text>
         </Pressable>
         <Text kind="small" color="mute" style={{ flex: 1, fontSize: 13, lineHeight: 17 }}>{previous ? setText(previous, unit, hold) : '-'}</Text>
         <View style={{ width: COL.weight }}>
-          <NumberBox label={`${label}, weight in ${unit}`} value={inUnit(set, unit)} max={LIMITS.weight} decimals={2} faint={faint} plain={set.done} onChange={(weight) => onEdit({ weight })} />
+          <NumberBox label={`${label}, weight in ${unit}`} value={inUnit(set, unit)} max={LIMITS.weight} decimals={2} faint={faint} plain={done} onChange={(weight) => onEdit({ weight })} />
         </View>
         <View style={{ width: COL.reps }}>
-          <NumberBox label={`${label}, ${hold ? 'seconds' : 'reps'}`} value={set.reps} max={LIMITS.reps} faint={faint} plain={set.done} onChange={(reps) => onEdit({ reps })} />
+          <NumberBox label={`${label}, ${hold ? 'seconds' : 'reps'}`} value={set.reps} max={LIMITS.reps} faint={faint} plain={done} onChange={(reps) => onEdit({ reps })} />
         </View>
-        <Pressable
-          role="checkbox"
-          aria-label={`${label}, done`}
-          aria-checked={set.done}
-          onPress={onCheck}
-          style={{ width: COL.check, height: 46, alignItems: 'center', justifyContent: 'center' }}>
-          <View style={{ width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: set.done ? c.accent : c.raised }}>
-            <Icon name="check" color={set.done ? c.onAccent : c.mute} size={21} />
-          </View>
-        </Pressable>
+        {onCheck ? (
+          <Pressable
+            role="checkbox"
+            aria-label={`${label}, done`}
+            aria-checked={set.done}
+            onPress={onCheck}
+            style={{ width: COL.check, height: 46, alignItems: 'center', justifyContent: 'center' }}>
+            <View style={{ width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: set.done ? c.accent : c.raised }}>
+              <Icon name="check" color={set.done ? c.onAccent : c.mute} size={21} />
+            </View>
+          </Pressable>
+        ) : null}
       </Animated.View>
     </View>
   );

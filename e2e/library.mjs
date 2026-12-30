@@ -91,7 +91,7 @@ await run('library', async ({ server, phone, ok }) => {
   // Removing it. A past workout still uses it.
   await seed(page, server.app, [past('w1', 1, [[own, 'Red Leg Press', [[200, 10]]]])], `exercise?id=${own}`);
   await title(page, 'Red Leg Press');
-  ok('shows the last times it was done', await page.getByText('200 lb x 10').isVisible());
+  ok('shows the last times it was done', await page.getByRole('link', { name: /200 lb x 10/ }).isVisible());
   await button('Remove exercise').tap();
   await button('Keep it').tap();
   await page.getByRole('dialog').waitFor({ state: 'detached' });

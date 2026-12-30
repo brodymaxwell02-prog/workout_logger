@@ -43,6 +43,8 @@ type App = Saved & {
   /** Gives back the finished workout, or null when there was nothing to save or it did not save. */
   finishWorkout(): Promise<Workout | null>;
   discardWorkout(): Promise<void>;
+  /** Saves changes to a finished workout. Gives back false when it is gone or did not save. */
+  saveWorkout(workout: Workout): Promise<boolean>;
   deleteWorkout(id: string): Promise<boolean>;
 
   saveRoutine(routine: Routine): Promise<boolean>;
@@ -61,6 +63,8 @@ type App = Saved & {
 
 const put = (kind: Kind, id: string, data: unknown): Op => ({ put: { kind, id, updatedAt: Date.now(), data } });
 const remove = (kind: Kind, id: string): Op => ({ remove: { kind, id } });
+
+const newestFirst = (workouts: Workout[]) => [...workouts].sort((a, b) => b.start - a.start);
 
 const read = async (store: Store): Promise<Saved> => {
   let settings = DEFAULTS;
@@ -81,8 +85,7 @@ const read = async (store: Store): Promise<Saved> => {
     else if (kind === 'exercise') own.push(...[readData(kind, data)].filter((x) => x !== null));
   }
   if (workouts.some((w) => w.id === active?.id)) active = null;
-  workouts.sort((a, b) => b.start - a.start);
-  return { settings, active, workouts, routines: mergeRoutines(routines), own, photos, library: makeLibrary(own) };
+  return { settings, active, workouts: newestFirst(workouts), routines: mergeRoutines(routines), own, photos, library: makeLibrary(own) };
 };
 
 export const makeApp = () =>
@@ -194,12 +197,17 @@ export const makeApp = () =>
         if (!done) return null;
         const ok = await commit([remove('active', 'now'), put('workout', done.id, done)], {
           active: null,
-          workouts: [done, ...workouts].sort((a, b) => b.start - a.start),
+          workouts: newestFirst([done, ...workouts]),
         });
         return ok ? done : null;
       },
       async discardWorkout() {
         await commit([remove('active', 'now')], { active: null });
+      },
+      async saveWorkout(workout) {
+        const { workouts } = get();
+        if (!workouts.some((w) => w.id === workout.id)) return false;
+        return commit([put('workout', workout.id, workout)], { workouts: newestFirst(workouts.map((w) => (w.id === workout.id ? workout : w))) });
       },
       deleteWorkout: (id) => commit([remove('workout', id)], { workouts: get().workouts.filter((w) => w.id !== id) }),
 

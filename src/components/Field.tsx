@@ -34,10 +34,12 @@ type NumberProps = {
   /** Shows the number in grey, because it is only a suggestion. */
   faint?: boolean;
   plain?: boolean;
+  /** Shows at least this many digits when not typing, such as 05 for minutes. */
+  digits?: number;
 };
 
 /** A box for one number. Anything that is not a sensible number is not accepted. */
-export const NumberBox = ({ label, value, onChange, max, decimals = 0, faint, plain }: NumberProps) => {
+export const NumberBox = ({ label, value, onChange, max, decimals = 0, faint, plain, digits = 1 }: NumberProps) => {
   const c = useColors();
   // While typing, the text is kept as typed, so "62." can become "62.5".
   const [typing, setTyping] = useState<string | null>(null);
@@ -47,7 +49,7 @@ export const NumberBox = ({ label, value, onChange, max, decimals = 0, faint, pl
       inputMode={decimals ? 'decimal' : 'numeric'}
       selectTextOnFocus
       autoComplete="off"
-      value={typing ?? (value === null ? '' : String(value))}
+      value={typing ?? (value === null ? '' : String(value).padStart(digits, '0'))}
       onFocus={() => setTyping(value === null ? '' : String(value))}
       onBlur={() => setTyping(null)}
       onChangeText={(text) => {

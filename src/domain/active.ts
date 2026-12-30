@@ -139,6 +139,16 @@ export const finish = (w: Workout, now: number): Workout | null => {
   return exercises.length ? { ...w, exercises, rest: null, end: endOf(w, now) } : null;
 };
 
+/** A past workout after it was changed, ready to save. Anything without its numbers is pointed out, never left out. */
+export const settle = (w: Workout, isFree: (x: WExercise) => boolean): Toggled => {
+  if (!w.exercises.length) return { problem: 'Add an exercise first. To remove the workout, go back and delete it.' };
+  for (const x of w.exercises) {
+    if (!x.sets.length) return { problem: `Add a set to ${x.name}, or remove it.` };
+    if (x.sets.some((s) => !s.reps || (s.weight === null && !isFree(x)))) return { problem: `A set of ${x.name} is missing a number. Fill it in or remove it.` };
+  }
+  return { workout: { ...w, exercises: w.exercises.map((x) => ({ ...x, sets: x.sets.map((s) => ({ ...s, done: true, touched: true })) })) } };
+};
+
 /** Undoes removing a set. */
 export const putBackSet = (w: Workout, exerciseId: string, j: number, s: WSet): Workout => {
   const i = w.exercises.findIndex((x) => x.id === exerciseId);

@@ -65,6 +65,7 @@ export default function PastWorkout() {
       </View>
       <View style={{ gap: 8 }}>
         <Button title="Repeat this workout" look="main" onPress={() => start({ workout: w })} />
+        <Button title="Edit workout" onPress={() => router.push({ pathname: '/edit-workout', params: { id: w.id } })} />
         <Button title="Delete workout" look="quiet" onPress={() => setAsking(true)} />
       </View>
       <Confirm
