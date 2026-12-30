@@ -153,7 +153,11 @@ const attempt = async (name, last) => {
   const ok = run.status === 0;
   if (!ok && last) bad++;
   await say(`${ok ? 'ok  ' : last ? 'FAIL' : 'again'} ${name} on ${model}, ${Math.round((Date.now() - start) / 1000)} s`);
-  if (flow === 'lab') await say([...new Set(files(shots, 'maestro.log').flatMap((f) => readFileSync(f, 'utf8').split('\n').filter((l) => /LAB .* got /.test(l))))].map((l) => `ok   ${l.slice(0, 600)}`).join('\n') || 'ok   lab: nothing measured');
+  if (flow === 'lab') {
+    await say([...new Set(files(shots, 'maestro.log').flatMap((f) => readFileSync(f, 'utf8').split('\n').filter((l) => /JsConsole: LAB/.test(l))))].map((l) => `ok   ${l.replace(/ \[.*JsConsole:/, '')}`).join('\n'));
+    const seen = spawnSync('xcrun', ['simctl', 'spawn', id, 'log', 'show', '--style', 'compact', '--start', new Date(start).toISOString().slice(0, 19).replace('T', ' ') + '+0000', '--predicate', 'eventMessage BEGINSWITH "LABN"'], { encoding: 'utf8', timeout: 120_000, maxBuffer: 1e8 }).stdout ?? '';
+    await say(seen.split('\n').flatMap((l) => l.match(/LABN .*/)?.[0] ?? []).join('\n'));
+  }
   if (!ok) await say(`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-6000));
   if (ok && CHECKS[flow]) {
     try {

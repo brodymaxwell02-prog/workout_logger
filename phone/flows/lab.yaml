@@ -1,8 +1,41 @@
 appId: com.mainlift.workouttracker
 ---
-# Types 111 fast into the first box after opening, four times, in one of the ways of phone/lab.
-- repeat:
-    times: 4
+# Types numbers fast, in one of the ways of phone/lab. In the real app only the first box after opening, four times.
+- runFlow:
+    when:
+      true: ${CASE == 'app'}
+    commands:
+      - repeat:
+          times: 4
+          commands:
+            - launchApp:
+                clearState: true
+            - extendedWaitUntil:
+                visible: Lab app
+                timeout: 90000
+            - waitForAnimationToEnd:
+                timeout: 5000
+            - tapOn: Lab app
+            - extendedWaitUntil:
+                visible: Start Push Day
+                timeout: 90000
+            - waitForAnimationToEnd:
+                timeout: 5000
+            - tapOn: Start Push Day
+            - tapOn: Bench Press, set 1, weight in lb
+            - waitForAnimationToEnd:
+                timeout: 3000
+            - tapOn:
+                point: 17%,70%
+                repeat: 4
+                delay: 100
+            - waitForAnimationToEnd:
+                timeout: 3000
+            - copyTextFrom: Bench Press, set 1, weight in lb
+            - evalScript: ${console.log('LAB app got ' + maestro.copiedText)}
+- runFlow:
+    when:
+      true: ${CASE != 'app'}
     commands:
       - launchApp:
           clearState: true
@@ -12,40 +45,20 @@ appId: com.mainlift.workouttracker
       - waitForAnimationToEnd:
           timeout: 5000
       - tapOn: Lab ${CASE}
-      - runFlow:
-          when:
-            true: ${CASE == 'app'}
+      - repeat:
+          times: 12
           commands:
-            - extendedWaitUntil:
-                visible: Start Push Day
-                timeout: 90000
+            - tapOn: lab box
             - waitForAnimationToEnd:
-                timeout: 5000
-            - tapOn: Start Push Day
-      - tapOn: lab box|Bench Press, set 1, weight in lb
-      - waitForAnimationToEnd:
-          timeout: 3000
-      - tapOn:
-          point: 17%,70%
-          repeat: 3
-          delay: 100
-      - waitForAnimationToEnd:
-          timeout: 3000
-      - runFlow:
-          when:
-            true: ${CASE == 'app'}
-          commands:
-            - copyTextFrom: Bench Press, set 1, weight in lb
-      - runFlow:
-          when:
-            true: ${CASE != 'app'}
-          commands:
+                timeout: 3000
+            - tapOn:
+                point: 17%,70%
+                repeat: 4
+                delay: 100
+            - waitForAnimationToEnd:
+                timeout: 3000
             - tapOn: Show log
-            - extendedWaitUntil:
-                visible:
-                  id: lab-log
-                  text: .*@.*
-                timeout: 30000
             - copyTextFrom:
                 id: lab-log
-      - evalScript: ${console.log('LAB ' + CASE + ' got ' + maestro.copiedText)}
+            - evalScript: ${console.log('LAB ' + CASE + ' got ' + maestro.copiedText)}
+            - tapOn: Again

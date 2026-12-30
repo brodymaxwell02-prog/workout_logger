@@ -33,6 +33,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Something to compare the app with. See phone/lab.
+      - if: startsWith(inputs.flows, 'lab')
+        run: cp -r phone/lab/native modules/lab
       # Everything that ends up in the app apart from its JavaScript and pictures.
       - id: native
         run: echo "print=$(npx @expo/fingerprint fingerprint:generate --platform ios | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).hash')" >> "$GITHUB_OUTPUT"
