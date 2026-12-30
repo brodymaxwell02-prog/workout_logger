@@ -5,6 +5,8 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Start Push Day
     timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn: Start Push Day
 - tapOn: Bench Press.*Goal.*
 - tapOn: Use your own photo
@@ -42,6 +44,8 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Push Day.*
     timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn: Routines
 - tapOn: Meals
 - tapOn: Home

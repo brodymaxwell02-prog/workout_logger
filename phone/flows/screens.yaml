@@ -54,6 +54,8 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Meals
     timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn: Meals
 - scrollUntilVisible:
     element: Add food to breakfast

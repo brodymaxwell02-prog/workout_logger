@@ -5,6 +5,8 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Start Push Day
     # The first start on a Mac that was just switched on.
+- waitForAnimationToEnd:
+    timeout: 5000
     timeout: 120000
 - takeScreenshot: home
 - tapOn:

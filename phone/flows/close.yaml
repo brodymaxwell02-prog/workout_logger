@@ -6,6 +6,8 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Start Push Day
     timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn: Start Push Day
 - tapOn: Bench Press, set 1, weight in lb
 - waitForAnimationToEnd:
@@ -21,6 +23,8 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Push Day.*Rest \d:.*
     timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
 - takeScreenshot: back
 - tapOn: Push Day.*Rest \d:.*
 - assertVisible: Skip rest

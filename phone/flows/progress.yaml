@@ -5,6 +5,8 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Progress
     timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn: Progress
 - waitForAnimationToEnd:
     timeout: 3000

@@ -7,6 +7,8 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Start Push Day
     timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn: Start Push Day
 - tapOn: Bench Press, set 1, weight in lb
 - waitForAnimationToEnd:

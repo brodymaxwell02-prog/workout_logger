@@ -5,6 +5,8 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Start Push Day
     timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn: Meals
 - tapOn: Set goals
 - tapOn:
