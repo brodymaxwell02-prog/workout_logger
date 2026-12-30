@@ -122,7 +122,8 @@ const restart = async () => {
 };
 
 let bad = 0;
-for (const name of flows) {
+/** One try at a flow. What goes wrong is always printed, but in the first try it does not count yet. */
+const attempt = async (name, last) => {
   const [flow, way] = name.split(':');
   const start = Date.now();
   if (way === 'dark') setLook('dark');
@@ -134,6 +135,7 @@ for (const name of flows) {
   if (ASKS.includes(flow)) fresh();
   // Maestro puts the pictures it takes with its own notes.
   const shots = join(out, 'debug', name.replace(':', '-'));
+  rmSync(shots, { recursive: true, force: true });
   mkdirSync(shots, { recursive: true });
   const go = () => spawnSync('maestro', ['--device', id, 'test', '--debug-output', shots, '--flatten-debug-output', join(here, 'flows', `${flow}.yaml`)], { cwd: shots, encoding: 'utf8', timeout: 900_000, maxBuffer: 1e8 });
   let run = go();
@@ -149,8 +151,8 @@ for (const name of flows) {
     run = go();
   }
   const ok = run.status === 0;
-  if (!ok) bad++;
-  await say(`${ok ? 'ok  ' : 'FAIL'} ${name} on ${model}, ${Math.round((Date.now() - start) / 1000)} s`);
+  if (!ok && last) bad++;
+  await say(`${ok ? 'ok  ' : last ? 'FAIL' : 'again'} ${name} on ${model}, ${Math.round((Date.now() - start) / 1000)} s`);
   if (!ok) await say(`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-6000));
   if (ok && CHECKS[flow]) {
     try {
@@ -187,7 +189,11 @@ for (const name of flows) {
     await say(`${good ? 'ok  ' : 'FAIL'} start: the clock can be read`);
   }
   if (way === 'large') simctl('ui', id, 'content_size', 'large');
-}
+  return ok;
+};
+
+// Free Macs can be so slow that one look at the screen takes 40 seconds, and a step then gives up on something that is there.
+for (const name of flows) if (!(await attempt(name, false))) await attempt(name, true);
 
 watch.kill();
 const used = existsSync(calls) ? [...new Set(readFileSync(calls, 'utf8').split('\n').filter((l) => l.startsWith('MainLift')))] : [];

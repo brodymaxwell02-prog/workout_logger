@@ -5,9 +5,9 @@ appId: com.mainlift.workouttracker
 - extendedWaitUntil:
     visible: Start Push Day
     # The first start on a Mac that was just switched on.
+    timeout: 120000
 - waitForAnimationToEnd:
     timeout: 5000
-    timeout: 120000
 - takeScreenshot: home
 - tapOn:
     text: Workouts
@@ -35,4 +35,6 @@ appId: com.mainlift.workouttracker
 - tapOn: Start Push Day
 - waitForAnimationToEnd:
     timeout: 3000
-- assertVisible: Bench Press, set 1, weight in lb
+- extendedWaitUntil:
+    visible: Bench Press, set 1, weight in lb
+    timeout: 90000
