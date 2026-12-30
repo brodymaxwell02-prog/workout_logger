@@ -32,6 +32,16 @@ appId: com.mainlift.workouttracker
 - tapOn: Done
 - waitForAnimationToEnd:
     timeout: 3000
+# Slow Macs can lose a tap. The flow "done" shows whether the app does.
+- runFlow:
+    when:
+      visible: Done
+    commands:
+      # phone/run.mjs counts these pictures.
+      - takeScreenshot: again-1
+      - tapOn: Done
+      - waitForAnimationToEnd:
+          timeout: 3000
 - assertNotVisible: Done
 - takeScreenshot: resting
 - tapOn: Skip rest

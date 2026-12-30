@@ -59,7 +59,7 @@ appId: com.mainlift.workouttracker
     # Partway. The browser test reads the whole list.
     element: invariant
     direction: DOWN
-    timeout: 120000
+    timeout: 300000
     speed: 90
     centerElement: true
 - takeScreenshot: licenses

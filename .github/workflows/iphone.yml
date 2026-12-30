@@ -84,7 +84,7 @@ jobs:
           - { device: iPhone 17, flows: start typing typing:again workout close menus meals settings }
           - { device: iPhone 17, flows: rest refused photo routines backup progress erase }
           - { device: iPhone SE (3rd generation), flows: 'backup screens screens:dark screens:large' }
-          - { device: iPhone 17 Pro Max, flows: 'backup screens screens:dark' }
+          - { device: iPhone 17 Pro Max, flows: 'done backup screens screens:dark' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

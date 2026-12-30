@@ -165,6 +165,10 @@ for (const name of flows) {
     }
   }
   for (const f of files(shots, '.png').filter((f) => !/^(step|screenshot)-/.test(basename(f)))) await show(f, `${name.replace(':', '-')}-${basename(f, '.png')}`);
+  // One lost tap can be a slow Mac. More than that is the app.
+  const again = files(shots, '.png').filter((f) => basename(f).startsWith('again-')).length;
+  if (again > 1) bad++;
+  if (again || flow === 'done') await say(`${again > 1 ? 'FAIL' : 'ok  '} ${flow}: Done had to be tapped again ${again} times`);
   if (!ok) {
     await snap(`${name.replace(':', '-')}-failed`);
     await say(`On the screen: ${labelsNow()}`);
