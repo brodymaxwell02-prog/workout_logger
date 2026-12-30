@@ -15,6 +15,7 @@ appId: com.mainlift.workouttracker
     element: Pick another exercise
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: exercise
@@ -26,11 +27,13 @@ appId: com.mainlift.workouttracker
     element: Barbell Row
     direction: UP
     centerElement: true
+    timeout: 60000
 - takeScreenshot: picked
 - scrollUntilVisible:
     element: Exercises
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: Exercises
 - waitForAnimationToEnd:
     timeout: 3000

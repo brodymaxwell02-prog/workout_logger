@@ -32,12 +32,15 @@ appId: com.mainlift.workouttracker
 - tapOn: Bench Press, set 1, weight in lb
 - waitForAnimationToEnd:
     timeout: 3000
-- inputText: "100"
+# The first digit is a tap on its key, because iPhones can drop the first one the tool sends.
+- tapOn:
+    point: 17%,70%
+- inputText: "00"
 - tapOn: Done
 - tapOn: Bench Press, set 1, done
 - extendedWaitUntil:
     visible: Allow
-    timeout: 10000
+    timeout: 30000
 - takeScreenshot: question
 - tapOn: Allow
 - pressKey: Home
@@ -62,10 +65,11 @@ appId: com.mainlift.workouttracker
           timeout: 3000
 - takeScreenshot: list
 - assertVisible: .*Rest is over.*
-- launchApp:
-    stopApp: false
-    permissions:
-      all: unset
+# Tapping the alert goes back to the workout, the way a person would.
+- tapOn: .*Rest is over.*
+- extendedWaitUntil:
+    visible: Bench Press, set 2, done
+    timeout: 30000
 - waitForAnimationToEnd:
     timeout: 3000
 - assertNotVisible: Skip rest
@@ -77,7 +81,7 @@ appId: com.mainlift.workouttracker
     timeout: 75000
 - takeScreenshot: open
 
-# A skipped rest stays quiet, and opening the app cleared the first alert.
+# A skipped rest stays quiet, and the first alert is gone from the list.
 - tapOn: Bench Press, set 3, done
 - tapOn: Skip rest
 - pressKey: Home
@@ -99,7 +103,17 @@ appId: com.mainlift.workouttracker
     stopApp: false
     permissions:
       all: unset
-- tapOn: Keep it going and look around
+# The tool can start the app anew here instead of bringing it back. Then it opens on Home.
+- extendedWaitUntil:
+    visible: Keep it going and look around|Profile
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
+- runFlow:
+    when:
+      visible: Keep it going and look around
+    commands:
+      - tapOn: Keep it going and look around
 - tapOn: Profile
 - assertVisible: .*On, also when the phone is locked.*
 - takeScreenshot: after

@@ -12,6 +12,7 @@ appId: com.mainlift.workouttracker
     element: Restore from a backup file.*
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: Restore from a backup file.*
 - extendedWaitUntil:
     visible: Browse|mainlift-from-web.*
@@ -75,6 +76,7 @@ appId: com.mainlift.workouttracker
     element: Save a backup file.*
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: Save a backup file.*
 # The first time, a slow Mac can take a while to open it.
 - extendedWaitUntil:

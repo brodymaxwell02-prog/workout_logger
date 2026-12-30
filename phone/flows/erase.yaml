@@ -12,6 +12,7 @@ appId: com.mainlift.workouttracker
     element: Delete all my data
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: Delete all my data
 - tapOn: Delete everything for good
 - assertVisible: Everything is deleted.

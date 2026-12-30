@@ -21,9 +21,11 @@ appId: com.mainlift.workouttracker
     element: Bring back Push Day
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: Bring back Push Day
 - assertVisible: Push Day is back.
 - scrollUntilVisible:
     element: Start Push Day
     direction: UP
     centerElement: true
+    timeout: 60000

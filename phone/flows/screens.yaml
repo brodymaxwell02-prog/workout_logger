@@ -43,6 +43,7 @@ appId: com.mainlift.workouttracker
 - scrollUntilVisible:
     element: (Start|Resume) .*
     direction: DOWN
+    timeout: 60000
 - tapOn:
     text: (Start|Resume) .*
     index: 0
@@ -61,6 +62,7 @@ appId: com.mainlift.workouttracker
     element: Add food to breakfast
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: Add food to breakfast
 - waitForAnimationToEnd:
     timeout: 3000

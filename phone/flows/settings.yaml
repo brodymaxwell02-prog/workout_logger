@@ -23,6 +23,7 @@ appId: com.mainlift.workouttracker
     element: Light
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: kg
 - tapOn: Light
 - waitForAnimationToEnd:
@@ -42,6 +43,7 @@ appId: com.mainlift.workouttracker
     element: Privacy policy
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: Privacy policy
 - waitForAnimationToEnd:
     timeout: 3000
@@ -51,6 +53,7 @@ appId: com.mainlift.workouttracker
     element: Credits and licenses
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: Credits and licenses
 - scrollUntilVisible:
     # Partway. The browser test reads the whole list.

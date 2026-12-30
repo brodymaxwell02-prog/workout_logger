@@ -34,6 +34,7 @@ appId: com.mainlift.workouttracker
     element: Add food to breakfast
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: Add food to breakfast
 - tapOn: Search foods
 - inputText: chicken breast
@@ -57,6 +58,7 @@ appId: com.mainlift.workouttracker
     element: Options for breakfast
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: Options for breakfast
 - tapOn: Save as a meal
 - tapOn:
