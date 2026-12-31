@@ -9,22 +9,24 @@ on:
     inputs:
       flows:
         description: Only these tests, on an iPhone 17
+      xcode:
+        description: Try a newer Xcode, such as 27.2, also for a real iPhone
 
 permissions:
   contents: read
 
 concurrency:
-  group: iphone-${{ github.ref }}-${{ inputs.flows }}
+  group: iphone-${{ github.ref }}-${{ inputs.flows }}-${{ inputs.xcode }}
   # Free Macs can take a while to get, so a build that waits for one keeps its place.
   cancel-in-progress: false
 
 env:
   EXPO_NO_TELEMETRY: 1
-  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+  DEVELOPER_DIR: /Applications/Xcode_${{ inputs.xcode || '26.6' }}.app/Contents/Developer
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: ${{ inputs.xcode && 'xcode-27' || 'macos-26' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +45,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: build/MainLift.app
-          key: iphone-xcode26.6-${{ steps.native.outputs.print }}-${{ hashFiles('modules/**') }}
+          key: iphone-xcode${{ inputs.xcode || '26.6' }}-${{ steps.native.outputs.print }}-${{ hashFiles('modules/**') }}
       - name: Build all of it
         if: steps.kept.outputs.cache-hit != 'true'
         run: |
@@ -81,7 +83,7 @@ jobs:
 
   phones:
     needs: build
-    runs-on: macos-26
+    runs-on: ${{ inputs.xcode && 'xcode-27' || 'macos-26' }}
     timeout-minutes: 75
     strategy:
       fail-fast: false
@@ -116,3 +118,34 @@ jobs:
           MAESTRO_CLI_NO_ANALYTICS: 1
           # Free Macs can be slow, and the tool gives up after two minutes otherwise.
           MAESTRO_DRIVER_STARTUP_TIMEOUT: 300000
+
+  # The same app for a real iPhone. It is not signed, so it cannot be installed yet.
+  device:
+    if: inputs.xcode
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: ls -d /Applications/Xcode*.app && xcodebuild -version
+      - name: Build it
+        run: |
+          set -o pipefail
+          npx expo prebuild -p ios --no-install
+          (cd ios && pod install)
+          xcodebuild -workspace ios/MainLift.xcworkspace -scheme MainLift -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/MainLift.xcarchive -derivedDataPath build/derived \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO archive > build.log 2>&1 \
+            || { grep -nE "error:|fatal|FAILED" build.log | head -60; tail -40 build.log; exit 1; }
+      - name: Look inside
+        run: |
+          app=build/MainLift.xcarchive/Products/Applications/MainLift.app
+          du -sh "$app"
+          ls "$app"
+          /usr/libexec/PlistBuddy -c Print "$app/Info.plist"
+          plutil -p "$app/PrivacyInfo.xcprivacy" || echo "no privacy file"
+          ls build/MainLift.xcarchive/dSYMs
