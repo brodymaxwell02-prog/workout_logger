@@ -1,0 +1,25 @@
+appId: com.mainlift.workouttracker
+---
+# The first tap after opening the app, eight times. A few times it did nothing on a slow Mac. A picture called lost-… is made each time.
+- evalScript: ${output.round = 0}
+- repeat:
+    times: 8
+    commands:
+      - evalScript: ${output.round = output.round + 1}
+      - launchApp:
+          clearState: true
+      - extendedWaitUntil:
+          visible: Start Push Day
+          timeout: 90000
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - tapOn: Start Push Day
+      - extendedWaitUntil:
+          visible: Bench Press, set 1, weight in lb
+          timeout: 60000
+          optional: true
+      - runFlow:
+          when:
+            visible: Start Push Day
+          commands:
+            - takeScreenshot: lost-${output.round}

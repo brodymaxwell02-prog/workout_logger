@@ -17,8 +17,16 @@ extension UIWindow {
       let p = t.location(in: nil)
       let phase = t.phase == .began ? "down" : t.phase == .ended ? "up" : "cancelled"
       note("\(phase) \(Int(p.x)),\(Int(p.y)) late \(Int((CACurrentMediaTime() - t.timestamp) * 1000)) \(type(of: self))")
+      // What is under the finger, and what else is waiting for this touch.
+      let under = t.view.map { "\(type(of: $0)) '\($0.accessibilityLabel ?? "")'" } ?? "nothing"
+      let waiting = (t.gestureRecognizers ?? []).map { "\(type(of: $0)) \($0.state.rawValue)" }.joined(separator: ", ")
+      note("\(phase) on \(under), waiting: \(waiting)")
     }
     lab_sendEvent(event)
+    for t in event.allTouches ?? [] where t.phase == .ended || t.phase == .cancelled {
+      let after = (t.gestureRecognizers ?? []).map { "\(type(of: $0)) \($0.state.rawValue)" }.joined(separator: ", ")
+      note("after: \(after)")
+    }
   }
 }
 
@@ -72,6 +80,7 @@ public class LabModule: Module {
       swap(UIWindow.self, #selector(UIWindow.sendEvent(_:)), #selector(UIWindow.lab_sendEvent(_:)))
       swap(UITextField.self, NSSelectorFromString("setAttributedText:"), #selector(UITextField.lab_setAttributedText(_:)))
       hear("textInputDidChange")
+      note("opened")
       self.watcher = NotificationCenter.default.addObserver(forName: UITextField.textDidChangeNotification, object: nil, queue: nil) { n in
         note("text '\((n.object as? UITextField)?.text ?? "")'")
       }
