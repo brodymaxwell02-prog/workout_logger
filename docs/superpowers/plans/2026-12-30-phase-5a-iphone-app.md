@@ -105,7 +105,7 @@ lines like the browser tests, and prints each screenshot as a small JPEG in base
 
 ### Task 6: Finish
 
-- [ ] vitest, tsc, browser checks, the iPhone workflow green twice in a row on the same commit.
+- [x] vitest, tsc, browser checks, the iPhone workflow green twice in a row on the same commit.
 - [x] README: how to run it, what was tested, and what was not.
 - [x] The 5B list in this file: camera, real vibration, alerts with the screen locked, silent switch, Focus, speed, one-handed use at the gym.
 - [x] Self-review, push, live check that the home screen version did not change except on purpose.
@@ -125,6 +125,11 @@ lines like the browser tests, and prints each screenshot as a small JPEG in base
 - A flow that fails runs once more, because free Macs are slow. Only the second failure counts. The first one is printed in
   full, starting with `again`, and must be read. Wrong data, crashes and network use count at once.
 
+Both full rounds passed on commit `0995c70`. In one of them three flows needed their second try: twice the Mac was too slow to
+read a screen that was already right, and once the first tap on Start Push Day after opening the app did nothing. That had
+happened before, on slow Macs only. `noted first` opened the app 24 times to find out why. All 24 taps reached the app and were
+answered, so the cause is not known. It is on the 5B list.
+
 Known and left for later: tapping a rest alert after the phone closed the app opens Home with Resume, not the workout. When the
 phone closes the app while the share window is open, the backup copy is only cleared at the next start.
 
@@ -140,6 +145,7 @@ A simulated iPhone has no camera, no vibration and no real hand. Try each of the
 - [ ] Speed: scrolling the 970 exercises, searching foods, and opening the app with a year of workouts in it.
 - [ ] One-handed use at the gym: a whole workout, with sweaty fingers and a bar in the way.
 - [ ] Typing fast with a thumb: no digit is lost.
+- [ ] The first tap: close the app, open it and tap Start right away, ten times. It works every time.
 - [ ] VoiceOver: log a set with the screen reader on.
 - [ ] Backup: save it to Files and to another app, then restore it.
 - [ ] A phone call or a dead battery in the middle of a workout: nothing is lost.
