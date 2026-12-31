@@ -73,10 +73,7 @@ public class LabModule: Module {
       swap(UITextField.self, NSSelectorFromString("setAttributedText:"), #selector(UITextField.lab_setAttributedText(_:)))
       hear("textInputDidChange")
       self.watcher = NotificationCenter.default.addObserver(forName: UITextField.textDidChangeNotification, object: nil, queue: nil) { n in
-        let text = (n.object as? UITextField)?.text ?? ""
-        note("text '\(text)'")
-        // What a busy phone does now and then: the next keys wait until the app has answered the first one.
-        if text.count == 1 { DispatchQueue.main.async { usleep(700_000) } }
+        note("text '\((n.object as? UITextField)?.text ?? "")'")
       }
       DispatchQueue.main.async {
         let link = CADisplayLink(target: Ticker { [weak self] in

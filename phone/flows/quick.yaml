@@ -98,3 +98,14 @@ appId: com.mainlift.workouttracker
     repeat: 2
     delay: 1
 - tapOn: Done
+# The same number once more, after clearing it with the key for that, which leaves the box as empty as a new one.
+- tapOn: Incline Dumbbell Press, set 3, weight in lb
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: 83%,88%
+- tapOn:
+    point: 50%,70%
+    repeat: 3
+    delay: 1
+- tapOn: Done
