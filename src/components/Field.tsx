@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Platform, Pressable, ScrollView, TextInput, View, type TextInputProps } from 'react-native';
+import { Platform, Pressable, ScrollView, View, type TextInputProps } from 'react-native';
 import { parseNumber } from '@/domain/units';
 import { useColors } from '@/theme/colors';
+import { Input } from './Input';
 import { Text } from './Text';
 
 type FieldProps = Omit<TextInputProps, 'style'> & { label: string; hideLabel?: boolean };
@@ -11,7 +12,7 @@ export const Field = ({ label, hideLabel, multiline, ...rest }: FieldProps) => {
   return (
     <View style={{ gap: 6 }}>
       {hideLabel ? null : <Text kind="small" color="mute">{label}</Text>}
-      <TextInput
+      <Input
         aria-label={label}
         multiline={multiline}
         placeholderTextColor={c.mute}
@@ -47,7 +48,7 @@ export const NumberBox = ({ label, value, onChange, max, decimals = 0, faint, pl
   const [typing, setTyping] = useState<string | null>(null);
   return (
     <View style={{ width: '100%', borderRadius: 10, backgroundColor: plain ? 'transparent' : c.raised }}>
-      <TextInput
+      <Input
         aria-label={label}
         inputMode={decimals ? 'decimal' : 'numeric'}
         // Number keys have no way to close themselves. This puts a Done button above them on iPhones.
