@@ -28,7 +28,7 @@ appId: com.mainlift.workouttracker
             - tapOn:
                 point: 17%,70%
                 repeat: 4
-                delay: 100
+                delay: 1
             - waitForAnimationToEnd:
                 timeout: 3000
             - copyTextFrom: Bench Press, set 1, weight in lb
@@ -54,7 +54,7 @@ appId: com.mainlift.workouttracker
             - tapOn:
                 point: 17%,70%
                 repeat: 4
-                delay: 100
+                delay: 1
             - waitForAnimationToEnd:
                 timeout: 3000
             - tapOn: Show log

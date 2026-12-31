@@ -1,6 +1,7 @@
 // Taps through the iPhone app on a simulated iPhone, using the steps in phone/flows. Needs a Mac with Xcode and Maestro.
 //   DEVICE="iPhone 17" APP=MainLift.app node phone/run.mjs [flow …]
 // A flow can be followed by a way to look at it: screens:dark, or screens:large for the largest ordinary text size.
+// "noted" as the first word also shows every touch and every change of a text box, in a build with phone/lab/native in it.
 // Screenshots are also printed as text, because the computer this app is written on can read logs but not download files.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -14,7 +15,9 @@ const app = resolve(process.env.APP ?? 'MainLift.app');
 const APP_ID = 'com.mainlift.workouttracker';
 const model = process.env.DEVICE ?? 'iPhone 17';
 const all = readdirSync(join(here, 'flows')).filter((f) => f.endsWith('.yaml') && f !== 'lab.yaml').map((f) => basename(f, '.yaml'));
-const flows = process.argv.length > 2 ? process.argv.slice(2) : all;
+const asked = process.argv.slice(2).filter((f) => f !== 'noted');
+const flows = asked.length ? asked : all;
+const noted = process.argv[2] === 'noted';
 
 /** Waits until the text is really written. Otherwise a Mac forgets what is still on its way when this ends. */
 const say = (text) => new Promise((done) => process.stdout.write(`${text}\n`, done));
@@ -153,10 +156,16 @@ const attempt = async (name, last) => {
   const ok = run.status === 0;
   if (!ok && last) bad++;
   await say(`${ok ? 'ok  ' : last ? 'FAIL' : 'again'} ${name} on ${model}, ${Math.round((Date.now() - start) / 1000)} s`);
-  if (flow === 'lab') {
+  if (flow === 'lab' || noted) {
     await say([...new Set(files(shots, 'maestro.log').flatMap((f) => readFileSync(f, 'utf8').split('\n').filter((l) => /JsConsole: LAB/.test(l))))].map((l) => `ok   ${l.replace(/ \[.*JsConsole:/, '')}`).join('\n'));
     const seen = spawnSync('xcrun', ['simctl', 'spawn', id, 'log', 'show', '--style', 'compact', '--start', new Date(start).toISOString().slice(0, 19).replace('T', ' ') + '+0000', '--predicate', 'eventMessage BEGINSWITH "LABN"'], { encoding: 'utf8', timeout: 120_000, maxBuffer: 1e8 }).stdout ?? '';
-    await say(seen.split('\n').flatMap((l) => l.match(/LABN .*/)?.[0] ?? []).join('\n'));
+    const notes = seen.split('\n').flatMap((l) => l.match(/LABN .*/)?.[0] ?? []);
+    await say(notes.join('\n'));
+    // Text that is written again during typing can swallow the next key.
+    const again = notes.filter((l) => l.endsWith('while typing')).length;
+    if (again) bad++;
+    await say(`${!notes.length || again ? 'FAIL' : 'ok  '} ${name}: ${notes.length} notes, text written ${again} times during typing`);
+    if (!notes.length) bad++;
   }
   if (!ok) await say(`${run.stdout}\n${run.stderr}\n${run.error ?? ''}`.slice(-6000));
   if (ok && CHECKS[flow]) {

@@ -34,7 +34,7 @@ jobs:
           cache: npm
       - run: npm ci
       # Something to compare the app with. See phone/lab.
-      - if: startsWith(inputs.flows, 'lab')
+      - if: startsWith(inputs.flows, 'lab') || startsWith(inputs.flows, 'noted')
         run: cp -r phone/lab/native modules/lab
       # Everything that ends up in the app apart from its JavaScript and pictures.
       - id: native

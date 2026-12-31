@@ -16,42 +16,42 @@ appId: com.mainlift.workouttracker
 - tapOn:
     point: 17%,70%
     repeat: 3
-    delay: 100
+    delay: 1
 - tapOn: Bench Press, set 1, reps
 - waitForAnimationToEnd:
     timeout: 3000
 - tapOn:
     point: 50%,70%
     repeat: 2
-    delay: 100
+    delay: 1
 - tapOn: Bench Press, set 2, weight in lb
 - waitForAnimationToEnd:
     timeout: 3000
 - tapOn:
     point: 83%,70%
     repeat: 3
-    delay: 100
+    delay: 1
 - tapOn: Bench Press, set 2, reps
 - waitForAnimationToEnd:
     timeout: 3000
 - tapOn:
     point: 17%,76%
     repeat: 2
-    delay: 100
+    delay: 1
 - tapOn: Bench Press, set 3, weight in lb
 - waitForAnimationToEnd:
     timeout: 3000
 - tapOn:
     point: 50%,76%
     repeat: 3
-    delay: 100
+    delay: 1
 - tapOn: Bench Press, set 3, reps
 - waitForAnimationToEnd:
     timeout: 3000
 - tapOn:
     point: 83%,76%
     repeat: 2
-    delay: 100
+    delay: 1
 - tapOn: Done
 - tapOn: Incline Dumbbell Press, set 1, weight in lb
 - waitForAnimationToEnd:
@@ -59,14 +59,14 @@ appId: com.mainlift.workouttracker
 - tapOn:
     point: 17%,82%
     repeat: 3
-    delay: 100
+    delay: 1
 - tapOn: Incline Dumbbell Press, set 1, reps
 - waitForAnimationToEnd:
     timeout: 3000
 - tapOn:
     point: 50%,82%
     repeat: 2
-    delay: 100
+    delay: 1
 - tapOn: Done
 - tapOn: Incline Dumbbell Press, set 2, weight in lb
 - waitForAnimationToEnd:
@@ -74,14 +74,14 @@ appId: com.mainlift.workouttracker
 - tapOn:
     point: 83%,82%
     repeat: 3
-    delay: 100
+    delay: 1
 - tapOn: Incline Dumbbell Press, set 2, reps
 - waitForAnimationToEnd:
     timeout: 3000
 - tapOn:
     point: 17%,70%
     repeat: 2
-    delay: 100
+    delay: 1
 - tapOn: Done
 - tapOn: Incline Dumbbell Press, set 3, weight in lb
 - waitForAnimationToEnd:
@@ -89,12 +89,12 @@ appId: com.mainlift.workouttracker
 - tapOn:
     point: 50%,70%
     repeat: 3
-    delay: 100
+    delay: 1
 - tapOn: Incline Dumbbell Press, set 3, reps
 - waitForAnimationToEnd:
     timeout: 3000
 - tapOn:
     point: 83%,70%
     repeat: 2
-    delay: 100
+    delay: 1
 - tapOn: Done
