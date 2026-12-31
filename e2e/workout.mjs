@@ -8,7 +8,8 @@ await run('workout', async ({ server, phone, ok, engine }) => {
   const box = (name) => page.getByLabel(name, { exact: true });
   const active = async () => (await saved(page, 'active'))[0];
   const sets = async (i) => (await active()).exercises[i].sets;
-  await seed(page, server.app, [past('w1', 3, [['benchpress', 'Bench Press', [[45, 10, 'warmup'], [135, 8], [135, 7]]]])]);
+  // Eight days ago is never in this week, so the week on Home only counts what is done here.
+  await seed(page, server.app, [past('w1', 8, [['benchpress', 'Bench Press', [[45, 10, 'warmup'], [135, 8], [135, 7]]]])]);
 
   await page.getByText('Next in Push / Pull / Legs').waitFor();
   ok('Home suggests the routine after the last one', await button('Start Pull Day').isVisible());

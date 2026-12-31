@@ -16,8 +16,14 @@ await run('history', async ({ server, phone, ok, checkAxe }) => {
   // Two on one day, one two days before that. All are in the past, whatever time the test runs.
   await seed(page, server.app, [make('one', at(3, 9), lift(135), 'Push Day'), make('two', at(1, 9), lift(145), 'Push Day'), make('three', at(1, 17), [['pullup', 'Pull-up', [[null, 8]]]], 'Pull Day')], 'workouts');
   await title(page, 'Workouts');
-  // The days may be in last month.
-  const find = async (t) => { await page.getByRole('group', { name: 'Calendar' }).waitFor(); for (let i = 0; i < 2 && !(await page.getByRole('button', { name: new RegExp(`^${day(t)}`) }).count()); i++) await button('Previous month').tap(); return page.getByRole('button', { name: new RegExp(`^${day(t)}`) }); };
+  // The days may be in last month, and the calendar stays at the month it was at. So this starts at the last one.
+  const find = async (t) => {
+    const found = page.getByRole('button', { name: new RegExp(`^${day(t)}`) });
+    await page.getByRole('group', { name: 'Calendar' }).waitFor();
+    while (await button('Next month').isEnabled()) await button('Next month').tap();
+    for (let i = 0; i < 2 && !(await found.count()); i++) await button('Previous month').tap();
+    return found;
+  };
   await button('Next month').waitFor();
   ok('the next month cannot be opened', await button('Next month').isDisabled());
   await (await find(at(3, 9))).tap();
