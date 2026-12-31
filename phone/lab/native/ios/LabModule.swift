@@ -25,8 +25,39 @@ extension UIWindow {
 extension UITextField {
   @objc func lab_setAttributedText(_ text: NSAttributedString?) {
     note("rewrite '\(self.text ?? "")' to '\(text?.string ?? "")'\(isFirstResponder ? " while typing" : "")")
+    if isFirstResponder {
+      let old = first(attributedText)
+      let new = first(text)
+      for key in Set(old.keys).union(new.keys) where !((old[key] as? NSObject)?.isEqual(new[key]) ?? (new[key] == nil)) {
+        note("differs \(key.rawValue): \(short(old[key])) / \(short(new[key]))")
+      }
+      for line in Thread.callStackSymbols.dropFirst(2).prefix(7) { note("by \(line.split(separator: " ").dropFirst(3).joined(separator: " ").prefix(150))") }
+    }
     lab_setAttributedText(text)
   }
+
+  private func first(_ text: NSAttributedString?) -> [NSAttributedString.Key: Any] {
+    guard let text, text.length > 0 else { return [:] }
+    return text.attributes(at: 0, effectiveRange: nil)
+  }
+
+  private func short(_ value: Any?) -> String {
+    value.map { String("\($0)".replacingOccurrences(of: "\n", with: " ").prefix(400)) } ?? "nothing"
+  }
+}
+
+/// Notes that React Native heard something from a text box, before it does anything with it.
+private func hear(_ name: String) {
+  let selector = NSSelectorFromString(name)
+  guard let type = NSClassFromString("RCTTextInputComponentView"), let method = class_getInstanceMethod(type, selector) else { return note("cannot hear \(name)") }
+  typealias Plain = @convention(c) (AnyObject, Selector) -> Void
+  let before = unsafeBitCast(method_getImplementation(method), to: Plain.self)
+  let block: @convention(block) (AnyObject) -> Void = { view in
+    let box = (view as? UIView)?.subviews.compactMap { $0 as? UITextField }.first
+    note("heard \(name) '\(box?.text ?? "?")'")
+    before(view, selector)
+  }
+  method_setImplementation(method, imp_implementationWithBlock(block))
 }
 
 public class LabModule: Module {
@@ -40,8 +71,12 @@ public class LabModule: Module {
     OnCreate {
       swap(UIWindow.self, #selector(UIWindow.sendEvent(_:)), #selector(UIWindow.lab_sendEvent(_:)))
       swap(UITextField.self, NSSelectorFromString("setAttributedText:"), #selector(UITextField.lab_setAttributedText(_:)))
+      hear("textInputDidChange")
       self.watcher = NotificationCenter.default.addObserver(forName: UITextField.textDidChangeNotification, object: nil, queue: nil) { n in
-        note("text '\((n.object as? UITextField)?.text ?? "")'")
+        let text = (n.object as? UITextField)?.text ?? ""
+        note("text '\(text)'")
+        // What a busy phone does now and then: the next keys wait until the app has answered the first one.
+        if text.count == 1 { DispatchQueue.main.async { usleep(700_000) } }
       }
       DispatchQueue.main.async {
         let link = CADisplayLink(target: Ticker { [weak self] in
