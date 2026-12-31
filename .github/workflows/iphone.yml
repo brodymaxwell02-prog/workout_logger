@@ -56,7 +56,7 @@ jobs:
             || { grep -nE "error:|fatal|FAILED" build.log | head -60; tail -40 build.log; exit 1; }
           mv build/derived/Build/Products/Release-iphonesimulator/MainLift.app build/MainLift.app
       - name: Put the new JavaScript in the app kept from before
-        if: steps.kept.outputs.cache-hit == 'true'
+        if: steps.kept.outputs.cache-hit == 'true' || startsWith(inputs.flows, 'lab')
         env:
           FLOWS: ${{ inputs.flows }}
         run: |
