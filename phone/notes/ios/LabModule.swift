@@ -2,7 +2,7 @@ import ExpoModulesCore
 import ObjectiveC
 import UIKit
 
-// Only in the lab build. Notes every touch, every change of a text box, and every moment the screen stood still.
+// Only in the build for "noted" tests, see phone/run.mjs. Notes every touch, every change of a text box, and every moment the screen stood still.
 private func note(_ what: String) {
   NSLog("%@", "LABN \(Int(CACurrentMediaTime() * 1000)) \(what)")
 }

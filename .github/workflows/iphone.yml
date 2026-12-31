@@ -33,9 +33,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Something to compare the app with. See phone/lab.
-      - if: startsWith(inputs.flows, 'lab') || startsWith(inputs.flows, 'noted')
-        run: cp -r phone/lab/native modules/lab
+      # Notes every touch and every change of a text box. Never in the app itself.
+      - if: startsWith(inputs.flows, 'noted')
+        run: cp -r phone/notes modules/lab
       # Everything that ends up in the app apart from its JavaScript and pictures.
       - id: native
         run: echo "print=$(npx @expo/fingerprint fingerprint:generate --platform ios | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).hash')" >> "$GITHUB_OUTPUT"
@@ -56,13 +56,9 @@ jobs:
             || { grep -nE "error:|fatal|FAILED" build.log | head -60; tail -40 build.log; exit 1; }
           mv build/derived/Build/Products/Release-iphonesimulator/MainLift.app build/MainLift.app
       - name: Put the new JavaScript in the app kept from before
-        if: steps.kept.outputs.cache-hit == 'true' || startsWith(inputs.flows, 'lab')
-        env:
-          FLOWS: ${{ inputs.flows }}
+        if: steps.kept.outputs.cache-hit == 'true'
         run: |
           entry=$(node -e "require('expo/scripts/resolveAppEntry')" "$PWD" ios absolute | tail -n 1)
-          # Something to compare the app with. See phone/lab.
-          case "$FLOWS" in lab*) entry="$PWD/phone/lab/index.tsx";; esac
           rm -rf build/MainLift.app/main.jsbundle build/MainLift.app/assets
           npx expo export:embed --platform ios --dev false --minify true --bytecode --entry-file "$entry" \
             --bundle-output build/MainLift.app/main.jsbundle --assets-dest build/MainLift.app
