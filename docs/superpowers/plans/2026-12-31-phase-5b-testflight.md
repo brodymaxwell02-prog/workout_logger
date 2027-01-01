@@ -49,7 +49,7 @@ signs it and sends it to TestFlight, runs no code from npm, and starts only afte
 - [ ] One of the two iPhone 17 jobs stays on `macos-26`, so the same app is also tested on iOS 26.
 - [ ] Each job prints the iOS version it tested on. A check fails when that is not the one meant.
 - [ ] Find where the 90 seconds go when choosing a photo, by noting the time of each step. Fix it, or show that only the simulated
-      iPhone does this. Either way the screen says that the photo is being added, and the test fails when it takes longer than 30 seconds.
+      iPhone does this. A picture shows "Getting your photo" during the wait, and the test fails when it takes longer than 30 seconds.
 - [ ] A full round is green, and one `noted quick`: 0 rewrites, 0 lost digits. Look at every picture, because iOS 27 may draw things differently.
 
 ### Task 2: Ready for a real iPhone
@@ -128,5 +128,5 @@ Run 53058874307, January 1, 2027, Xcode 27.2, simulated iPhone 17 with iOS 27.2:
 - Start, fast typing, rest alerts and restoring a backup pass at the first try. No crashes, no network use.
 - **Choosing a photo is very slow.** The photo is saved, but about 90 seconds after the tap, twice out of two. The test gave up just before.
   On iOS 26.5 the same test passes. Not known yet: whether the phone's photo window, the image picker package or the shrinking
-  takes the time, and whether a real iPhone does this too. Nothing on the screen says that the app is busy with it.
+  takes the time, and whether a real iPhone does this too. The button should say "Getting your photo" meanwhile, which no picture shows yet.
 - The version for real iPhones asks for the camera and photos only, with the right texts. It has a privacy file that says no tracking and no collected data.
