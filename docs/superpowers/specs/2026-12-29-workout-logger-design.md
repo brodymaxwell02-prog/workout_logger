@@ -251,7 +251,8 @@ phone's reduced motion setting.
 5. **App Store:** a release without accounts, in the United States only and free.
    - **5A, a working iPhone app:** the same screens and code, run and tested on simulated iPhones. Needs nothing from the
      owner. The home screen version keeps working and keeps being released.
-   - **5B, on the owner's phone:** TestFlight. Needs the Apple and Expo accounts.
+   - **5B, on the owner's phone:** TestFlight. Needs an Apple developer account. The app goes there straight
+     from GitHub's Macs, so no Expo account (proposed 2026-12-31, see the 5B plan).
    - **5C, the store:** page, screenshots, policies, lawyer, review.
 
    What the iPhone app adds in 5A: an alert when rest ends, also with the phone locked; vibration; taking a photo inside

@@ -14,6 +14,7 @@ Sync may come after that. The clickable mockup shows the full design.
 - [Phase 3 plan](docs/superpowers/plans/2026-12-30-phase-3-progress-and-meals.md)
 - [Phase 4 plan](docs/superpowers/plans/2026-12-30-phase-4-safety-and-polish.md)
 - [Phase 5A plan](docs/superpowers/plans/2026-12-30-phase-5a-iphone-app.md)
+- [Phase 5B plan](docs/superpowers/plans/2026-12-31-phase-5b-testflight.md)
 - [Legal checklist](docs/legal/README.md)
 
 ## Put it online
